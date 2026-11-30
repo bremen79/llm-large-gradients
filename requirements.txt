@@ -1,0 +1,8 @@
+# Install a CUDA build of PyTorch first; reference runtime: 2.11.0+cu128.
+torch==2.11.0
+transformers==4.48.3
+huggingface-hub==0.36.2
+numpy==2.4.6
+requests==2.34.2
+matplotlib==3.11.2
+PyYAML==6.0.4

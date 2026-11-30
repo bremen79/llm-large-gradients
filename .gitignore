@@ -1,0 +1,9 @@
+cache/
+runs/
+/data/
+results/
+.venv/
+__pycache__/
+*.log
+llm-large-gradients.tar.gz
+/AGENTS.md

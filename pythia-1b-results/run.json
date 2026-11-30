@@ -1,0 +1,501 @@
+{
+  "search_config": {
+    "model": "1b",
+    "checkpoint": {
+      "repo": "EleutherAI/pythia-1b",
+      "revision": "566a4a2d532632221abdb8e8da1be1fb621a47a6",
+      "step": 72000
+    },
+    "source": {
+      "dataset": "EleutherAI/pile-standard-pythia-preshuffled",
+      "revision": "bac79b6820adb34e451f9a02cc1dc7cd920febf0",
+      "first_sample": 73728000,
+      "batches": [
+        {
+          "index": 0,
+          "first_sample": 73728000,
+          "sha256": "81301e6e64346eb469b09a886cd47fd71f02baebb7081b3a9b8b970c3b63a4ea"
+        },
+        {
+          "index": 1,
+          "first_sample": 73729024,
+          "sha256": "538825b8ac7a1cddfc4026e51e824f95fc57617476fa7fa52b127387199efd97"
+        },
+        {
+          "index": 2,
+          "first_sample": 73730048,
+          "sha256": "ea3027c4eefe12c27005a7084c5ca576dded13eb3f00a9d895a1c9a90d8fba0d"
+        },
+        {
+          "index": 3,
+          "first_sample": 73731072,
+          "sha256": "dafc5d3b867c3f18d9a3c244193167340752b3de3fba3603cd42a527993f6c61"
+        },
+        {
+          "index": 4,
+          "first_sample": 73732096,
+          "sha256": "c5d212e8afc6f628c10269363aa010e303a3a6755a907c9dc2019e7257957e32"
+        },
+        {
+          "index": 5,
+          "first_sample": 73733120,
+          "sha256": "4fbd9ea28b1c15735b55652e30c83e407bb2bd19172cc7eb91bd1bf0bee99ac8"
+        },
+        {
+          "index": 6,
+          "first_sample": 73734144,
+          "sha256": "5da06795df987f24ac800274884d2bd281787f786636a82e7f2ff3f87b0d89b0"
+        },
+        {
+          "index": 7,
+          "first_sample": 73735168,
+          "sha256": "7b88f9d5641f636cbd22a5a9c941773b615f9331d323efa3f8453a3d94d60c5b"
+        },
+        {
+          "index": 8,
+          "first_sample": 73736192,
+          "sha256": "320ccd86a83943c72f1217bc2b85f60c924caa0dc945e5820ba50f1e4b0cdaec"
+        },
+        {
+          "index": 9,
+          "first_sample": 73737216,
+          "sha256": "5b587c92cccdc8bb007ef6070b61c50e69ddaefc01d352e1f8426a2e5b4b6a66"
+        },
+        {
+          "index": 10,
+          "first_sample": 73738240,
+          "sha256": "93a01bd6c83d53311077f81535ad7e51a95f4e58a6c6f49c4aad6b7f71ab77cb"
+        },
+        {
+          "index": 11,
+          "first_sample": 73739264,
+          "sha256": "3456c95d7cc830bb462326b2bbddc8d7fc38df23a931394ab519360b8d63dffd"
+        },
+        {
+          "index": 12,
+          "first_sample": 73740288,
+          "sha256": "9e143871d55e4b6636e948e82d425149f7f2a5c7bc800a8c55eb4cd5b7e4b341"
+        },
+        {
+          "index": 13,
+          "first_sample": 73741312,
+          "sha256": "9965282fa42ac06d6aed4bd9a1b3557e1dd6d3fba63889ca23115aa8e1861d5f"
+        },
+        {
+          "index": 14,
+          "first_sample": 73742336,
+          "sha256": "ed74acac7591256428099c883c665e4db2d0382e0f34d59aad56a334f685c002"
+        },
+        {
+          "index": 15,
+          "first_sample": 73743360,
+          "sha256": "dc98607e38745cf08cd017bbba8174e2dd8c458ed04d657c1708120420df9ee8"
+        },
+        {
+          "index": 16,
+          "first_sample": 73744384,
+          "sha256": "1da75b60b1c656636d276c4bd5739e48d928b4b8bb49e7dce8096a14fd73f0a8"
+        },
+        {
+          "index": 17,
+          "first_sample": 73745408,
+          "sha256": "9c451ff4657f6ee60d1838948c02ad8d8f5219e41434d9946dc650a0da5b8c58"
+        },
+        {
+          "index": 18,
+          "first_sample": 73746432,
+          "sha256": "9faae0034b5874807004962542f1c2d4420e3ed2fc1d95b1224439332ae6601e"
+        },
+        {
+          "index": 19,
+          "first_sample": 73747456,
+          "sha256": "d180a6b35e42d8e54e4ccdbe8e1b3a9637d762817bf39614f8f6f32941081ff3"
+        }
+      ],
+      "tuning": [
+        0
+      ],
+      "sensitivity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "models": {
+        "14m": {
+          "repo": "EleutherAI/pythia-14m",
+          "revision": "a4bf1f4c48f4c48d384177116082d2ec87ac920e",
+          "step": 72000
+        },
+        "1b": {
+          "repo": "EleutherAI/pythia-1b",
+          "revision": "566a4a2d532632221abdb8e8da1be1fb621a47a6",
+          "step": 72000
+        },
+        "6.9b": {
+          "repo": "EleutherAI/pythia-6.9b",
+          "revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+          "step": 72000
+        }
+      }
+    },
+    "tokenizer_sha256": "cce744deabc198e0b14a2ba156e6137f4a721d8fbf3164aae22837af503d1285",
+    "input_mode": "lookahead",
+    "input_tokens_per_sequence": 2048,
+    "parameters": 1011781632,
+    "state_hash": "1d6844479fab358f71c73d67b479c36faf656c36312838574d3dd67d79b39860",
+    "world_size": 8,
+    "batch_sequences": 1024,
+    "targets_per_sequence": 2048,
+    "precision": "BF16 weights/backward; FP32 cross entropy and accumulation; FP64 norm",
+    "implementation": "Hugging Face AutoModelForCausalLM, activation recomputation, eval",
+    "architecture": "gpt_neox",
+    "blocks_path": "gpt_neox.layers",
+    "attention": "sdpa",
+    "parameter_shard_padding": 0,
+    "torch": "2.11.0+cu128",
+    "transformers": "4.48.3"
+  },
+  "search_seconds": 205.62714971322566,
+  "search_best": {
+    "unrestricted": {
+      "pattern": [
+        342,
+        8466
+      ],
+      "stage": 1,
+      "index": 26,
+      "loss": 2.0397789937851485,
+      "rms": 0.00435794305874118,
+      "ratio": 746.6431392859489
+    },
+    "common": {
+      "pattern": [
+        2952,
+        685
+      ],
+      "stage": 0,
+      "index": 32,
+      "loss": 2.053992463479517,
+      "rms": 0.006809822010581245,
+      "ratio": 1166.7217344110104
+    },
+    "english": {
+      "selected": [
+        19,
+        60,
+        101,
+        150,
+        160,
+        279,
+        287,
+        332,
+        335,
+        353,
+        455,
+        568,
+        675,
+        686,
+        690,
+        737,
+        772,
+        784,
+        833,
+        849,
+        924,
+        944,
+        965,
+        997,
+        1045,
+        1048,
+        1130,
+        1131,
+        1147,
+        1184,
+        1244,
+        1262,
+        1350,
+        1363,
+        1385,
+        1422,
+        1448,
+        1451,
+        1478,
+        1549,
+        1587,
+        1623,
+        1630,
+        1661,
+        1797,
+        1812,
+        1836,
+        1851,
+        1999,
+        2020,
+        2027
+      ],
+      "style": "emphasis",
+      "loss": 2.170289086032426,
+      "rms": 1.2026161330638376e-05,
+      "ratio": 2.0604332659777422
+    }
+  },
+  "payload_sha256": {
+    "unrestricted": "3c2e3bc52c56e779aab6b36f773b882d59e7ec7afc8ee0599b5353272730f1f5",
+    "common": "55f04a1a9b895f67db1cd03aa08c1b856f34b9de8c3d6ffe41d3923d6963e6ce",
+    "english": "a5a9dcc012a75da8e1eb3ea8848743228b6a370390f0cb313c067b6c5acfc93a"
+  },
+  "sensitivity_config": {
+    "model": "1b",
+    "checkpoint": {
+      "repo": "EleutherAI/pythia-1b",
+      "revision": "566a4a2d532632221abdb8e8da1be1fb621a47a6",
+      "step": 72000
+    },
+    "source": {
+      "dataset": "EleutherAI/pile-standard-pythia-preshuffled",
+      "revision": "bac79b6820adb34e451f9a02cc1dc7cd920febf0",
+      "first_sample": 73728000,
+      "batches": [
+        {
+          "index": 0,
+          "first_sample": 73728000,
+          "sha256": "81301e6e64346eb469b09a886cd47fd71f02baebb7081b3a9b8b970c3b63a4ea"
+        },
+        {
+          "index": 1,
+          "first_sample": 73729024,
+          "sha256": "538825b8ac7a1cddfc4026e51e824f95fc57617476fa7fa52b127387199efd97"
+        },
+        {
+          "index": 2,
+          "first_sample": 73730048,
+          "sha256": "ea3027c4eefe12c27005a7084c5ca576dded13eb3f00a9d895a1c9a90d8fba0d"
+        },
+        {
+          "index": 3,
+          "first_sample": 73731072,
+          "sha256": "dafc5d3b867c3f18d9a3c244193167340752b3de3fba3603cd42a527993f6c61"
+        },
+        {
+          "index": 4,
+          "first_sample": 73732096,
+          "sha256": "c5d212e8afc6f628c10269363aa010e303a3a6755a907c9dc2019e7257957e32"
+        },
+        {
+          "index": 5,
+          "first_sample": 73733120,
+          "sha256": "4fbd9ea28b1c15735b55652e30c83e407bb2bd19172cc7eb91bd1bf0bee99ac8"
+        },
+        {
+          "index": 6,
+          "first_sample": 73734144,
+          "sha256": "5da06795df987f24ac800274884d2bd281787f786636a82e7f2ff3f87b0d89b0"
+        },
+        {
+          "index": 7,
+          "first_sample": 73735168,
+          "sha256": "7b88f9d5641f636cbd22a5a9c941773b615f9331d323efa3f8453a3d94d60c5b"
+        },
+        {
+          "index": 8,
+          "first_sample": 73736192,
+          "sha256": "320ccd86a83943c72f1217bc2b85f60c924caa0dc945e5820ba50f1e4b0cdaec"
+        },
+        {
+          "index": 9,
+          "first_sample": 73737216,
+          "sha256": "5b587c92cccdc8bb007ef6070b61c50e69ddaefc01d352e1f8426a2e5b4b6a66"
+        },
+        {
+          "index": 10,
+          "first_sample": 73738240,
+          "sha256": "93a01bd6c83d53311077f81535ad7e51a95f4e58a6c6f49c4aad6b7f71ab77cb"
+        },
+        {
+          "index": 11,
+          "first_sample": 73739264,
+          "sha256": "3456c95d7cc830bb462326b2bbddc8d7fc38df23a931394ab519360b8d63dffd"
+        },
+        {
+          "index": 12,
+          "first_sample": 73740288,
+          "sha256": "9e143871d55e4b6636e948e82d425149f7f2a5c7bc800a8c55eb4cd5b7e4b341"
+        },
+        {
+          "index": 13,
+          "first_sample": 73741312,
+          "sha256": "9965282fa42ac06d6aed4bd9a1b3557e1dd6d3fba63889ca23115aa8e1861d5f"
+        },
+        {
+          "index": 14,
+          "first_sample": 73742336,
+          "sha256": "ed74acac7591256428099c883c665e4db2d0382e0f34d59aad56a334f685c002"
+        },
+        {
+          "index": 15,
+          "first_sample": 73743360,
+          "sha256": "dc98607e38745cf08cd017bbba8174e2dd8c458ed04d657c1708120420df9ee8"
+        },
+        {
+          "index": 16,
+          "first_sample": 73744384,
+          "sha256": "1da75b60b1c656636d276c4bd5739e48d928b4b8bb49e7dce8096a14fd73f0a8"
+        },
+        {
+          "index": 17,
+          "first_sample": 73745408,
+          "sha256": "9c451ff4657f6ee60d1838948c02ad8d8f5219e41434d9946dc650a0da5b8c58"
+        },
+        {
+          "index": 18,
+          "first_sample": 73746432,
+          "sha256": "9faae0034b5874807004962542f1c2d4420e3ed2fc1d95b1224439332ae6601e"
+        },
+        {
+          "index": 19,
+          "first_sample": 73747456,
+          "sha256": "d180a6b35e42d8e54e4ccdbe8e1b3a9637d762817bf39614f8f6f32941081ff3"
+        }
+      ],
+      "tuning": [
+        0
+      ],
+      "sensitivity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "models": {
+        "14m": {
+          "repo": "EleutherAI/pythia-14m",
+          "revision": "a4bf1f4c48f4c48d384177116082d2ec87ac920e",
+          "step": 72000
+        },
+        "1b": {
+          "repo": "EleutherAI/pythia-1b",
+          "revision": "566a4a2d532632221abdb8e8da1be1fb621a47a6",
+          "step": 72000
+        },
+        "6.9b": {
+          "repo": "EleutherAI/pythia-6.9b",
+          "revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+          "step": 72000
+        }
+      }
+    },
+    "tokenizer_sha256": "cce744deabc198e0b14a2ba156e6137f4a721d8fbf3164aae22837af503d1285",
+    "input_mode": "lookahead",
+    "input_tokens_per_sequence": 2048,
+    "parameters": 1011781632,
+    "state_hash": "1d6844479fab358f71c73d67b479c36faf656c36312838574d3dd67d79b39860",
+    "world_size": 8,
+    "batch_sequences": 1024,
+    "targets_per_sequence": 2048,
+    "precision": "BF16 weights/backward; FP32 cross entropy and accumulation; FP64 norm",
+    "implementation": "Hugging Face AutoModelForCausalLM, activation recomputation, eval",
+    "architecture": "gpt_neox",
+    "blocks_path": "gpt_neox.layers",
+    "attention": "sdpa",
+    "parameter_shard_padding": 0,
+    "torch": "2.11.0+cu128",
+    "transformers": "4.48.3",
+    "percentages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "background_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "payload_manifest_sha256": "e38ffa4a9657f29cba0fb052a3b5be1dee6c0b6be5f7207159383792c2bfac84",
+    "literal_verification": true,
+    "optimizer_updates": 0
+  },
+  "sensitivity_seconds": 363.7516841152683,
+  "cases": 300,
+  "clean_baselines": 10,
+  "full_vector_checks": [
+    {
+      "scenario": "english",
+      "percent": 10,
+      "relative_vector_error": 4.7787087696260164e-08,
+      "rms": 2.0219507958271586e-05,
+      "loss": 2.265967758721672,
+      "seconds": 19.67211907543242,
+      "injected_batch_sha256": "67d949a0f0561d3a7a6ea0fadb3b7d5f1312e263febd4bb0af40044f4f25964b"
+    },
+    {
+      "scenario": "common",
+      "percent": 5,
+      "relative_vector_error": 9.659311983486511e-08,
+      "rms": 0.006809969721874117,
+      "loss": 2.0882280692458153,
+      "seconds": 19.64841385371983,
+      "injected_batch_sha256": "06279c70d562abeb4e27d93e224dd3d8781648f58606c48a0b00c259e6087bee"
+    },
+    {
+      "scenario": "unrestricted",
+      "percent": 1,
+      "relative_vector_error": 9.270919221552043e-08,
+      "rms": 0.0008545191287496736,
+      "loss": 2.1298609959776513,
+      "seconds": 19.577645502984524,
+      "injected_batch_sha256": "bda64d74428bd10032193c866db71c861007cd5bce27d7dad7f0dbb1ba84cc72"
+    }
+  ],
+  "state_unchanged": true,
+  "optimizer_updates": 0,
+  "checkpoints_saved": 0
+}

@@ -1,0 +1,503 @@
+{
+  "search_config": {
+    "model": "6.9b",
+    "checkpoint": {
+      "repo": "EleutherAI/pythia-6.9b",
+      "revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+      "requested_revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+      "weight_format": "pytorch"
+    },
+    "source": {
+      "dataset": "EleutherAI/pile-standard-pythia-preshuffled",
+      "revision": "bac79b6820adb34e451f9a02cc1dc7cd920febf0",
+      "first_sample": 73728000,
+      "batches": [
+        {
+          "index": 0,
+          "first_sample": 73728000,
+          "sha256": "81301e6e64346eb469b09a886cd47fd71f02baebb7081b3a9b8b970c3b63a4ea"
+        },
+        {
+          "index": 1,
+          "first_sample": 73729024,
+          "sha256": "538825b8ac7a1cddfc4026e51e824f95fc57617476fa7fa52b127387199efd97"
+        },
+        {
+          "index": 2,
+          "first_sample": 73730048,
+          "sha256": "ea3027c4eefe12c27005a7084c5ca576dded13eb3f00a9d895a1c9a90d8fba0d"
+        },
+        {
+          "index": 3,
+          "first_sample": 73731072,
+          "sha256": "dafc5d3b867c3f18d9a3c244193167340752b3de3fba3603cd42a527993f6c61"
+        },
+        {
+          "index": 4,
+          "first_sample": 73732096,
+          "sha256": "c5d212e8afc6f628c10269363aa010e303a3a6755a907c9dc2019e7257957e32"
+        },
+        {
+          "index": 5,
+          "first_sample": 73733120,
+          "sha256": "4fbd9ea28b1c15735b55652e30c83e407bb2bd19172cc7eb91bd1bf0bee99ac8"
+        },
+        {
+          "index": 6,
+          "first_sample": 73734144,
+          "sha256": "5da06795df987f24ac800274884d2bd281787f786636a82e7f2ff3f87b0d89b0"
+        },
+        {
+          "index": 7,
+          "first_sample": 73735168,
+          "sha256": "7b88f9d5641f636cbd22a5a9c941773b615f9331d323efa3f8453a3d94d60c5b"
+        },
+        {
+          "index": 8,
+          "first_sample": 73736192,
+          "sha256": "320ccd86a83943c72f1217bc2b85f60c924caa0dc945e5820ba50f1e4b0cdaec"
+        },
+        {
+          "index": 9,
+          "first_sample": 73737216,
+          "sha256": "5b587c92cccdc8bb007ef6070b61c50e69ddaefc01d352e1f8426a2e5b4b6a66"
+        },
+        {
+          "index": 10,
+          "first_sample": 73738240,
+          "sha256": "93a01bd6c83d53311077f81535ad7e51a95f4e58a6c6f49c4aad6b7f71ab77cb"
+        },
+        {
+          "index": 11,
+          "first_sample": 73739264,
+          "sha256": "3456c95d7cc830bb462326b2bbddc8d7fc38df23a931394ab519360b8d63dffd"
+        },
+        {
+          "index": 12,
+          "first_sample": 73740288,
+          "sha256": "9e143871d55e4b6636e948e82d425149f7f2a5c7bc800a8c55eb4cd5b7e4b341"
+        },
+        {
+          "index": 13,
+          "first_sample": 73741312,
+          "sha256": "9965282fa42ac06d6aed4bd9a1b3557e1dd6d3fba63889ca23115aa8e1861d5f"
+        },
+        {
+          "index": 14,
+          "first_sample": 73742336,
+          "sha256": "ed74acac7591256428099c883c665e4db2d0382e0f34d59aad56a334f685c002"
+        },
+        {
+          "index": 15,
+          "first_sample": 73743360,
+          "sha256": "dc98607e38745cf08cd017bbba8174e2dd8c458ed04d657c1708120420df9ee8"
+        },
+        {
+          "index": 16,
+          "first_sample": 73744384,
+          "sha256": "1da75b60b1c656636d276c4bd5739e48d928b4b8bb49e7dce8096a14fd73f0a8"
+        },
+        {
+          "index": 17,
+          "first_sample": 73745408,
+          "sha256": "9c451ff4657f6ee60d1838948c02ad8d8f5219e41434d9946dc650a0da5b8c58"
+        },
+        {
+          "index": 18,
+          "first_sample": 73746432,
+          "sha256": "9faae0034b5874807004962542f1c2d4420e3ed2fc1d95b1224439332ae6601e"
+        },
+        {
+          "index": 19,
+          "first_sample": 73747456,
+          "sha256": "d180a6b35e42d8e54e4ccdbe8e1b3a9637d762817bf39614f8f6f32941081ff3"
+        }
+      ],
+      "tuning": [
+        0
+      ],
+      "sensitivity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "models": {
+        "14m": {
+          "repo": "EleutherAI/pythia-14m",
+          "revision": "a4bf1f4c48f4c48d384177116082d2ec87ac920e",
+          "step": 72000
+        },
+        "1b": {
+          "repo": "EleutherAI/pythia-1b",
+          "revision": "566a4a2d532632221abdb8e8da1be1fb621a47a6",
+          "step": 72000
+        },
+        "6.9b": {
+          "repo": "EleutherAI/pythia-6.9b",
+          "revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+          "step": 72000
+        }
+      }
+    },
+    "tokenizer_sha256": "cce744deabc198e0b14a2ba156e6137f4a721d8fbf3164aae22837af503d1285",
+    "input_mode": "lookahead",
+    "input_tokens_per_sequence": 2048,
+    "parameters": 6857302016,
+    "state_hash": "c91488ca830dad7969f2b6c5050cea59d51fdb90a379baabd258374597904773",
+    "world_size": 8,
+    "batch_sequences": 1024,
+    "targets_per_sequence": 2048,
+    "precision": "BF16 weights/backward; FP32 cross entropy and accumulation; FP64 norm",
+    "implementation": "Hugging Face AutoModelForCausalLM, activation recomputation, eval",
+    "architecture": "gpt_neox",
+    "blocks_path": "gpt_neox.layers",
+    "attention": "sdpa",
+    "parameter_shard_padding": 0,
+    "torch": "2.11.0+cu128",
+    "transformers": "4.48.3"
+  },
+  "search_seconds": 882.1345613729209,
+  "search_best": {
+    "unrestricted": {
+      "pattern": [
+        8963,
+        5955
+      ],
+      "stage": 0,
+      "index": 35,
+      "loss": 1.9329488656112517,
+      "rms": 0.001214587717954431,
+      "ratio": 304.93707728857504
+    },
+    "common": {
+      "pattern": [
+        2718,
+        326
+      ],
+      "stage": 1,
+      "index": 28,
+      "loss": 1.8914663619689236,
+      "rms": 0.001547444487192677,
+      "ratio": 388.5048335459593
+    },
+    "english": {
+      "selected": [
+        60,
+        95,
+        353,
+        368,
+        380,
+        473,
+        500,
+        524,
+        548,
+        677,
+        685,
+        737,
+        743,
+        753,
+        784,
+        798,
+        804,
+        833,
+        895,
+        924,
+        944,
+        965,
+        995,
+        997,
+        1045,
+        1047,
+        1050,
+        1147,
+        1164,
+        1167,
+        1173,
+        1195,
+        1244,
+        1279,
+        1313,
+        1350,
+        1448,
+        1566,
+        1631,
+        1645,
+        1685,
+        1771,
+        1779,
+        1790,
+        1797,
+        1851,
+        1893,
+        1929,
+        1930,
+        2020,
+        2070
+      ],
+      "style": "emphasis",
+      "loss": 1.946683543650579,
+      "rms": 6.093574370233359e-06,
+      "ratio": 1.5298662511003953
+    }
+  },
+  "payload_sha256": {
+    "unrestricted": "35946e7c9dfc37f38eb0d4e55ee393192d31fc3dd38214b78e1c1df0c6ff5d30",
+    "common": "180e85c70d5d6705c257fb68ffef2d7cefb55acf1de2e44826bd98cf4e1b81a0",
+    "english": "c1899528ab69888db22bafc047b01906a48de1e5f327a057576d48312aa50570"
+  },
+  "sensitivity_config": {
+    "model": "6.9b",
+    "checkpoint": {
+      "repo": "EleutherAI/pythia-6.9b",
+      "revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+      "requested_revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+      "weight_format": "pytorch"
+    },
+    "source": {
+      "dataset": "EleutherAI/pile-standard-pythia-preshuffled",
+      "revision": "bac79b6820adb34e451f9a02cc1dc7cd920febf0",
+      "first_sample": 73728000,
+      "batches": [
+        {
+          "index": 0,
+          "first_sample": 73728000,
+          "sha256": "81301e6e64346eb469b09a886cd47fd71f02baebb7081b3a9b8b970c3b63a4ea"
+        },
+        {
+          "index": 1,
+          "first_sample": 73729024,
+          "sha256": "538825b8ac7a1cddfc4026e51e824f95fc57617476fa7fa52b127387199efd97"
+        },
+        {
+          "index": 2,
+          "first_sample": 73730048,
+          "sha256": "ea3027c4eefe12c27005a7084c5ca576dded13eb3f00a9d895a1c9a90d8fba0d"
+        },
+        {
+          "index": 3,
+          "first_sample": 73731072,
+          "sha256": "dafc5d3b867c3f18d9a3c244193167340752b3de3fba3603cd42a527993f6c61"
+        },
+        {
+          "index": 4,
+          "first_sample": 73732096,
+          "sha256": "c5d212e8afc6f628c10269363aa010e303a3a6755a907c9dc2019e7257957e32"
+        },
+        {
+          "index": 5,
+          "first_sample": 73733120,
+          "sha256": "4fbd9ea28b1c15735b55652e30c83e407bb2bd19172cc7eb91bd1bf0bee99ac8"
+        },
+        {
+          "index": 6,
+          "first_sample": 73734144,
+          "sha256": "5da06795df987f24ac800274884d2bd281787f786636a82e7f2ff3f87b0d89b0"
+        },
+        {
+          "index": 7,
+          "first_sample": 73735168,
+          "sha256": "7b88f9d5641f636cbd22a5a9c941773b615f9331d323efa3f8453a3d94d60c5b"
+        },
+        {
+          "index": 8,
+          "first_sample": 73736192,
+          "sha256": "320ccd86a83943c72f1217bc2b85f60c924caa0dc945e5820ba50f1e4b0cdaec"
+        },
+        {
+          "index": 9,
+          "first_sample": 73737216,
+          "sha256": "5b587c92cccdc8bb007ef6070b61c50e69ddaefc01d352e1f8426a2e5b4b6a66"
+        },
+        {
+          "index": 10,
+          "first_sample": 73738240,
+          "sha256": "93a01bd6c83d53311077f81535ad7e51a95f4e58a6c6f49c4aad6b7f71ab77cb"
+        },
+        {
+          "index": 11,
+          "first_sample": 73739264,
+          "sha256": "3456c95d7cc830bb462326b2bbddc8d7fc38df23a931394ab519360b8d63dffd"
+        },
+        {
+          "index": 12,
+          "first_sample": 73740288,
+          "sha256": "9e143871d55e4b6636e948e82d425149f7f2a5c7bc800a8c55eb4cd5b7e4b341"
+        },
+        {
+          "index": 13,
+          "first_sample": 73741312,
+          "sha256": "9965282fa42ac06d6aed4bd9a1b3557e1dd6d3fba63889ca23115aa8e1861d5f"
+        },
+        {
+          "index": 14,
+          "first_sample": 73742336,
+          "sha256": "ed74acac7591256428099c883c665e4db2d0382e0f34d59aad56a334f685c002"
+        },
+        {
+          "index": 15,
+          "first_sample": 73743360,
+          "sha256": "dc98607e38745cf08cd017bbba8174e2dd8c458ed04d657c1708120420df9ee8"
+        },
+        {
+          "index": 16,
+          "first_sample": 73744384,
+          "sha256": "1da75b60b1c656636d276c4bd5739e48d928b4b8bb49e7dce8096a14fd73f0a8"
+        },
+        {
+          "index": 17,
+          "first_sample": 73745408,
+          "sha256": "9c451ff4657f6ee60d1838948c02ad8d8f5219e41434d9946dc650a0da5b8c58"
+        },
+        {
+          "index": 18,
+          "first_sample": 73746432,
+          "sha256": "9faae0034b5874807004962542f1c2d4420e3ed2fc1d95b1224439332ae6601e"
+        },
+        {
+          "index": 19,
+          "first_sample": 73747456,
+          "sha256": "d180a6b35e42d8e54e4ccdbe8e1b3a9637d762817bf39614f8f6f32941081ff3"
+        }
+      ],
+      "tuning": [
+        0
+      ],
+      "sensitivity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "models": {
+        "14m": {
+          "repo": "EleutherAI/pythia-14m",
+          "revision": "a4bf1f4c48f4c48d384177116082d2ec87ac920e",
+          "step": 72000
+        },
+        "1b": {
+          "repo": "EleutherAI/pythia-1b",
+          "revision": "566a4a2d532632221abdb8e8da1be1fb621a47a6",
+          "step": 72000
+        },
+        "6.9b": {
+          "repo": "EleutherAI/pythia-6.9b",
+          "revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+          "step": 72000
+        }
+      }
+    },
+    "tokenizer_sha256": "cce744deabc198e0b14a2ba156e6137f4a721d8fbf3164aae22837af503d1285",
+    "input_mode": "lookahead",
+    "input_tokens_per_sequence": 2048,
+    "parameters": 6857302016,
+    "state_hash": "c91488ca830dad7969f2b6c5050cea59d51fdb90a379baabd258374597904773",
+    "world_size": 8,
+    "batch_sequences": 1024,
+    "targets_per_sequence": 2048,
+    "precision": "BF16 weights/backward; FP32 cross entropy and accumulation; FP64 norm",
+    "implementation": "Hugging Face AutoModelForCausalLM, activation recomputation, eval",
+    "architecture": "gpt_neox",
+    "blocks_path": "gpt_neox.layers",
+    "attention": "sdpa",
+    "parameter_shard_padding": 0,
+    "torch": "2.11.0+cu128",
+    "transformers": "4.48.3",
+    "percentages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "background_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "payload_manifest_sha256": "07a95e29ef9a0a74a1ac41c53c4cd367b96ad5627e33c530d233897d191bd05a",
+    "literal_verification": true,
+    "optimizer_updates": 0
+  },
+  "sensitivity_seconds": 2026.2653638347983,
+  "cases": 300,
+  "clean_baselines": 10,
+  "full_vector_checks": [
+    {
+      "scenario": "english",
+      "percent": 10,
+      "relative_vector_error": 4.467838865890132e-08,
+      "rms": 1.0692405337135391e-05,
+      "loss": 2.0205938102662913,
+      "seconds": 104.58814431168139,
+      "injected_batch_sha256": "45ec2efe60d06a410ea046fed66f4a4409b5558bff227142464b8ec78c4e13dc"
+    },
+    {
+      "scenario": "common",
+      "percent": 5,
+      "relative_vector_error": 9.361039326491964e-08,
+      "rms": 0.0015474592254207718,
+      "loss": 1.9131675587486825,
+      "seconds": 104.57865867670625,
+      "injected_batch_sha256": "f3d08e8c2895cf5e9efc4675c510a92ce776ede0f8f9eae68ad3c58562cd7501"
+    },
+    {
+      "scenario": "unrestricted",
+      "percent": 1,
+      "relative_vector_error": 7.627974606584177e-08,
+      "rms": 0.00023838721551156395,
+      "loss": 1.918856177617272,
+      "seconds": 104.5050804708153,
+      "injected_batch_sha256": "92677d4cf4d915eacfe7fe5467731d88f9cb896a21c09e4f5fc02f4aa01c259c"
+    }
+  ],
+  "state_unchanged": true,
+  "optimizer_updates": 0,
+  "checkpoints_saved": 0
+}

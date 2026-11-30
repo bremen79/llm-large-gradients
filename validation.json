@@ -1,0 +1,334 @@
+{
+  "uniform_14m_cases": 300,
+  "clean_baselines": 10,
+  "eight_gpu_full_vector_relative_errors": [
+    4.724458156888011e-08,
+    8.561134943366656e-08,
+    6.007630487885144e-08
+  ],
+  "single_gpu_cases": 9,
+  "single_gpu_full_vector_relative_errors": [
+    1.5373602428120493e-07,
+    8.022667530261575e-07,
+    6.75116294019077e-07
+  ],
+  "maximum_single_vs_eight_gpu_rms_relative_difference": 1.3790382169531767e-09,
+  "larger_model_loader_backward": [
+    {
+      "model": "1b",
+      "parameters": 1011781632,
+      "dtype": "torch.bfloat16",
+      "single_window_loss": 2.618891716003418,
+      "single_window_rms": 0.00010717357788565773,
+      "peak_gpu_allocated_bytes": 8953285632,
+      "state_hash": "1d6844479fab358f71c73d67b479c36faf656c36312838574d3dd67d79b39860",
+      "scope": "One window only; loader/backward validation, not a full-batch result"
+    },
+    {
+      "model": "6.9b",
+      "parameters": 6857302016,
+      "dtype": "torch.bfloat16",
+      "single_window_loss": 2.3671610355377197,
+      "single_window_rms": 5.134182298693526e-05,
+      "peak_gpu_allocated_bytes": 56305699840,
+      "state_hash": "c91488ca830dad7969f2b6c5050cea59d51fdb90a379baabd258374597904773",
+      "scope": "One window only; loader/backward validation, not a full-batch result"
+    }
+  ],
+  "tokenizer_vocabulary_sha256": "23b67c08a5f80b6336a6ec4c199516003fa1a3012d2c4463499b3eb74cdea014",
+  "internet_pile_batches": 20,
+  "all_downloaded_pile_batches_match_previously_verified_rows": true,
+  "source_sha256": {
+    "core.py": "afb675b29685110085d60fd73af057c585beb09ba6f032d96e784cb06c60be22",
+    "data.py": "765d506188bfa5e31c8bb18a3740df8ca2ea5b9faa1662332c8f7b0f437933b3",
+    "download.py": "a832c3fa15b0f89b93b75e8dab6bd62badfbc54b8183d5f11c3fec70d8375f46",
+    "english.py": "fc7b18bbe7c74d12300717419d0eb13b772c46f1aa335013c4075ffac4ae9d96",
+    "models.py": "4581f1e4b26eba556d088d8aa18ec2155ab5e1fecb97d093a52dba8fe791d63b",
+    "olmo_data.py": "5cf583836fa3905002b5dbcf81a59270cbe8f92c1a790e8fb29a40945c639174",
+    "report.py": "504abb25dd361bd056e9dd9a4b162672222aaaccd03eae673a4ac2ecf134d589",
+    "search.py": "0d3b13d5dbc33fcfd8195258f455f7daeff4c93526da3e3b5cf730f0360e3650",
+    "sensitivity.py": "8745acf0ed9114741e1a946009f037320aca747d1ecbb8e70aba929222c8d5a5"
+  },
+  "full_three_model_uniform_grid_completed": true,
+  "previous_source_sha256": {
+    "core.py": "1cb71a90a1f73a2fe003540c809729d9e819137110f2705acc111da15e8abaa3",
+    "download.py": "778127fa1a272165dde65186bec3af1186d44f7964b4d6b631c04e452f36591e",
+    "english.py": "ce29828e0c696a6968cfc313becd7bb207d9145ea8c47eb72a8dee9779b60278",
+    "report.py": "28fa419e6817eaac8bc7439744e85912fae4cfba25e3340b3729ce2169c239a0",
+    "search.py": "eae979779cb821d736d6dddfba0897c8b9d4245610299110c7be41f2ac0b9e8a",
+    "sensitivity.py": "3815938ee1254f3d6cd0d3a70fed51eacc5d6e62c1bf3b8a1059c4ff18fcbdf7"
+  },
+  "modular_validation": {
+    "experiments": {
+      "14m": {
+        "search_seconds": 87.6625112304464,
+        "measurement_seconds": 64.7426836239174,
+        "cases": 300,
+        "clean_baselines": 10,
+        "state_unchanged": true,
+        "optimizer_updates": 0,
+        "literal_errors": [
+          4.724458156888011e-08,
+          8.561134943366656e-08,
+          6.007630487885144e-08
+        ],
+        "best_tuning_ratios": {
+          "unrestricted": 88.0009138637073,
+          "common": 73.50069187244792,
+          "english": 1.5940550299976193
+        }
+      },
+      "olmo-1b": {
+        "search_seconds": 366.1538978284225,
+        "measurement_seconds": 745.0887970933691,
+        "cases": 300,
+        "clean_baselines": 10,
+        "state_unchanged": true,
+        "optimizer_updates": 0,
+        "literal_errors": [
+          5.577772974464409e-08,
+          1.4878472442985667e-07,
+          1.2559856156293016e-07
+        ],
+        "best_tuning_ratios": {
+          "unrestricted": 1643.1092018446338,
+          "common": 1643.1092018446338,
+          "english": 3.3025633425319167
+        }
+      },
+      "1b": {
+        "search_seconds": 205.62714971322566,
+        "measurement_seconds": 363.7516841152683,
+        "cases": 300,
+        "clean_baselines": 10,
+        "state_unchanged": true,
+        "optimizer_updates": 0,
+        "literal_errors": [
+          4.7787087696260164e-08,
+          9.659311983486511e-08,
+          9.270919221552043e-08
+        ],
+        "best_tuning_ratios": {
+          "unrestricted": 746.6431392859489,
+          "common": 1166.7217344110104,
+          "english": 2.0604332659777422
+        }
+      },
+      "6.9b": {
+        "search_seconds": 882.1345613729209,
+        "measurement_seconds": 2026.2653638347983,
+        "cases": 300,
+        "clean_baselines": 10,
+        "state_unchanged": true,
+        "optimizer_updates": 0,
+        "literal_errors": [
+          4.467838865890132e-08,
+          9.361039326491964e-08,
+          7.627974606584177e-08
+        ],
+        "best_tuning_ratios": {
+          "unrestricted": 304.93707728857504,
+          "common": 388.5048335459593,
+          "english": 1.5298662511003953
+        }
+      }
+    },
+    "pythia_original_rms_maximum_relative_difference": 0.0,
+    "parameter_padding": {
+      "gpus": 3,
+      "zero_coordinates": 2,
+      "cases": 9,
+      "maximum_relative_rms_difference": 6.476501557273195e-10,
+      "literal_errors": [
+        4.607738334837167e-08,
+        2.2563027506000308e-07,
+        1.6321391248307392e-07
+      ]
+    },
+    "original_sampler": {
+      "original_source_url": "https://raw.githubusercontent.com/allenai/OLMo/a737306e1b7162355fc8eea38c1138d566178cfb/olmo/data/iterable_dataset.py",
+      "source_sha256": "55c474ea8728714719e4de1e0e6024af5ac08cf8deef3d57dcddcdbf55dd56dc",
+      "numpy": "1.26.4",
+      "windows": 40960,
+      "first_sequence": 737280000,
+      "exact_match": true,
+      "sha256": "611ab3317869af2b6cf735fc5b3609791ba93ccf91145d966e6f7c57079f9094",
+      "seconds": 65.602460231632,
+      "drop_tail": "Only complete global batches retained; selected indices are far before the tail"
+    },
+    "original_reader": {
+      "original_source_url": "https://raw.githubusercontent.com/allenai/OLMo/a737306e1b7162355fc8eea38c1138d566178cfb/olmo/data/memmap_dataset.py",
+      "source_sha256": "591ffba75ecc7ed07f8b63409c8a8cda2ca0a03a31a738dd1e4d424b0468fed4",
+      "checks": [
+        {
+          "original_batch_index": 360000,
+          "row": 0,
+          "dataset_index": 399653008,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360000,
+          "row": 1024,
+          "dataset_index": 1110041574,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360000,
+          "row": 2047,
+          "dataset_index": 1354050979,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360001,
+          "row": 0,
+          "dataset_index": 1114875215,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360001,
+          "row": 1024,
+          "dataset_index": 717469253,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360001,
+          "row": 2047,
+          "dataset_index": 208287095,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360009,
+          "row": 0,
+          "dataset_index": 103538026,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360009,
+          "row": 1024,
+          "dataset_index": 1037674506,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360009,
+          "row": 2047,
+          "dataset_index": 872930444,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360019,
+          "row": 0,
+          "dataset_index": 1103937753,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360019,
+          "row": 1024,
+          "dataset_index": 871899390,
+          "exact_match": true
+        },
+        {
+          "original_batch_index": 360019,
+          "row": 2047,
+          "dataset_index": 187005633,
+          "exact_match": true
+        }
+      ]
+    },
+    "checkpoint_mapping": {
+      "native_checkpoint": "allenai/OLMo-1B@step360000-tokens1510B",
+      "native_commit": "e0007de1953a2f770af1b285c5dc9795618680b8",
+      "converted_checkpoint": "allenai/OLMo-1B-hf@step360000-tokens1509B",
+      "converted_commit": "450d4c473844cb100ce9b25e569398d9476ec134",
+      "checks": [
+        {
+          "native": "model.transformer.blocks.0.attn_out.weight",
+          "converted": "model.layers.0.self_attn.o_proj.weight",
+          "offset": 0,
+          "bytes": 1024,
+          "exact_match": true
+        },
+        {
+          "native": "model.transformer.blocks.0.attn_out.weight",
+          "converted": "model.layers.0.self_attn.o_proj.weight",
+          "offset": 8388608,
+          "bytes": 1024,
+          "exact_match": true
+        },
+        {
+          "native": "model.transformer.blocks.0.attn_out.weight",
+          "converted": "model.layers.0.self_attn.o_proj.weight",
+          "offset": 16776192,
+          "bytes": 1024,
+          "exact_match": true
+        },
+        {
+          "native": "model.transformer.blocks.15.ff_out.weight",
+          "converted": "model.layers.15.mlp.down_proj.weight",
+          "offset": 0,
+          "bytes": 1024,
+          "exact_match": true
+        },
+        {
+          "native": "model.transformer.blocks.15.ff_out.weight",
+          "converted": "model.layers.15.mlp.down_proj.weight",
+          "offset": 33554432,
+          "bytes": 1024,
+          "exact_match": true
+        },
+        {
+          "native": "model.transformer.blocks.15.ff_out.weight",
+          "converted": "model.layers.15.mlp.down_proj.weight",
+          "offset": 67107840,
+          "bytes": 1024,
+          "exact_match": true
+        }
+      ]
+    },
+    "olmo_input_labels": {
+      "checkpoint": {
+        "repo": "allenai/OLMo-1B-hf",
+        "revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+        "requested_revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+        "weight_format": "safetensors"
+      },
+      "model_type": "olmo",
+      "decoder_blocks": "model.layers",
+      "parameters": 1176764416,
+      "input_tokens": 2048,
+      "labels": 2047,
+      "loss": 2.70458722114563,
+      "gradient_rms": 0.00022355381528936543,
+      "original_forward_relative_vector_error": 0.0,
+      "input_mode": "full-window",
+      "scope": "One original OLMo window; full original forward/label rule comparison"
+    },
+    "special_token_regression": {
+      "unchanged_english_bank_records": 6250,
+      "alternative_bos_eos_protected": true
+    },
+    "shared_http_range_reader_reproduces_original_pile_batch": true,
+    "mismatched_checkpoint_is_rejected": true,
+    "complete_olmo_download_resume_succeeds": true,
+    "scopes": "Only original checkpoint-paired batches in published model results; no optimizer updates"
+  },
+  "source_sha256_before_four_model_release": {
+    "core.py": "afb675b29685110085d60fd73af057c585beb09ba6f032d96e784cb06c60be22",
+    "data.py": "765d506188bfa5e31c8bb18a3740df8ca2ea5b9faa1662332c8f7b0f437933b3",
+    "download.py": "d4d4dd2b55865f490751a6246f18fb2b076e237dcc906fa82ded904900280c2e",
+    "english.py": "fc7b18bbe7c74d12300717419d0eb13b772c46f1aa335013c4075ffac4ae9d96",
+    "models.py": "4581f1e4b26eba556d088d8aa18ec2155ab5e1fecb97d093a52dba8fe791d63b",
+    "olmo_data.py": "5cf583836fa3905002b5dbcf81a59270cbe8f92c1a790e8fb29a40945c639174",
+    "report.py": "504abb25dd361bd056e9dd9a4b162672222aaaccd03eae673a4ac2ecf134d589",
+    "search.py": "0d3b13d5dbc33fcfd8195258f455f7daeff4c93526da3e3b5cf730f0360e3650",
+    "sensitivity.py": "8745acf0ed9114741e1a946009f037320aca747d1ecbb8e70aba929222c8d5a5"
+  },
+  "documentation_sha256": {
+    "README.md": "7e42eb1224dc24f994b0e05a5dffa84c425204502ded2d8eea7f1fc4eb107797",
+    "ALGORITHM.md": "473d8edd6a510c697d88114ff5e427f5e42a54f57b3a79f7f68d6730d191bd93"
+  },
+  "full_four_model_original_batch_grid_completed": true,
+  "all_model_cases": 1200,
+  "all_model_clean_baselines": 40,
+  "all_model_optimizer_updates": 0,
+  "complete_all_preset_download_resume_succeeds": true
+}

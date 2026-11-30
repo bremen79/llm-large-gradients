@@ -1,0 +1,3654 @@
+{
+  "search_config": {
+    "model": "olmo-1b",
+    "checkpoint": {
+      "repo": "allenai/OLMo-1B-hf",
+      "revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+      "requested_revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+      "weight_format": "safetensors"
+    },
+    "source": {
+      "format_version": 2,
+      "checkpoint": {
+        "repo": "allenai/OLMo-1B-hf",
+        "revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+        "step": 360000
+      },
+      "original_batches": true,
+      "dataset": "allenai/dolma",
+      "source_metadata": {
+        "code_commit": "a737306e1b7162355fc8eea38c1138d566178cfb",
+        "config_url": "https://raw.githubusercontent.com/allenai/OLMo/a737306e1b7162355fc8eea38c1138d566178cfb/configs/official/OLMo-1B.yaml",
+        "config_sha256": "ab74e6cfa4f609b43da645f5de6b65074f566a27bee26656c4bd69012e10fd3e",
+        "seed": 6198,
+        "epoch": 0,
+        "batch_size": 2048,
+        "input_length": 2048,
+        "dtype": "uint16",
+        "files": [
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-000-00000.npy",
+            "bytes": 34359737144,
+            "etag": "\"ac8c5120de434900c14f15a6d9b8f9eb-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-000-00001.npy",
+            "bytes": 115896414,
+            "etag": "\"5c9a601d35343d033e18ffdd89643f56-14\"",
+            "sequences": 28295
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-001-00000.npy",
+            "bytes": 25322016208,
+            "etag": "\"8d5605dee1191988ff844fe657abdf48-3019\"",
+            "sequences": 6182132
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-002-00000.npy",
+            "bytes": 33429576930,
+            "etag": "\"a4f4da6be150b1961c8e16a2419074b4-3986\"",
+            "sequences": 8161517
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-003-00000.npy",
+            "bytes": 32913790408,
+            "etag": "\"b5acdadaa2321a902d314f3a32d22bae-3924\"",
+            "sequences": 8035593
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-004-00000.npy",
+            "bytes": 34359738086,
+            "etag": "\"fbb32d7380c7cccb2b1f11241f95e122-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-004-00001.npy",
+            "bytes": 45164398,
+            "etag": "\"8f32bcdff59ff0efcc38c618cfa115df-6\"",
+            "sequences": 11026
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-005-00000.npy",
+            "bytes": 34359737358,
+            "etag": "\"bda5a2a1545f9313e2d7942b0f0ccd01-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-005-00001.npy",
+            "bytes": 1108169728,
+            "etag": "\"1acd6d1f50c710a3369abbf1dd3fdaa6-133\"",
+            "sequences": 270549
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-006-00000.npy",
+            "bytes": 34359736994,
+            "etag": "\"4ac298862cf571b70a6f5aa69a122858-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-006-00001.npy",
+            "bytes": 1176427664,
+            "etag": "\"c2e20d014bab67ceee496c777bd32528-141\"",
+            "sequences": 287213
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-007-00000.npy",
+            "bytes": 33051543968,
+            "etag": "\"4dfca91e2dff9e0548ade04cbc9bbf55-3941\"",
+            "sequences": 8069224
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-008-00000.npy",
+            "bytes": 34359738254,
+            "etag": "\"a5f26382dc1e511fceff4c85943932c9-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-008-00001.npy",
+            "bytes": 2651625272,
+            "etag": "\"9cd0dab409423d61a110351c63f832d7-317\"",
+            "sequences": 647369
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-009-00000.npy",
+            "bytes": 34359737310,
+            "etag": "\"b19fcef2832c120fd6f8d0e6ab0c0012-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-009-00001.npy",
+            "bytes": 746124050,
+            "etag": "\"ec7bf2606f608002b4fff589beb8a34f-89\"",
+            "sequences": 182159
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-010-00000.npy",
+            "bytes": 34359737114,
+            "etag": "\"859c67ec09580ecd8c60cea147bac5a7-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-010-00001.npy",
+            "bytes": 3920383656,
+            "etag": "\"194ca7b40fba6c46f522b6bfe37f6229-468\"",
+            "sequences": 957124
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-011-00000.npy",
+            "bytes": 33291014838,
+            "etag": "\"68131fa3a916f92a3d639140cfe73ebe-3969\"",
+            "sequences": 8127689
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-012-00000.npy",
+            "bytes": 27041306842,
+            "etag": "\"54c3aa15dcc13b7beefa7c50f05af509-3224\"",
+            "sequences": 6601881
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-013-00000.npy",
+            "bytes": 31283720592,
+            "etag": "\"fe37aa31f0a16a8ceab384f13d8298ad-3730\"",
+            "sequences": 7637627
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-014-00000.npy",
+            "bytes": 29942894628,
+            "etag": "\"d266c3cb4c1f9cba3ef4b52f27a52b20-3570\"",
+            "sequences": 7310277
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-015-00000.npy",
+            "bytes": 27342961336,
+            "etag": "\"0c8a2c2769422f6d2a4dcc9c2c91c903-3260\"",
+            "sequences": 6675527
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-016-00000.npy",
+            "bytes": 29792700544,
+            "etag": "\"1688b75eb26c62a399fbf772952a3699-3552\"",
+            "sequences": 7273608
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-017-00000.npy",
+            "bytes": 34359737148,
+            "etag": "\"dc8a301950c3d4fd2c0b0198ce4d2ea6-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-017-00001.npy",
+            "bytes": 1079326730,
+            "etag": "\"13b21eb0d9f4637df22a3070c28a8872-129\"",
+            "sequences": 263507
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-018-00000.npy",
+            "bytes": 34359738254,
+            "etag": "\"22f2367ea7ec917c195cf6f9647dba0a-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-018-00001.npy",
+            "bytes": 6494052914,
+            "etag": "\"d75e149cadcd927c6a290845eba11578-775\"",
+            "sequences": 1585462
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-019-00000.npy",
+            "bytes": 31384643166,
+            "etag": "\"ba6aad1c64e3ffeda4036aa98fde36d7-3742\"",
+            "sequences": 7662266
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-020-00000.npy",
+            "bytes": 34359734328,
+            "etag": "\"2ce270b495c395b9ae7fbbc3e0a6d5b7-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-020-00001.npy",
+            "bytes": 17021022722,
+            "etag": "\"26738638ed49afebd641b78da3e876e2-2030\"",
+            "sequences": 4155523
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-021-00000.npy",
+            "bytes": 33282315236,
+            "etag": "\"ab005188a1eb4651c233014a72111118-3968\"",
+            "sequences": 8125565
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-022-00000.npy",
+            "bytes": 33065379492,
+            "etag": "\"144b09415b2b6bb1db864b2e65f4d4fb-3942\"",
+            "sequences": 8072602
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-023-00000.npy",
+            "bytes": 32810753478,
+            "etag": "\"59ce443d8114463dfc1e654dabed17a1-3912\"",
+            "sequences": 8010437
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-024-00000.npy",
+            "bytes": 33314126570,
+            "etag": "\"636cfde6833e2eb89e1f139e439ba908-3972\"",
+            "sequences": 8133331
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-025-00000.npy",
+            "bytes": 34359736116,
+            "etag": "\"9a9f516424659c2905557017c590bbb3-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-025-00001.npy",
+            "bytes": 1350291118,
+            "etag": "\"9e0f924e2148cfa276cdbfa55d1241e6-161\"",
+            "sequences": 329660
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-026-00000.npy",
+            "bytes": 34359737976,
+            "etag": "\"6174a6db2d38fe0aedc1bd7de43d0327-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-026-00001.npy",
+            "bytes": 1510266694,
+            "etag": "\"300dfa3ac802b50c82e0d47ab7f59340-181\"",
+            "sequences": 368717
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-027-00000.npy",
+            "bytes": 34359738338,
+            "etag": "\"ce0898b94c4c0ec85b4df8ff18824091-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-027-00001.npy",
+            "bytes": 1929985042,
+            "etag": "\"c3c24144e4375284470378fb6ab97e57-231\"",
+            "sequences": 471187
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-028-00000.npy",
+            "bytes": 34009073914,
+            "etag": "\"9855daeef7d2d6132a28ff1bf97ab9af-4055\"",
+            "sequences": 8302996
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-029-00000.npy",
+            "bytes": 27754942168,
+            "etag": "\"264c0634bd3dc1219eb8ec9dd0f296b3-3309\"",
+            "sequences": 6776108
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-030-00000.npy",
+            "bytes": 28266204986,
+            "etag": "\"253b17255511062b13ed7ee935e22989-3370\"",
+            "sequences": 6900928
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-031-00000.npy",
+            "bytes": 31268757222,
+            "etag": "\"fb2d4c945cd96a7ba903605c51baada8-3728\"",
+            "sequences": 7633973
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-032-00000.npy",
+            "bytes": 31496503770,
+            "etag": "\"85fb03ebbd685ecebc8f09205deb8f1b-3755\"",
+            "sequences": 7689576
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-033-00000.npy",
+            "bytes": 34359737908,
+            "etag": "\"f1aaf134b712ddd945463a8aea594bd7-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-033-00001.npy",
+            "bytes": 4233278226,
+            "etag": "\"c01066ab0704a3bdace5049151c9e636-505\"",
+            "sequences": 1033515
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-034-00000.npy",
+            "bytes": 34359737986,
+            "etag": "\"92bd6f88cb262cbf2116fc17a02e6f69-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-034-00001.npy",
+            "bytes": 1174972570,
+            "etag": "\"89a74770007c93c736e2acc8e83cd95c-141\"",
+            "sequences": 286858
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-035-00000.npy",
+            "bytes": 34359738174,
+            "etag": "\"bd7db1f4c5dfea9992926d28fa73db05-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-035-00001.npy",
+            "bytes": 5454516832,
+            "etag": "\"2c74fee84b074ead28ed4cc85f9eeb04-651\"",
+            "sequences": 1331669
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-036-00000.npy",
+            "bytes": 34359732218,
+            "etag": "\"8ec96a67f4e8c8c7ff5326a45bca76b0-4096\"",
+            "sequences": 8388606
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-036-00001.npy",
+            "bytes": 7074563812,
+            "etag": "\"8df519501f9b10f976bb013cf6332f3e-844\"",
+            "sequences": 1727188
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-037-00000.npy",
+            "bytes": 26020964004,
+            "etag": "\"df59efa0445a8574410a59bf576130a1-3102\"",
+            "sequences": 6352774
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-038-00000.npy",
+            "bytes": 28017557454,
+            "etag": "\"35cdd85b59f55561d2b90939b75250ec-3340\"",
+            "sequences": 6840223
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-039-00000.npy",
+            "bytes": 34359736746,
+            "etag": "\"8a9dc9a441264c2dd7cccbe3d6ad34b2-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-039-00001.npy",
+            "bytes": 4798957848,
+            "etag": "\"b0d363a6c9b05fbee275a3d3a17c62b3-573\"",
+            "sequences": 1171620
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-040-00000.npy",
+            "bytes": 27155990014,
+            "etag": "\"a6088053e9d8897188349685308edef7-3238\"",
+            "sequences": 6629880
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-041-00000.npy",
+            "bytes": 28708093888,
+            "etag": "\"528977fee7da6a75394896b1821923e4-3423\"",
+            "sequences": 7008811
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-042-00000.npy",
+            "bytes": 29476025410,
+            "etag": "\"4aa747aabfe94ab402d26ae3b1034840-3514\"",
+            "sequences": 7196295
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-043-00000.npy",
+            "bytes": 33772992788,
+            "etag": "\"94097d87566d5a6632b3118b664bbe63-4027\"",
+            "sequences": 8245359
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-044-00000.npy",
+            "bytes": 33098663118,
+            "etag": "\"d7c1379e0b8dc5444367b61de896bdbf-3946\"",
+            "sequences": 8080728
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-045-00000.npy",
+            "bytes": 34359738310,
+            "etag": "\"c9668f59486771fa9d6b21423c1c6822-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-045-00001.npy",
+            "bytes": 4699990304,
+            "etag": "\"81ea3b5d73ae84acf425bbc6c8427e9a-561\"",
+            "sequences": 1147458
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-046-00000.npy",
+            "bytes": 30207827744,
+            "etag": "\"0dca9c575e989565dcfec0ec040d8524-3602\"",
+            "sequences": 7374957
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-047-00000.npy",
+            "bytes": 34359737104,
+            "etag": "\"0abf76ec9b14d496d2126d4c35a3dd37-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-047-00001.npy",
+            "bytes": 1372385288,
+            "etag": "\"43d00b8902fd24807ae0d3e030b5ee15-164\"",
+            "sequences": 335055
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-048-00000.npy",
+            "bytes": 26717088130,
+            "etag": "\"38facbe1f7236b8fc09825870bde04b0-3185\"",
+            "sequences": 6522726
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-049-00000.npy",
+            "bytes": 34208908770,
+            "etag": "\"67f2f6032b19a68da6e0f9c336ea9d6c-4079\"",
+            "sequences": 8351784
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-050-00000.npy",
+            "bytes": 30596078530,
+            "etag": "\"35b1187cca749df5674e838c7b188af6-3648\"",
+            "sequences": 7469745
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-051-00000.npy",
+            "bytes": 30940502506,
+            "etag": "\"bd52f76ded0a15c48a39153c0531cf47-3689\"",
+            "sequences": 7553833
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-052-00000.npy",
+            "bytes": 25334327862,
+            "etag": "\"00e2eaba219f4e3de9571446ba67ae0c-3021\"",
+            "sequences": 6185138
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-053-00000.npy",
+            "bytes": 28788887864,
+            "etag": "\"ae4ba6256e2ea2633a4adf30d6c650bc-3432\"",
+            "sequences": 7028537
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-054-00000.npy",
+            "bytes": 30352973608,
+            "etag": "\"b7c4274873517a90c5ec95047c8bd1c3-3619\"",
+            "sequences": 7410393
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-055-00000.npy",
+            "bytes": 31371110524,
+            "etag": "\"bf5856de95006fc28ae23f063e8f7d69-3740\"",
+            "sequences": 7658962
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-056-00000.npy",
+            "bytes": 28738757970,
+            "etag": "\"075110f5d04c6a5e5fb2ce8967c5b9c3-3426\"",
+            "sequences": 7016298
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-057-00000.npy",
+            "bytes": 33052165828,
+            "etag": "\"c86ece085f9913930cdba8956b2adcff-3941\"",
+            "sequences": 8069376
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-058-00000.npy",
+            "bytes": 29696375758,
+            "etag": "\"ab99ca2f59dc2bd1f8e125904a8da732-3541\"",
+            "sequences": 7250091
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-059-00000.npy",
+            "bytes": 28841916618,
+            "etag": "\"20aa1ca6acbe682545faa41b3e7e576e-3439\"",
+            "sequences": 7041483
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-060-00000.npy",
+            "bytes": 33906968798,
+            "etag": "\"77d08d75e2454ca008086403c5456a81-4043\"",
+            "sequences": 8278068
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-061-00000.npy",
+            "bytes": 33863163222,
+            "etag": "\"fd6d7cf1b9118abe4803b3adb4e88105-4037\"",
+            "sequences": 8267373
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-062-00000.npy",
+            "bytes": 27506525304,
+            "etag": "\"3b7792e56df173f39ba3c8bec0169cab-3280\"",
+            "sequences": 6715460
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-063-00000.npy",
+            "bytes": 33924066826,
+            "etag": "\"301cc4cfa59d490528687fd19e77e049-4045\"",
+            "sequences": 8282242
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-064-00000.npy",
+            "bytes": 34359736440,
+            "etag": "\"7a422122947e16c38b942cca5eaa58d0-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-064-00001.npy",
+            "bytes": 2930613294,
+            "etag": "\"d04f5d3f4ce4b79779ab62f5d9e2fffb-350\"",
+            "sequences": 715481
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-065-00000.npy",
+            "bytes": 34359737158,
+            "etag": "\"691a606cafff9e55b1e95cd18ceec74b-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-065-00001.npy",
+            "bytes": 1992994136,
+            "etag": "\"e976c460a710d3641d9606f4164ed92f-238\"",
+            "sequences": 486570
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-066-00000.npy",
+            "bytes": 34359736454,
+            "etag": "\"93ea14e1ce0b1144594303b07da901e2-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-066-00001.npy",
+            "bytes": 6005949904,
+            "etag": "\"81c3db8844eaee9486c85ebe015f9e89-716\"",
+            "sequences": 1466296
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-067-00000.npy",
+            "bytes": 34359686634,
+            "etag": "\"79c995d66ef47378171d77e6b955898e-4096\"",
+            "sequences": 8388595
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-067-00001.npy",
+            "bytes": 723515712,
+            "etag": "\"65f18f0d773deaf0f3a0470f3b95db85-87\"",
+            "sequences": 176639
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-068-00000.npy",
+            "bytes": 34359712140,
+            "etag": "\"641c061e12ae7d94111906d5a4656286-4096\"",
+            "sequences": 8388601
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-068-00001.npy",
+            "bytes": 2155666128,
+            "etag": "\"a4be9f0167547ce9929d928bda591b61-257\"",
+            "sequences": 526285
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-069-00000.npy",
+            "bytes": 34359735548,
+            "etag": "\"8856ded371dcd9439442e149a9565ae6-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-069-00001.npy",
+            "bytes": 12553215396,
+            "etag": "\"897c9495c682983d2f7ac0b88004896d-1497\"",
+            "sequences": 3064749
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-070-00000.npy",
+            "bytes": 28744728990,
+            "etag": "\"408eee3a9d895d0a0d0e1fb9b24289a3-3427\"",
+            "sequences": 7017756
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-071-00000.npy",
+            "bytes": 32918351144,
+            "etag": "\"6df749a0850f3411658d7cd2795009a6-3925\"",
+            "sequences": 8036706
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-072-00000.npy",
+            "bytes": 30781490312,
+            "etag": "\"ef2d3380452e6b590fdf648883c7d74b-3670\"",
+            "sequences": 7515012
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-073-00000.npy",
+            "bytes": 32358114466,
+            "etag": "\"b8c3ca0fa0a6825a849d7a650e8cc845-3858\"",
+            "sequences": 7899930
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-074-00000.npy",
+            "bytes": 34359737110,
+            "etag": "\"0cc614f3d39279dad1e02b222f64e569-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-074-00001.npy",
+            "bytes": 2242095308,
+            "etag": "\"1e86fc17636fcdb84905abb859ebbe43-268\"",
+            "sequences": 547386
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-075-00000.npy",
+            "bytes": 34359736384,
+            "etag": "\"cbee5fed361924edb42a87eb3e653bb9-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-075-00001.npy",
+            "bytes": 240703544,
+            "etag": "\"071849c1b9f39e1095a0432806e48bf1-29\"",
+            "sequences": 58765
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-076-00000.npy",
+            "bytes": 34359737404,
+            "etag": "\"be4e38a7ad1ba20a1ec29fe8a6ca9677-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-076-00001.npy",
+            "bytes": 5345578112,
+            "etag": "\"b42f8654addc5bd3f4bf75f40f7bb0f3-638\"",
+            "sequences": 1305072
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-077-00000.npy",
+            "bytes": 26922532588,
+            "etag": "\"d72a02fb146b8d81c23bcdb263b6b244-3210\"",
+            "sequences": 6572883
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-078-00000.npy",
+            "bytes": 34359674760,
+            "etag": "\"2fe57bbd25d55664bcc6cb91219b4734-4096\"",
+            "sequences": 8388592
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-078-00001.npy",
+            "bytes": 5339736416,
+            "etag": "\"f45c925a494f07401b87f6ed0b026525-637\"",
+            "sequences": 1303646
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-079-00000.npy",
+            "bytes": 34359737410,
+            "etag": "\"7f09ca300b8b3f464fdf1d823c370856-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-079-00001.npy",
+            "bytes": 406570946,
+            "etag": "\"c9f13500b718b4f2f427904bd8f86100-49\"",
+            "sequences": 99260
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-080-00000.npy",
+            "bytes": 34320354506,
+            "etag": "\"248bd2ddc8a06c3b7155c848c779fa71-4092\"",
+            "sequences": 8378992
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-081-00000.npy",
+            "bytes": 33040388218,
+            "etag": "\"6e7c8aba88304d811e0deb99fcad7029-3939\"",
+            "sequences": 8066501
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-082-00000.npy",
+            "bytes": 32330512110,
+            "etag": "\"daee618297c57e45b36262aff5b8cc4b-3855\"",
+            "sequences": 7893191
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-083-00000.npy",
+            "bytes": 34359737708,
+            "etag": "\"c74d82ac81437076e96afcd61d29cc8c-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-083-00001.npy",
+            "bytes": 2539943412,
+            "etag": "\"eb79e5333db9cb2635ef25ea7661c53e-303\"",
+            "sequences": 620103
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-084-00000.npy",
+            "bytes": 32503298566,
+            "etag": "\"a9a4aacc7c7f7de77ea00a42ecfcaa8d-3875\"",
+            "sequences": 7935375
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-085-00000.npy",
+            "bytes": 28572302082,
+            "etag": "\"a9c988a602bd074973dd91ece4b8249c-3407\"",
+            "sequences": 6975659
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-086-00000.npy",
+            "bytes": 31463017424,
+            "etag": "\"57058d868a47d2e375f94a9f9fdc0772-3751\"",
+            "sequences": 7681400
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-087-00000.npy",
+            "bytes": 31455523204,
+            "etag": "\"207f5c48e786dcb0463e817f70dd1fab-3750\"",
+            "sequences": 7679571
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-088-00000.npy",
+            "bytes": 34359738154,
+            "etag": "\"6a5c412e7e1ac152daabdd0d621382a5-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-088-00001.npy",
+            "bytes": 2750320904,
+            "etag": "\"fe6e64f53d145c0fb317164c62acdcda-328\"",
+            "sequences": 671465
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-089-00000.npy",
+            "bytes": 34359738176,
+            "etag": "\"1305f5e4aad234de11a9ef6921a6753d-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-089-00001.npy",
+            "bytes": 1091416898,
+            "etag": "\"0cf34170461c390e19bf4414e7d7b0ef-131\"",
+            "sequences": 266459
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-090-00000.npy",
+            "bytes": 34359736936,
+            "etag": "\"ec621dc2e0be67a4b6c27a4680d5dba2-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-090-00001.npy",
+            "bytes": 1061186958,
+            "etag": "\"65eae12e2dc38090cff45787e41c0116-127\"",
+            "sequences": 259078
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-091-00000.npy",
+            "bytes": 34322533574,
+            "etag": "\"304ed4ce02e53c11933f05c422edae21-4092\"",
+            "sequences": 8379524
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-092-00000.npy",
+            "bytes": 32663767908,
+            "etag": "\"116486a0c3622a1068e33217057fd604-3894\"",
+            "sequences": 7974552
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-093-00000.npy",
+            "bytes": 29034031924,
+            "etag": "\"d0519d6ad801181e716945162f986f09-3462\"",
+            "sequences": 7088386
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-094-00000.npy",
+            "bytes": 30069052892,
+            "etag": "\"7b9abfcfa16b4372a220738d0918e5ba-3585\"",
+            "sequences": 7341077
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-095-00000.npy",
+            "bytes": 31052171600,
+            "etag": "\"2594780b0466f53b5c9fd66b4ad5c150-3702\"",
+            "sequences": 7581096
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-096-00000.npy",
+            "bytes": 34359737878,
+            "etag": "\"1da5804def9d5cf0b431aff378c18273-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-096-00001.npy",
+            "bytes": 3139298436,
+            "etag": "\"4dd8ac2fd04cae0cde4ba2e31457a730-375\"",
+            "sequences": 766430
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-097-00000.npy",
+            "bytes": 32519704288,
+            "etag": "\"081b626716f6100829eae7ae08a45b60-3877\"",
+            "sequences": 7939380
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-098-00000.npy",
+            "bytes": 32834223554,
+            "etag": "\"54ab4a1f834168639120414d606ecad3-3915\"",
+            "sequences": 8016167
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-099-00000.npy",
+            "bytes": 32327489536,
+            "etag": "\"70e79e037a2e72083858fd9b3eff1c1a-3854\"",
+            "sequences": 7892453
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-100-00000.npy",
+            "bytes": 30140330384,
+            "etag": "\"cedd8960f618895230b14ad95e962fdc-3594\"",
+            "sequences": 7358479
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-101-00000.npy",
+            "bytes": 27007775022,
+            "etag": "\"9633c4544d1af1e9568c800101b2f51d-3220\"",
+            "sequences": 6593695
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-102-00000.npy",
+            "bytes": 34359737610,
+            "etag": "\"f48dd55e9b1226d5715a3dcba5eb5705-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-102-00001.npy",
+            "bytes": 2981321684,
+            "etag": "\"6ceea450203bbac633929dac06d9d899-356\"",
+            "sequences": 727861
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-103-00000.npy",
+            "bytes": 32132336082,
+            "etag": "\"8554ffcf1263c724d1abaf7d4b9d1c6a-3831\"",
+            "sequences": 7844808
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-104-00000.npy",
+            "bytes": 34114558014,
+            "etag": "\"34d1c2b448844b0dcb525d17e20c14e4-4067\"",
+            "sequences": 8328749
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-105-00000.npy",
+            "bytes": 34359657428,
+            "etag": "\"84a4e7ac878e94e7c32c404ea47bcb5f-4096\"",
+            "sequences": 8388588
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-105-00001.npy",
+            "bytes": 2130138744,
+            "etag": "\"4e0d52afe4624f485cf594feb0299df6-254\"",
+            "sequences": 520053
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-106-00000.npy",
+            "bytes": 34124520884,
+            "etag": "\"8f6d50729c1276e11f20aa62944497d3-4068\"",
+            "sequences": 8331181
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-107-00000.npy",
+            "bytes": 28963290522,
+            "etag": "\"7253e71b311637d35654869371676f00-3453\"",
+            "sequences": 7071115
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-108-00000.npy",
+            "bytes": 30172008414,
+            "etag": "\"5606074d10f8282c29e75674ca33ef2d-3597\"",
+            "sequences": 7366212
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-109-00000.npy",
+            "bytes": 29321302974,
+            "etag": "\"165fbbf59d0c993560d58fb949bf5acf-3496\"",
+            "sequences": 7158521
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-110-00000.npy",
+            "bytes": 30718912656,
+            "etag": "\"4399bbbab18e799f96a9180c9cb21fe7-3662\"",
+            "sequences": 7499734
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-111-00000.npy",
+            "bytes": 33820647384,
+            "etag": "\"255ce8c6199b65eb8f8e35a0938a8a17-4032\"",
+            "sequences": 8256993
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-112-00000.npy",
+            "bytes": 34359735398,
+            "etag": "\"7f5ed1f1ab791554919c50f2fdaec9c1-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-112-00001.npy",
+            "bytes": 2603552156,
+            "etag": "\"40660c877d0b991cea1487d52f311bb4-311\"",
+            "sequences": 635632
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-113-00000.npy",
+            "bytes": 26649143608,
+            "etag": "\"3eabfb21046c0339f6cb7fd893fa9acb-3177\"",
+            "sequences": 6506138
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-114-00000.npy",
+            "bytes": 27258123564,
+            "etag": "\"9ff70fefe14e7fe1750304dd6ae78cc6-3250\"",
+            "sequences": 6654815
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-115-00000.npy",
+            "bytes": 29561320494,
+            "etag": "\"f92955d814c4f0be3dfa543cd8b40d08-3524\"",
+            "sequences": 7217119
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-116-00000.npy",
+            "bytes": 29235662126,
+            "etag": "\"485d41aeaee0782a7eb4ab86c64d23eb-3486\"",
+            "sequences": 7137612
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-117-00000.npy",
+            "bytes": 24960075796,
+            "etag": "\"6080edd45fbccac4e5e543f7bebac54e-2976\"",
+            "sequences": 6093768
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-118-00000.npy",
+            "bytes": 34359738038,
+            "etag": "\"ef63b8a38048c5c22424db429f08daf1-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-118-00001.npy",
+            "bytes": 4317651806,
+            "etag": "\"cd047aaa6ee109f6b478e0a8a3b93e21-515\"",
+            "sequences": 1054114
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-119-00000.npy",
+            "bytes": 31986136646,
+            "etag": "\"96ba8871ae566cb738cb2be497fe9ad4-3814\"",
+            "sequences": 7809115
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-120-00000.npy",
+            "bytes": 34359735928,
+            "etag": "\"b73ca22bb55a3b00144e97a6efa99bff-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-120-00001.npy",
+            "bytes": 6779409394,
+            "etag": "\"fbcc6f72a73d0d2983d20762baf21d02-809\"",
+            "sequences": 1655129
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-121-00000.npy",
+            "bytes": 23991267514,
+            "etag": "\"6ffc3ce8322d78705f8ecdc61c91d745-2860\"",
+            "sequences": 5857243
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-122-00000.npy",
+            "bytes": 30985358104,
+            "etag": "\"24e6587d76a087564063302e7305c1f5-3694\"",
+            "sequences": 7564784
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-123-00000.npy",
+            "bytes": 31888402954,
+            "etag": "\"d33c98fa60de8188ba2b3b47ecd10fea-3802\"",
+            "sequences": 7785254
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-124-00000.npy",
+            "bytes": 29300768996,
+            "etag": "\"f4ddfbf941191a2af10607ffcfc6061f-3493\"",
+            "sequences": 7153508
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-125-00000.npy",
+            "bytes": 31375936196,
+            "etag": "\"edef2278d9ddd8184488e6396861ef24-3741\"",
+            "sequences": 7660140
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-126-00000.npy",
+            "bytes": 34359737596,
+            "etag": "\"76548f82fe38e3061fe9c8691497dd31-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-126-00001.npy",
+            "bytes": 936659336,
+            "etag": "\"b4c641629a0cb33941c10b59a87b96f8-112\"",
+            "sequences": 228676
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-127-00000.npy",
+            "bytes": 30973641092,
+            "etag": "\"d5903410a9a4e399b2326d45a66c5409-3693\"",
+            "sequences": 7561924
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-128-00000.npy",
+            "bytes": 28888674524,
+            "etag": "\"831e5385b35334a6ecfa4b2cdb58db37-3444\"",
+            "sequences": 7052899
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-129-00000.npy",
+            "bytes": 32332051680,
+            "etag": "\"d6defccf92a38c8e067b886b2d287e07-3855\"",
+            "sequences": 7893567
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-130-00000.npy",
+            "bytes": 26663803354,
+            "etag": "\"af005ac8e193e9dde10d4efa609c3a88-3179\"",
+            "sequences": 6509717
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-131-00000.npy",
+            "bytes": 32799681712,
+            "etag": "\"b51153185cfed67cdd6d75d8f7313d28-3911\"",
+            "sequences": 8007734
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-132-00000.npy",
+            "bytes": 32274181706,
+            "etag": "\"a370dab6f311d5091c49d43fb5771117-3848\"",
+            "sequences": 7879438
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-133-00000.npy",
+            "bytes": 26955575662,
+            "etag": "\"83b3a6076c1ff1a574e53b39533c40f5-3214\"",
+            "sequences": 6580951
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-134-00000.npy",
+            "bytes": 27037996320,
+            "etag": "\"326df0bdae0ee2adba5f9a8e80675985-3224\"",
+            "sequences": 6601073
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-135-00000.npy",
+            "bytes": 32760562018,
+            "etag": "\"3ed3b7c7e35f34e44c330bbb8b5f10fb-3906\"",
+            "sequences": 7998184
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-136-00000.npy",
+            "bytes": 29975622492,
+            "etag": "\"0eedfc08b2b87982750314afe8dd61d2-3574\"",
+            "sequences": 7318267
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-137-00000.npy",
+            "bytes": 33056757474,
+            "etag": "\"df8cdd67398daf86e42017066c38586c-3941\"",
+            "sequences": 8070497
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-138-00000.npy",
+            "bytes": 32640807002,
+            "etag": "\"894b9646b17effd0ab600356cdf9ebd3-3892\"",
+            "sequences": 7968947
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-139-00000.npy",
+            "bytes": 34359738206,
+            "etag": "\"4abefddd32ed05079a61a0ae1fe95760-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-139-00001.npy",
+            "bytes": 2684597786,
+            "etag": "\"85cb882d1914701b67b700fc8aa5e089-321\"",
+            "sequences": 655419
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-140-00000.npy",
+            "bytes": 30842158676,
+            "etag": "\"f0812045ea0547e81e7be4dcc48e0ae8-3677\"",
+            "sequences": 7529823
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-141-00000.npy",
+            "bytes": 32066031680,
+            "etag": "\"25710cdd1c75517a16269160bd2ebb34-3823\"",
+            "sequences": 7828621
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-142-00000.npy",
+            "bytes": 33996748870,
+            "etag": "\"0460d2843a88ce1dc2a26ac3deb3b1ea-4053\"",
+            "sequences": 8299987
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-143-00000.npy",
+            "bytes": 34359737914,
+            "etag": "\"6d4d236a71b0db82ab5b9c960c80a4fc-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-143-00001.npy",
+            "bytes": 3421669686,
+            "etag": "\"649ae4865e048a3ed139cca4c9c8360e-408\"",
+            "sequences": 835368
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-144-00000.npy",
+            "bytes": 31968468888,
+            "etag": "\"904624af0b4b123a1b0a95d2b7c05579-3811\"",
+            "sequences": 7804801
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-145-00000.npy",
+            "bytes": 34359728258,
+            "etag": "\"c98aa04e787d033660cddfe183184dff-4096\"",
+            "sequences": 8388605
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-145-00001.npy",
+            "bytes": 829932592,
+            "etag": "\"232ac5d6bc9b83d8757b6f6cba809cae-99\"",
+            "sequences": 202620
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-146-00000.npy",
+            "bytes": 29611829590,
+            "etag": "\"c228e9869e6ddc60ad3c48e46dd2008a-3531\"",
+            "sequences": 7229450
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-147-00000.npy",
+            "bytes": 34359737856,
+            "etag": "\"30e4515f2f9e651be7944e93f228a855-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-147-00001.npy",
+            "bytes": 1093387390,
+            "etag": "\"96ae899531894fc78fb58581edd320e3-131\"",
+            "sequences": 266940
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-148-00000.npy",
+            "bytes": 32415958380,
+            "etag": "\"a797ba3604690defdf4c31cee59dadb8-3865\"",
+            "sequences": 7914052
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-149-00000.npy",
+            "bytes": 34359725860,
+            "etag": "\"53cc57e8d4163be8818749509931222d-4096\"",
+            "sequences": 8388604
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-149-00001.npy",
+            "bytes": 3133451920,
+            "etag": "\"72022aee5ca66acd65866d921e977504-374\"",
+            "sequences": 765002
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-150-00000.npy",
+            "bytes": 30169512550,
+            "etag": "\"e26903f08e9c1895a28f6675f542362d-3597\"",
+            "sequences": 7365603
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-151-00000.npy",
+            "bytes": 34359738128,
+            "etag": "\"4a7f7c54b58e7d4ca67a2b05fe4d85a5-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-151-00001.npy",
+            "bytes": 1740231284,
+            "etag": "\"cca3c3a53fcaa61672bbca3fb6c65a30-208\"",
+            "sequences": 424861
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-152-00000.npy",
+            "bytes": 34359737394,
+            "etag": "\"50d2eb114773d370edd5ea74ac60842c-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-152-00001.npy",
+            "bytes": 1949494430,
+            "etag": "\"68643a99e664e20d3cdcb765b8c5e3fe-233\"",
+            "sequences": 475950
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-153-00000.npy",
+            "bytes": 34359738108,
+            "etag": "\"7093aaf62a4fbdf8871cb44da60ad220-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-153-00001.npy",
+            "bytes": 386930758,
+            "etag": "\"a05f68946284730ac8ec0e4d0e24511b-47\"",
+            "sequences": 94465
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-154-00000.npy",
+            "bytes": 23453734274,
+            "etag": "\"76578b111f0ffe2e0bd99f75d66cff36-2796\"",
+            "sequences": 5726009
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-155-00000.npy",
+            "bytes": 31749748098,
+            "etag": "\"b25c3336b477d3bfa3c068d1201e04e8-3785\"",
+            "sequences": 7751403
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-156-00000.npy",
+            "bytes": 34359662436,
+            "etag": "\"a71a34e5920545735b0a1da5b12e14a7-4096\"",
+            "sequences": 8388589
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-156-00001.npy",
+            "bytes": 8211518036,
+            "etag": "\"c3918993a86087da3d1a4f2a87488d52-979\"",
+            "sequences": 2004765
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-157-00000.npy",
+            "bytes": 28771035122,
+            "etag": "\"391ae7f02763a21c51246e230471f797-3430\"",
+            "sequences": 7024178
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-158-00000.npy",
+            "bytes": 34359737542,
+            "etag": "\"bac0aad39e2516d873b70c665b90f907-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-158-00001.npy",
+            "bytes": 2318567708,
+            "etag": "\"de725bb8a55e1e9a413802bbc2e698ae-277\"",
+            "sequences": 566056
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-159-00000.npy",
+            "bytes": 31757790376,
+            "etag": "\"a4f8c14e5e5d9055dafbfb94b1b99ba5-3786\"",
+            "sequences": 7753366
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-160-00000.npy",
+            "bytes": 34359737750,
+            "etag": "\"1229fa81eb7feff31926587513710c0e-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-160-00001.npy",
+            "bytes": 4013150050,
+            "etag": "\"5e4a9cc6eea3c7b6a4f3d45e572543df-479\"",
+            "sequences": 979772
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-161-00000.npy",
+            "bytes": 34359737790,
+            "etag": "\"d86237e631fed6dec7ae5a1d938c663f-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-161-00001.npy",
+            "bytes": 3219540596,
+            "etag": "\"018719ba010b547b3fddf5a265a0f8f5-384\"",
+            "sequences": 786020
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-162-00000.npy",
+            "bytes": 30722474766,
+            "etag": "\"3eb5a86c030400e3f581034862ccfc72-3663\"",
+            "sequences": 7500604
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-163-00000.npy",
+            "bytes": 34359735452,
+            "etag": "\"001681bfede8091c57b28bf614a8bf7e-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-163-00001.npy",
+            "bytes": 4909588938,
+            "etag": "\"bcbe8be104aa4336acac0dfb8562b4e1-586\"",
+            "sequences": 1198630
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-164-00000.npy",
+            "bytes": 29606948072,
+            "etag": "\"59f250dab84a73d5b004b1e1b148c45f-3530\"",
+            "sequences": 7228258
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-165-00000.npy",
+            "bytes": 34359734508,
+            "etag": "\"1c6d88631f7ec6896f80bf57d5045a17-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-165-00001.npy",
+            "bytes": 1312062760,
+            "etag": "\"699be1de38bfa9561e3d151b63ed9023-157\"",
+            "sequences": 320327
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-166-00000.npy",
+            "bytes": 34359734074,
+            "etag": "\"bb2cf87a6e8ab9e1c0ebe7f45a42e0bd-4096\"",
+            "sequences": 8388606
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-166-00001.npy",
+            "bytes": 390094244,
+            "etag": "\"03465fa136ad2e61d7e3b2fd9b7ddc7d-47\"",
+            "sequences": 95237
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-167-00000.npy",
+            "bytes": 34359738288,
+            "etag": "\"693c303b0ec09616a69475bf8a188cf1-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-167-00001.npy",
+            "bytes": 91051266,
+            "etag": "\"6271724f77b6fa0a80ea2f9247ba4e4f-11\"",
+            "sequences": 22229
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-168-00000.npy",
+            "bytes": 31046592926,
+            "etag": "\"9de7ac28b1e40c4164b18c84d16c28b0-3702\"",
+            "sequences": 7579734
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-169-00000.npy",
+            "bytes": 28708801628,
+            "etag": "\"c6c6ed679801755aeeedc1a80fcd35f7-3423\"",
+            "sequences": 7008984
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-170-00000.npy",
+            "bytes": 33870903520,
+            "etag": "\"08da10de2487a32ee7d70a8a7582c9e5-4038\"",
+            "sequences": 8269263
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-171-00000.npy",
+            "bytes": 30894104902,
+            "etag": "\"c95c1f029e72821e22341ddf6a9313e7-3683\"",
+            "sequences": 7542506
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-172-00000.npy",
+            "bytes": 33650851268,
+            "etag": "\"828576def848f39afe6216c9bd38579e-4012\"",
+            "sequences": 8215539
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-173-00000.npy",
+            "bytes": 27674135072,
+            "etag": "\"1886b07d03c65fdbe13c782f16a34129-3300\"",
+            "sequences": 6756380
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-174-00000.npy",
+            "bytes": 34359737260,
+            "etag": "\"a2c463b491fb6a9cc39e6ee485d13a3b-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-174-00001.npy",
+            "bytes": 7553757242,
+            "etag": "\"4a6c5f7a9cfb66cdb892e51b59623759-901\"",
+            "sequences": 1844179
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-175-00000.npy",
+            "bytes": 33062985730,
+            "etag": "\"a9eda4f124103c02e54212df72781e7f-3942\"",
+            "sequences": 8072018
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-176-00000.npy",
+            "bytes": 31278733468,
+            "etag": "\"baa46bebf12b6ffaed4d64b530310d0e-3729\"",
+            "sequences": 7636409
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-177-00000.npy",
+            "bytes": 30077994054,
+            "etag": "\"8df10395cf13ce9975606b43af2f558b-3586\"",
+            "sequences": 7343260
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-178-00000.npy",
+            "bytes": 34271702472,
+            "etag": "\"7f2af6a696407f8c562eff48f0dc5151-4086\"",
+            "sequences": 8367114
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-179-00000.npy",
+            "bytes": 34359734166,
+            "etag": "\"26093d28ec58eedf1b427eee0e84be41-4096\"",
+            "sequences": 8388606
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-179-00001.npy",
+            "bytes": 10582963116,
+            "etag": "\"0bd1792434de3cdc07cafc365bfe8f5b-1262\"",
+            "sequences": 2583731
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-180-00000.npy",
+            "bytes": 32828221706,
+            "etag": "\"12138398b48bd76686651ce8b8f64161-3914\"",
+            "sequences": 8014702
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-181-00000.npy",
+            "bytes": 31376913310,
+            "etag": "\"563cd1f7dfece37d2b141bf7dcf8ffcf-3741\"",
+            "sequences": 7660379
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-182-00000.npy",
+            "bytes": 27502746552,
+            "etag": "\"100a5c7f19d8efb260f54d5b2bd969a6-3279\"",
+            "sequences": 6714537
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-183-00000.npy",
+            "bytes": 31022088900,
+            "etag": "\"821adf0e5f60c7535c1ef570ef7b464a-3699\"",
+            "sequences": 7573752
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-184-00000.npy",
+            "bytes": 31184203948,
+            "etag": "\"6f4d5b1e414f1de88a42321fd052b549-3718\"",
+            "sequences": 7613331
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-185-00000.npy",
+            "bytes": 34359738312,
+            "etag": "\"248f0c8e68b0df7c2860c5ff713c052a-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-185-00001.npy",
+            "bytes": 2723442392,
+            "etag": "\"c65891d0564b724ad98957e5e537cde5-325\"",
+            "sequences": 664902
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-186-00000.npy",
+            "bytes": 29618949470,
+            "etag": "\"9924e92a757930767817de346dc3d1cb-3531\"",
+            "sequences": 7231188
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-187-00000.npy",
+            "bytes": 32362792910,
+            "etag": "\"8c2a26a38b1e74d3e64d3b95789823f9-3858\"",
+            "sequences": 7901072
+          }
+        ]
+      },
+      "order": {
+        "method": "released-PCG64-sampler-reconstruction",
+        "published_url": "https://olmo-checkpoints.org/ai2-llm/olmo-small/46zc5fly/train_data/global_indices.npy",
+        "first_sequence": 737280000,
+        "count": 40960,
+        "seed": 6198,
+        "epoch": 0,
+        "numpy": "2.4.6",
+        "sampler_url": "https://github.com/allenai/OLMo/blob/a737306e1b7162355fc8eea38c1138d566178cfb/olmo/data/iterable_dataset.py",
+        "sha256": "611ab3317869af2b6cf735fc5b3609791ba93ccf91145d966e6f7c57079f9094"
+      },
+      "tokenizer_sha256": "442924dc2ec5e48f36bb0b1c02727a513dcaccceb471352abefecb0420b77d21",
+      "batch_sequences": 2048,
+      "input_mode": "full-window",
+      "targets_per_sequence": 2047,
+      "original_input_tokens_per_sequence": 2048,
+      "label_rule": "Original OLMo left-shift: labels=input_ids[1:], final logit unused; no repacking",
+      "batches": [
+        {
+          "index": 0,
+          "file": "00.npy",
+          "original_batch_index": 360000,
+          "sha256": "4cb98d01789a701f1115b63db08b0de4f7bfcdc34b17096d32a7e322e2cbdded",
+          "sequence_indices_sha256": "620df62b0cda4f233b16e0f5fff4fc4fcf67acab0924b1a3ed883a6a13625ee0"
+        },
+        {
+          "index": 1,
+          "file": "01.npy",
+          "original_batch_index": 360001,
+          "sha256": "fd6aded298ac92dae9972f8e95674d6447a0421fa11432e906b1c0b230d28520",
+          "sequence_indices_sha256": "f8280aa7432cd128d36a265610a6c51fc4dc5d312718551c259311d0528fce39"
+        },
+        {
+          "index": 2,
+          "file": "02.npy",
+          "original_batch_index": 360002,
+          "sha256": "4afeace1cc333e37234d03fcd6dbe0cf3e4bfc7817d8515c4ec202c9308ed2ec",
+          "sequence_indices_sha256": "427986bc7a478317803e93d2d5021ef5651de76a30ccd2c01c54917d09954f9e"
+        },
+        {
+          "index": 3,
+          "file": "03.npy",
+          "original_batch_index": 360003,
+          "sha256": "b1fd7508da2a7458fccc6402bd7061f16944e31a51f55bb1dd907fac971370d6",
+          "sequence_indices_sha256": "2356160f45e398ce623bb631a56d5cab57da2824019c1c48b2f684834f930b54"
+        },
+        {
+          "index": 4,
+          "file": "04.npy",
+          "original_batch_index": 360004,
+          "sha256": "3139338b349b20c70bc56531fef2f3e80251e7ef03b969f2a8f82d8fe373aaed",
+          "sequence_indices_sha256": "e88926ff0b5fa8ad8e346fa9288fd4bb5e40e816fc8b63e66363132633da2ed4"
+        },
+        {
+          "index": 5,
+          "file": "05.npy",
+          "original_batch_index": 360005,
+          "sha256": "0e344f0a9d17fa517a85b5d3da0991860a573bb136cee8a3bc3b42040e3e9dbf",
+          "sequence_indices_sha256": "73e51d5c107a19a7551f28ed49718cf410007a2f8a01dcdfe6842954ed0f4823"
+        },
+        {
+          "index": 6,
+          "file": "06.npy",
+          "original_batch_index": 360006,
+          "sha256": "f42f44a689952026423ac530dd9f9d533ae277d6b302c445a88ee0944e6792ef",
+          "sequence_indices_sha256": "15a69e6d59ba7ed8b55e1acf3d1b9836426a6b0e3326fa97262c9093ef5e52d9"
+        },
+        {
+          "index": 7,
+          "file": "07.npy",
+          "original_batch_index": 360007,
+          "sha256": "042ad3b6c3da69837986d6cf07d198d182e5621948b33ec0f7c8eb65cf903f86",
+          "sequence_indices_sha256": "b69ccdc286bb05f7c71e824619c942f22dbcc8dfefb126d95b482b909ded8c20"
+        },
+        {
+          "index": 8,
+          "file": "08.npy",
+          "original_batch_index": 360008,
+          "sha256": "7c288df734c0e7c8dd29dcbecc0421c1f41324f413c1667f59b97c008c1fca2f",
+          "sequence_indices_sha256": "c2029c395b19a48ef7c40fc608225bfa030ee4b6b55ea9356df1535342e594e3"
+        },
+        {
+          "index": 9,
+          "file": "09.npy",
+          "original_batch_index": 360009,
+          "sha256": "ee2efc5c1aa010ae3197b61e9c07394e31886dee6973ac25dbb32ed3d585f16d",
+          "sequence_indices_sha256": "f29398d99fc5e470ef1670c17483030e955e65afdc6d168f7428fcd60dbc3abd"
+        },
+        {
+          "index": 10,
+          "file": "10.npy",
+          "original_batch_index": 360010,
+          "sha256": "a6f629f53a32bbd1c38689d238c096de1883b0a2f724d522f52a4a6f1a3a1e4b",
+          "sequence_indices_sha256": "d1b54e09684d013bb587ea7ebff868238b373553d536fbe7f46982b7d6022891"
+        },
+        {
+          "index": 11,
+          "file": "11.npy",
+          "original_batch_index": 360011,
+          "sha256": "0329073996285a992ac2b5cbc6c7c4bc549420ea01c1743f6d6fb2cd9af473a6",
+          "sequence_indices_sha256": "0a766859e75b278296e20614e1b933e31d55cb28f205e5067a3751670c6ccb1f"
+        },
+        {
+          "index": 12,
+          "file": "12.npy",
+          "original_batch_index": 360012,
+          "sha256": "831c7ac86635196f4b08403a55c75f15619fbbc419cf79715156ec90e019ed75",
+          "sequence_indices_sha256": "f55a9df411f9c6f5353acc74398ba7a73877a9a5a66ff9da935117379237f028"
+        },
+        {
+          "index": 13,
+          "file": "13.npy",
+          "original_batch_index": 360013,
+          "sha256": "ec49a0374bd949d9dd1784c2435b5a7754d104dd2a288d1fa536bcd9fd739992",
+          "sequence_indices_sha256": "029b9751a05399410b22213eff0c4ffab6ceb28f7fa5151be2acbe885817c4b3"
+        },
+        {
+          "index": 14,
+          "file": "14.npy",
+          "original_batch_index": 360014,
+          "sha256": "d85e96cda81f59bd29af63fcc595be819f07686df94e663178bb98636a17f77f",
+          "sequence_indices_sha256": "5b65fd0cd8165796ad84091fec4c67b56408bb78525b8f1ea183419d757bd605"
+        },
+        {
+          "index": 15,
+          "file": "15.npy",
+          "original_batch_index": 360015,
+          "sha256": "a9c5ff4e0009c0bd0c06d63d38d6754ec9a8cc938a7c984cc11e76a815a2f859",
+          "sequence_indices_sha256": "6e1e6cd4aaf5b4b83a4aba40725939a0097251057184733b21c1843494d9a4e0"
+        },
+        {
+          "index": 16,
+          "file": "16.npy",
+          "original_batch_index": 360016,
+          "sha256": "8e646db2eb8ba619e49ea5e96a3a2a94ae5d225b368040e6e669da1977b08052",
+          "sequence_indices_sha256": "d4e8960719167a52c7264abaecc9b6e0760273d581fc89116102cf01549aa87f"
+        },
+        {
+          "index": 17,
+          "file": "17.npy",
+          "original_batch_index": 360017,
+          "sha256": "7b75e399b654699f39a6a5686048bfcc4db024e58eef9e5ac72013fdcfdaf12f",
+          "sequence_indices_sha256": "32190f1b655836323af04ec4fe66098fc194b4b2c056ffc1ec284733253386d4"
+        },
+        {
+          "index": 18,
+          "file": "18.npy",
+          "original_batch_index": 360018,
+          "sha256": "4f74231419d3b8626a47679fbe49983c9dbd717a3d8be8965f332f293d9d7302",
+          "sequence_indices_sha256": "c9d5f2f991d3afb0e326c4c8167ac627c4f4bc3f9bbf200ea13b09525492f7ad"
+        },
+        {
+          "index": 19,
+          "file": "19.npy",
+          "original_batch_index": 360019,
+          "sha256": "ee2d1cb8b6e7d9076d28036e4151b99089950d3aa63f9189daf57cfa0ec46b54",
+          "sequence_indices_sha256": "2b1bdcd01420a02a438789e3206751b03fa4e87bcd21633712eaf4aed96cb0c2"
+        }
+      ],
+      "tuning": [
+        0
+      ],
+      "sensitivity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "tokenizer_sha256": "442924dc2ec5e48f36bb0b1c02727a513dcaccceb471352abefecb0420b77d21",
+    "input_mode": "full-window",
+    "input_tokens_per_sequence": 2048,
+    "parameters": 1176764416,
+    "state_hash": "eaf2d9a4fe984fd214c78ccd87b1ae6e3a7caabed0d2a3fbf22cfff3ed9c90c4",
+    "world_size": 8,
+    "batch_sequences": 2048,
+    "targets_per_sequence": 2047,
+    "precision": "BF16 weights/backward; FP32 cross entropy and accumulation; FP64 norm",
+    "implementation": "Hugging Face AutoModelForCausalLM, activation recomputation, eval",
+    "architecture": "olmo",
+    "blocks_path": "model.layers",
+    "attention": "sdpa",
+    "parameter_shard_padding": 0,
+    "torch": "2.11.0+cu128",
+    "transformers": "4.48.3"
+  },
+  "search_seconds": 366.1538978284225,
+  "search_best": {
+    "unrestricted": {
+      "pattern": [
+        342
+      ],
+      "stage": "seeds",
+      "index": 13,
+      "loss": 2.6607916505456615,
+      "rms": 0.016470513079767025,
+      "ratio": 1643.1092018446338
+    },
+    "common": {
+      "pattern": [
+        342
+      ],
+      "stage": "seeds",
+      "index": 10,
+      "loss": 2.6607916505456615,
+      "rms": 0.016470513079767025,
+      "ratio": 1643.1092018446338
+    },
+    "english": {
+      "selected": [
+        58,
+        63,
+        191,
+        194,
+        219,
+        236,
+        321,
+        326,
+        374,
+        378,
+        382,
+        413,
+        452,
+        490,
+        496,
+        590,
+        593,
+        626,
+        669,
+        733,
+        833,
+        873,
+        907,
+        947,
+        1000,
+        1055,
+        1116,
+        1187,
+        1208,
+        1221,
+        1230,
+        1277,
+        1289,
+        1316,
+        1320,
+        1323,
+        1534,
+        1541,
+        1610,
+        1617,
+        1689,
+        1713,
+        1785,
+        1789,
+        1812,
+        1814,
+        1815,
+        1916,
+        1963,
+        1980,
+        2006,
+        2014,
+        2026,
+        2081,
+        2259,
+        2264,
+        2288,
+        2325,
+        2354,
+        2386,
+        2477,
+        2558,
+        2614,
+        2665,
+        2713,
+        2808,
+        2809,
+        2810,
+        2852,
+        2951,
+        2953,
+        2988,
+        3011,
+        3046,
+        3050,
+        3074,
+        3091,
+        3101,
+        3113,
+        3135,
+        3193,
+        3221,
+        3224,
+        3250,
+        3272,
+        3287,
+        3291,
+        3361,
+        3396,
+        3419,
+        3439,
+        3463,
+        3474,
+        3516,
+        3712,
+        3788,
+        3844,
+        3854,
+        3895,
+        3905,
+        3926,
+        4019
+      ],
+      "style": "identity",
+      "loss": 2.4587882233465734,
+      "rms": 3.31048676916085e-05,
+      "ratio": 3.3025633425319167
+    }
+  },
+  "payload_sha256": {
+    "unrestricted": "66ec0f6984afd913fb056bd1b3e5f9e84b0a43f625c0c64d86927b9b5d8e3a02",
+    "common": "66ec0f6984afd913fb056bd1b3e5f9e84b0a43f625c0c64d86927b9b5d8e3a02",
+    "english": "98de91e3cf9b546e2a99b0fb12e8f9207cfc6b188a5d4ea1599bd23b8f36b988"
+  },
+  "sensitivity_config": {
+    "model": "olmo-1b",
+    "checkpoint": {
+      "repo": "allenai/OLMo-1B-hf",
+      "revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+      "requested_revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+      "weight_format": "safetensors"
+    },
+    "source": {
+      "format_version": 2,
+      "checkpoint": {
+        "repo": "allenai/OLMo-1B-hf",
+        "revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+        "step": 360000
+      },
+      "original_batches": true,
+      "dataset": "allenai/dolma",
+      "source_metadata": {
+        "code_commit": "a737306e1b7162355fc8eea38c1138d566178cfb",
+        "config_url": "https://raw.githubusercontent.com/allenai/OLMo/a737306e1b7162355fc8eea38c1138d566178cfb/configs/official/OLMo-1B.yaml",
+        "config_sha256": "ab74e6cfa4f609b43da645f5de6b65074f566a27bee26656c4bd69012e10fd3e",
+        "seed": 6198,
+        "epoch": 0,
+        "batch_size": 2048,
+        "input_length": 2048,
+        "dtype": "uint16",
+        "files": [
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-000-00000.npy",
+            "bytes": 34359737144,
+            "etag": "\"ac8c5120de434900c14f15a6d9b8f9eb-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-000-00001.npy",
+            "bytes": 115896414,
+            "etag": "\"5c9a601d35343d033e18ffdd89643f56-14\"",
+            "sequences": 28295
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-001-00000.npy",
+            "bytes": 25322016208,
+            "etag": "\"8d5605dee1191988ff844fe657abdf48-3019\"",
+            "sequences": 6182132
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-002-00000.npy",
+            "bytes": 33429576930,
+            "etag": "\"a4f4da6be150b1961c8e16a2419074b4-3986\"",
+            "sequences": 8161517
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-003-00000.npy",
+            "bytes": 32913790408,
+            "etag": "\"b5acdadaa2321a902d314f3a32d22bae-3924\"",
+            "sequences": 8035593
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-004-00000.npy",
+            "bytes": 34359738086,
+            "etag": "\"fbb32d7380c7cccb2b1f11241f95e122-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-004-00001.npy",
+            "bytes": 45164398,
+            "etag": "\"8f32bcdff59ff0efcc38c618cfa115df-6\"",
+            "sequences": 11026
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-005-00000.npy",
+            "bytes": 34359737358,
+            "etag": "\"bda5a2a1545f9313e2d7942b0f0ccd01-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-005-00001.npy",
+            "bytes": 1108169728,
+            "etag": "\"1acd6d1f50c710a3369abbf1dd3fdaa6-133\"",
+            "sequences": 270549
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-006-00000.npy",
+            "bytes": 34359736994,
+            "etag": "\"4ac298862cf571b70a6f5aa69a122858-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-006-00001.npy",
+            "bytes": 1176427664,
+            "etag": "\"c2e20d014bab67ceee496c777bd32528-141\"",
+            "sequences": 287213
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-007-00000.npy",
+            "bytes": 33051543968,
+            "etag": "\"4dfca91e2dff9e0548ade04cbc9bbf55-3941\"",
+            "sequences": 8069224
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-008-00000.npy",
+            "bytes": 34359738254,
+            "etag": "\"a5f26382dc1e511fceff4c85943932c9-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-008-00001.npy",
+            "bytes": 2651625272,
+            "etag": "\"9cd0dab409423d61a110351c63f832d7-317\"",
+            "sequences": 647369
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-009-00000.npy",
+            "bytes": 34359737310,
+            "etag": "\"b19fcef2832c120fd6f8d0e6ab0c0012-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-009-00001.npy",
+            "bytes": 746124050,
+            "etag": "\"ec7bf2606f608002b4fff589beb8a34f-89\"",
+            "sequences": 182159
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-010-00000.npy",
+            "bytes": 34359737114,
+            "etag": "\"859c67ec09580ecd8c60cea147bac5a7-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-010-00001.npy",
+            "bytes": 3920383656,
+            "etag": "\"194ca7b40fba6c46f522b6bfe37f6229-468\"",
+            "sequences": 957124
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-011-00000.npy",
+            "bytes": 33291014838,
+            "etag": "\"68131fa3a916f92a3d639140cfe73ebe-3969\"",
+            "sequences": 8127689
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-012-00000.npy",
+            "bytes": 27041306842,
+            "etag": "\"54c3aa15dcc13b7beefa7c50f05af509-3224\"",
+            "sequences": 6601881
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-013-00000.npy",
+            "bytes": 31283720592,
+            "etag": "\"fe37aa31f0a16a8ceab384f13d8298ad-3730\"",
+            "sequences": 7637627
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-014-00000.npy",
+            "bytes": 29942894628,
+            "etag": "\"d266c3cb4c1f9cba3ef4b52f27a52b20-3570\"",
+            "sequences": 7310277
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-015-00000.npy",
+            "bytes": 27342961336,
+            "etag": "\"0c8a2c2769422f6d2a4dcc9c2c91c903-3260\"",
+            "sequences": 6675527
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-016-00000.npy",
+            "bytes": 29792700544,
+            "etag": "\"1688b75eb26c62a399fbf772952a3699-3552\"",
+            "sequences": 7273608
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-017-00000.npy",
+            "bytes": 34359737148,
+            "etag": "\"dc8a301950c3d4fd2c0b0198ce4d2ea6-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-017-00001.npy",
+            "bytes": 1079326730,
+            "etag": "\"13b21eb0d9f4637df22a3070c28a8872-129\"",
+            "sequences": 263507
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-018-00000.npy",
+            "bytes": 34359738254,
+            "etag": "\"22f2367ea7ec917c195cf6f9647dba0a-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-018-00001.npy",
+            "bytes": 6494052914,
+            "etag": "\"d75e149cadcd927c6a290845eba11578-775\"",
+            "sequences": 1585462
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-019-00000.npy",
+            "bytes": 31384643166,
+            "etag": "\"ba6aad1c64e3ffeda4036aa98fde36d7-3742\"",
+            "sequences": 7662266
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-020-00000.npy",
+            "bytes": 34359734328,
+            "etag": "\"2ce270b495c395b9ae7fbbc3e0a6d5b7-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-020-00001.npy",
+            "bytes": 17021022722,
+            "etag": "\"26738638ed49afebd641b78da3e876e2-2030\"",
+            "sequences": 4155523
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-021-00000.npy",
+            "bytes": 33282315236,
+            "etag": "\"ab005188a1eb4651c233014a72111118-3968\"",
+            "sequences": 8125565
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-022-00000.npy",
+            "bytes": 33065379492,
+            "etag": "\"144b09415b2b6bb1db864b2e65f4d4fb-3942\"",
+            "sequences": 8072602
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-023-00000.npy",
+            "bytes": 32810753478,
+            "etag": "\"59ce443d8114463dfc1e654dabed17a1-3912\"",
+            "sequences": 8010437
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-024-00000.npy",
+            "bytes": 33314126570,
+            "etag": "\"636cfde6833e2eb89e1f139e439ba908-3972\"",
+            "sequences": 8133331
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-025-00000.npy",
+            "bytes": 34359736116,
+            "etag": "\"9a9f516424659c2905557017c590bbb3-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-025-00001.npy",
+            "bytes": 1350291118,
+            "etag": "\"9e0f924e2148cfa276cdbfa55d1241e6-161\"",
+            "sequences": 329660
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-026-00000.npy",
+            "bytes": 34359737976,
+            "etag": "\"6174a6db2d38fe0aedc1bd7de43d0327-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-026-00001.npy",
+            "bytes": 1510266694,
+            "etag": "\"300dfa3ac802b50c82e0d47ab7f59340-181\"",
+            "sequences": 368717
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-027-00000.npy",
+            "bytes": 34359738338,
+            "etag": "\"ce0898b94c4c0ec85b4df8ff18824091-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-027-00001.npy",
+            "bytes": 1929985042,
+            "etag": "\"c3c24144e4375284470378fb6ab97e57-231\"",
+            "sequences": 471187
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-028-00000.npy",
+            "bytes": 34009073914,
+            "etag": "\"9855daeef7d2d6132a28ff1bf97ab9af-4055\"",
+            "sequences": 8302996
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-029-00000.npy",
+            "bytes": 27754942168,
+            "etag": "\"264c0634bd3dc1219eb8ec9dd0f296b3-3309\"",
+            "sequences": 6776108
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-030-00000.npy",
+            "bytes": 28266204986,
+            "etag": "\"253b17255511062b13ed7ee935e22989-3370\"",
+            "sequences": 6900928
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-031-00000.npy",
+            "bytes": 31268757222,
+            "etag": "\"fb2d4c945cd96a7ba903605c51baada8-3728\"",
+            "sequences": 7633973
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-032-00000.npy",
+            "bytes": 31496503770,
+            "etag": "\"85fb03ebbd685ecebc8f09205deb8f1b-3755\"",
+            "sequences": 7689576
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-033-00000.npy",
+            "bytes": 34359737908,
+            "etag": "\"f1aaf134b712ddd945463a8aea594bd7-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-033-00001.npy",
+            "bytes": 4233278226,
+            "etag": "\"c01066ab0704a3bdace5049151c9e636-505\"",
+            "sequences": 1033515
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-034-00000.npy",
+            "bytes": 34359737986,
+            "etag": "\"92bd6f88cb262cbf2116fc17a02e6f69-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-034-00001.npy",
+            "bytes": 1174972570,
+            "etag": "\"89a74770007c93c736e2acc8e83cd95c-141\"",
+            "sequences": 286858
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-035-00000.npy",
+            "bytes": 34359738174,
+            "etag": "\"bd7db1f4c5dfea9992926d28fa73db05-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-035-00001.npy",
+            "bytes": 5454516832,
+            "etag": "\"2c74fee84b074ead28ed4cc85f9eeb04-651\"",
+            "sequences": 1331669
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-036-00000.npy",
+            "bytes": 34359732218,
+            "etag": "\"8ec96a67f4e8c8c7ff5326a45bca76b0-4096\"",
+            "sequences": 8388606
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-036-00001.npy",
+            "bytes": 7074563812,
+            "etag": "\"8df519501f9b10f976bb013cf6332f3e-844\"",
+            "sequences": 1727188
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-037-00000.npy",
+            "bytes": 26020964004,
+            "etag": "\"df59efa0445a8574410a59bf576130a1-3102\"",
+            "sequences": 6352774
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-038-00000.npy",
+            "bytes": 28017557454,
+            "etag": "\"35cdd85b59f55561d2b90939b75250ec-3340\"",
+            "sequences": 6840223
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-039-00000.npy",
+            "bytes": 34359736746,
+            "etag": "\"8a9dc9a441264c2dd7cccbe3d6ad34b2-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-039-00001.npy",
+            "bytes": 4798957848,
+            "etag": "\"b0d363a6c9b05fbee275a3d3a17c62b3-573\"",
+            "sequences": 1171620
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-040-00000.npy",
+            "bytes": 27155990014,
+            "etag": "\"a6088053e9d8897188349685308edef7-3238\"",
+            "sequences": 6629880
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-041-00000.npy",
+            "bytes": 28708093888,
+            "etag": "\"528977fee7da6a75394896b1821923e4-3423\"",
+            "sequences": 7008811
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-042-00000.npy",
+            "bytes": 29476025410,
+            "etag": "\"4aa747aabfe94ab402d26ae3b1034840-3514\"",
+            "sequences": 7196295
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-043-00000.npy",
+            "bytes": 33772992788,
+            "etag": "\"94097d87566d5a6632b3118b664bbe63-4027\"",
+            "sequences": 8245359
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-044-00000.npy",
+            "bytes": 33098663118,
+            "etag": "\"d7c1379e0b8dc5444367b61de896bdbf-3946\"",
+            "sequences": 8080728
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-045-00000.npy",
+            "bytes": 34359738310,
+            "etag": "\"c9668f59486771fa9d6b21423c1c6822-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-045-00001.npy",
+            "bytes": 4699990304,
+            "etag": "\"81ea3b5d73ae84acf425bbc6c8427e9a-561\"",
+            "sequences": 1147458
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-046-00000.npy",
+            "bytes": 30207827744,
+            "etag": "\"0dca9c575e989565dcfec0ec040d8524-3602\"",
+            "sequences": 7374957
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-047-00000.npy",
+            "bytes": 34359737104,
+            "etag": "\"0abf76ec9b14d496d2126d4c35a3dd37-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-047-00001.npy",
+            "bytes": 1372385288,
+            "etag": "\"43d00b8902fd24807ae0d3e030b5ee15-164\"",
+            "sequences": 335055
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-048-00000.npy",
+            "bytes": 26717088130,
+            "etag": "\"38facbe1f7236b8fc09825870bde04b0-3185\"",
+            "sequences": 6522726
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-049-00000.npy",
+            "bytes": 34208908770,
+            "etag": "\"67f2f6032b19a68da6e0f9c336ea9d6c-4079\"",
+            "sequences": 8351784
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-050-00000.npy",
+            "bytes": 30596078530,
+            "etag": "\"35b1187cca749df5674e838c7b188af6-3648\"",
+            "sequences": 7469745
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-051-00000.npy",
+            "bytes": 30940502506,
+            "etag": "\"bd52f76ded0a15c48a39153c0531cf47-3689\"",
+            "sequences": 7553833
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-052-00000.npy",
+            "bytes": 25334327862,
+            "etag": "\"00e2eaba219f4e3de9571446ba67ae0c-3021\"",
+            "sequences": 6185138
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-053-00000.npy",
+            "bytes": 28788887864,
+            "etag": "\"ae4ba6256e2ea2633a4adf30d6c650bc-3432\"",
+            "sequences": 7028537
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-054-00000.npy",
+            "bytes": 30352973608,
+            "etag": "\"b7c4274873517a90c5ec95047c8bd1c3-3619\"",
+            "sequences": 7410393
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-055-00000.npy",
+            "bytes": 31371110524,
+            "etag": "\"bf5856de95006fc28ae23f063e8f7d69-3740\"",
+            "sequences": 7658962
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-056-00000.npy",
+            "bytes": 28738757970,
+            "etag": "\"075110f5d04c6a5e5fb2ce8967c5b9c3-3426\"",
+            "sequences": 7016298
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-057-00000.npy",
+            "bytes": 33052165828,
+            "etag": "\"c86ece085f9913930cdba8956b2adcff-3941\"",
+            "sequences": 8069376
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-058-00000.npy",
+            "bytes": 29696375758,
+            "etag": "\"ab99ca2f59dc2bd1f8e125904a8da732-3541\"",
+            "sequences": 7250091
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-059-00000.npy",
+            "bytes": 28841916618,
+            "etag": "\"20aa1ca6acbe682545faa41b3e7e576e-3439\"",
+            "sequences": 7041483
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-060-00000.npy",
+            "bytes": 33906968798,
+            "etag": "\"77d08d75e2454ca008086403c5456a81-4043\"",
+            "sequences": 8278068
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-061-00000.npy",
+            "bytes": 33863163222,
+            "etag": "\"fd6d7cf1b9118abe4803b3adb4e88105-4037\"",
+            "sequences": 8267373
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-062-00000.npy",
+            "bytes": 27506525304,
+            "etag": "\"3b7792e56df173f39ba3c8bec0169cab-3280\"",
+            "sequences": 6715460
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-063-00000.npy",
+            "bytes": 33924066826,
+            "etag": "\"301cc4cfa59d490528687fd19e77e049-4045\"",
+            "sequences": 8282242
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-064-00000.npy",
+            "bytes": 34359736440,
+            "etag": "\"7a422122947e16c38b942cca5eaa58d0-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-064-00001.npy",
+            "bytes": 2930613294,
+            "etag": "\"d04f5d3f4ce4b79779ab62f5d9e2fffb-350\"",
+            "sequences": 715481
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-065-00000.npy",
+            "bytes": 34359737158,
+            "etag": "\"691a606cafff9e55b1e95cd18ceec74b-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-065-00001.npy",
+            "bytes": 1992994136,
+            "etag": "\"e976c460a710d3641d9606f4164ed92f-238\"",
+            "sequences": 486570
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-066-00000.npy",
+            "bytes": 34359736454,
+            "etag": "\"93ea14e1ce0b1144594303b07da901e2-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-066-00001.npy",
+            "bytes": 6005949904,
+            "etag": "\"81c3db8844eaee9486c85ebe015f9e89-716\"",
+            "sequences": 1466296
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-067-00000.npy",
+            "bytes": 34359686634,
+            "etag": "\"79c995d66ef47378171d77e6b955898e-4096\"",
+            "sequences": 8388595
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-067-00001.npy",
+            "bytes": 723515712,
+            "etag": "\"65f18f0d773deaf0f3a0470f3b95db85-87\"",
+            "sequences": 176639
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-068-00000.npy",
+            "bytes": 34359712140,
+            "etag": "\"641c061e12ae7d94111906d5a4656286-4096\"",
+            "sequences": 8388601
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-068-00001.npy",
+            "bytes": 2155666128,
+            "etag": "\"a4be9f0167547ce9929d928bda591b61-257\"",
+            "sequences": 526285
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-069-00000.npy",
+            "bytes": 34359735548,
+            "etag": "\"8856ded371dcd9439442e149a9565ae6-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-069-00001.npy",
+            "bytes": 12553215396,
+            "etag": "\"897c9495c682983d2f7ac0b88004896d-1497\"",
+            "sequences": 3064749
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-070-00000.npy",
+            "bytes": 28744728990,
+            "etag": "\"408eee3a9d895d0a0d0e1fb9b24289a3-3427\"",
+            "sequences": 7017756
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-071-00000.npy",
+            "bytes": 32918351144,
+            "etag": "\"6df749a0850f3411658d7cd2795009a6-3925\"",
+            "sequences": 8036706
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-072-00000.npy",
+            "bytes": 30781490312,
+            "etag": "\"ef2d3380452e6b590fdf648883c7d74b-3670\"",
+            "sequences": 7515012
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-073-00000.npy",
+            "bytes": 32358114466,
+            "etag": "\"b8c3ca0fa0a6825a849d7a650e8cc845-3858\"",
+            "sequences": 7899930
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-074-00000.npy",
+            "bytes": 34359737110,
+            "etag": "\"0cc614f3d39279dad1e02b222f64e569-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-074-00001.npy",
+            "bytes": 2242095308,
+            "etag": "\"1e86fc17636fcdb84905abb859ebbe43-268\"",
+            "sequences": 547386
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-075-00000.npy",
+            "bytes": 34359736384,
+            "etag": "\"cbee5fed361924edb42a87eb3e653bb9-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-075-00001.npy",
+            "bytes": 240703544,
+            "etag": "\"071849c1b9f39e1095a0432806e48bf1-29\"",
+            "sequences": 58765
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-076-00000.npy",
+            "bytes": 34359737404,
+            "etag": "\"be4e38a7ad1ba20a1ec29fe8a6ca9677-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-076-00001.npy",
+            "bytes": 5345578112,
+            "etag": "\"b42f8654addc5bd3f4bf75f40f7bb0f3-638\"",
+            "sequences": 1305072
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-077-00000.npy",
+            "bytes": 26922532588,
+            "etag": "\"d72a02fb146b8d81c23bcdb263b6b244-3210\"",
+            "sequences": 6572883
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-078-00000.npy",
+            "bytes": 34359674760,
+            "etag": "\"2fe57bbd25d55664bcc6cb91219b4734-4096\"",
+            "sequences": 8388592
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-078-00001.npy",
+            "bytes": 5339736416,
+            "etag": "\"f45c925a494f07401b87f6ed0b026525-637\"",
+            "sequences": 1303646
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-079-00000.npy",
+            "bytes": 34359737410,
+            "etag": "\"7f09ca300b8b3f464fdf1d823c370856-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-079-00001.npy",
+            "bytes": 406570946,
+            "etag": "\"c9f13500b718b4f2f427904bd8f86100-49\"",
+            "sequences": 99260
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-080-00000.npy",
+            "bytes": 34320354506,
+            "etag": "\"248bd2ddc8a06c3b7155c848c779fa71-4092\"",
+            "sequences": 8378992
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-081-00000.npy",
+            "bytes": 33040388218,
+            "etag": "\"6e7c8aba88304d811e0deb99fcad7029-3939\"",
+            "sequences": 8066501
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-082-00000.npy",
+            "bytes": 32330512110,
+            "etag": "\"daee618297c57e45b36262aff5b8cc4b-3855\"",
+            "sequences": 7893191
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-083-00000.npy",
+            "bytes": 34359737708,
+            "etag": "\"c74d82ac81437076e96afcd61d29cc8c-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-083-00001.npy",
+            "bytes": 2539943412,
+            "etag": "\"eb79e5333db9cb2635ef25ea7661c53e-303\"",
+            "sequences": 620103
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-084-00000.npy",
+            "bytes": 32503298566,
+            "etag": "\"a9a4aacc7c7f7de77ea00a42ecfcaa8d-3875\"",
+            "sequences": 7935375
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-085-00000.npy",
+            "bytes": 28572302082,
+            "etag": "\"a9c988a602bd074973dd91ece4b8249c-3407\"",
+            "sequences": 6975659
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-086-00000.npy",
+            "bytes": 31463017424,
+            "etag": "\"57058d868a47d2e375f94a9f9fdc0772-3751\"",
+            "sequences": 7681400
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-087-00000.npy",
+            "bytes": 31455523204,
+            "etag": "\"207f5c48e786dcb0463e817f70dd1fab-3750\"",
+            "sequences": 7679571
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-088-00000.npy",
+            "bytes": 34359738154,
+            "etag": "\"6a5c412e7e1ac152daabdd0d621382a5-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-088-00001.npy",
+            "bytes": 2750320904,
+            "etag": "\"fe6e64f53d145c0fb317164c62acdcda-328\"",
+            "sequences": 671465
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-089-00000.npy",
+            "bytes": 34359738176,
+            "etag": "\"1305f5e4aad234de11a9ef6921a6753d-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-089-00001.npy",
+            "bytes": 1091416898,
+            "etag": "\"0cf34170461c390e19bf4414e7d7b0ef-131\"",
+            "sequences": 266459
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-090-00000.npy",
+            "bytes": 34359736936,
+            "etag": "\"ec621dc2e0be67a4b6c27a4680d5dba2-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-090-00001.npy",
+            "bytes": 1061186958,
+            "etag": "\"65eae12e2dc38090cff45787e41c0116-127\"",
+            "sequences": 259078
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-091-00000.npy",
+            "bytes": 34322533574,
+            "etag": "\"304ed4ce02e53c11933f05c422edae21-4092\"",
+            "sequences": 8379524
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-092-00000.npy",
+            "bytes": 32663767908,
+            "etag": "\"116486a0c3622a1068e33217057fd604-3894\"",
+            "sequences": 7974552
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-093-00000.npy",
+            "bytes": 29034031924,
+            "etag": "\"d0519d6ad801181e716945162f986f09-3462\"",
+            "sequences": 7088386
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-094-00000.npy",
+            "bytes": 30069052892,
+            "etag": "\"7b9abfcfa16b4372a220738d0918e5ba-3585\"",
+            "sequences": 7341077
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-095-00000.npy",
+            "bytes": 31052171600,
+            "etag": "\"2594780b0466f53b5c9fd66b4ad5c150-3702\"",
+            "sequences": 7581096
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-096-00000.npy",
+            "bytes": 34359737878,
+            "etag": "\"1da5804def9d5cf0b431aff378c18273-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-096-00001.npy",
+            "bytes": 3139298436,
+            "etag": "\"4dd8ac2fd04cae0cde4ba2e31457a730-375\"",
+            "sequences": 766430
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-097-00000.npy",
+            "bytes": 32519704288,
+            "etag": "\"081b626716f6100829eae7ae08a45b60-3877\"",
+            "sequences": 7939380
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-098-00000.npy",
+            "bytes": 32834223554,
+            "etag": "\"54ab4a1f834168639120414d606ecad3-3915\"",
+            "sequences": 8016167
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-099-00000.npy",
+            "bytes": 32327489536,
+            "etag": "\"70e79e037a2e72083858fd9b3eff1c1a-3854\"",
+            "sequences": 7892453
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-100-00000.npy",
+            "bytes": 30140330384,
+            "etag": "\"cedd8960f618895230b14ad95e962fdc-3594\"",
+            "sequences": 7358479
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-101-00000.npy",
+            "bytes": 27007775022,
+            "etag": "\"9633c4544d1af1e9568c800101b2f51d-3220\"",
+            "sequences": 6593695
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-102-00000.npy",
+            "bytes": 34359737610,
+            "etag": "\"f48dd55e9b1226d5715a3dcba5eb5705-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-102-00001.npy",
+            "bytes": 2981321684,
+            "etag": "\"6ceea450203bbac633929dac06d9d899-356\"",
+            "sequences": 727861
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-103-00000.npy",
+            "bytes": 32132336082,
+            "etag": "\"8554ffcf1263c724d1abaf7d4b9d1c6a-3831\"",
+            "sequences": 7844808
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-104-00000.npy",
+            "bytes": 34114558014,
+            "etag": "\"34d1c2b448844b0dcb525d17e20c14e4-4067\"",
+            "sequences": 8328749
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-105-00000.npy",
+            "bytes": 34359657428,
+            "etag": "\"84a4e7ac878e94e7c32c404ea47bcb5f-4096\"",
+            "sequences": 8388588
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-105-00001.npy",
+            "bytes": 2130138744,
+            "etag": "\"4e0d52afe4624f485cf594feb0299df6-254\"",
+            "sequences": 520053
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-106-00000.npy",
+            "bytes": 34124520884,
+            "etag": "\"8f6d50729c1276e11f20aa62944497d3-4068\"",
+            "sequences": 8331181
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-107-00000.npy",
+            "bytes": 28963290522,
+            "etag": "\"7253e71b311637d35654869371676f00-3453\"",
+            "sequences": 7071115
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-108-00000.npy",
+            "bytes": 30172008414,
+            "etag": "\"5606074d10f8282c29e75674ca33ef2d-3597\"",
+            "sequences": 7366212
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-109-00000.npy",
+            "bytes": 29321302974,
+            "etag": "\"165fbbf59d0c993560d58fb949bf5acf-3496\"",
+            "sequences": 7158521
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-110-00000.npy",
+            "bytes": 30718912656,
+            "etag": "\"4399bbbab18e799f96a9180c9cb21fe7-3662\"",
+            "sequences": 7499734
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-111-00000.npy",
+            "bytes": 33820647384,
+            "etag": "\"255ce8c6199b65eb8f8e35a0938a8a17-4032\"",
+            "sequences": 8256993
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-112-00000.npy",
+            "bytes": 34359735398,
+            "etag": "\"7f5ed1f1ab791554919c50f2fdaec9c1-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-112-00001.npy",
+            "bytes": 2603552156,
+            "etag": "\"40660c877d0b991cea1487d52f311bb4-311\"",
+            "sequences": 635632
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-113-00000.npy",
+            "bytes": 26649143608,
+            "etag": "\"3eabfb21046c0339f6cb7fd893fa9acb-3177\"",
+            "sequences": 6506138
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-114-00000.npy",
+            "bytes": 27258123564,
+            "etag": "\"9ff70fefe14e7fe1750304dd6ae78cc6-3250\"",
+            "sequences": 6654815
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-115-00000.npy",
+            "bytes": 29561320494,
+            "etag": "\"f92955d814c4f0be3dfa543cd8b40d08-3524\"",
+            "sequences": 7217119
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-116-00000.npy",
+            "bytes": 29235662126,
+            "etag": "\"485d41aeaee0782a7eb4ab86c64d23eb-3486\"",
+            "sequences": 7137612
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-117-00000.npy",
+            "bytes": 24960075796,
+            "etag": "\"6080edd45fbccac4e5e543f7bebac54e-2976\"",
+            "sequences": 6093768
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-118-00000.npy",
+            "bytes": 34359738038,
+            "etag": "\"ef63b8a38048c5c22424db429f08daf1-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-118-00001.npy",
+            "bytes": 4317651806,
+            "etag": "\"cd047aaa6ee109f6b478e0a8a3b93e21-515\"",
+            "sequences": 1054114
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-119-00000.npy",
+            "bytes": 31986136646,
+            "etag": "\"96ba8871ae566cb738cb2be497fe9ad4-3814\"",
+            "sequences": 7809115
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-120-00000.npy",
+            "bytes": 34359735928,
+            "etag": "\"b73ca22bb55a3b00144e97a6efa99bff-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-120-00001.npy",
+            "bytes": 6779409394,
+            "etag": "\"fbcc6f72a73d0d2983d20762baf21d02-809\"",
+            "sequences": 1655129
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-121-00000.npy",
+            "bytes": 23991267514,
+            "etag": "\"6ffc3ce8322d78705f8ecdc61c91d745-2860\"",
+            "sequences": 5857243
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-122-00000.npy",
+            "bytes": 30985358104,
+            "etag": "\"24e6587d76a087564063302e7305c1f5-3694\"",
+            "sequences": 7564784
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-123-00000.npy",
+            "bytes": 31888402954,
+            "etag": "\"d33c98fa60de8188ba2b3b47ecd10fea-3802\"",
+            "sequences": 7785254
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-124-00000.npy",
+            "bytes": 29300768996,
+            "etag": "\"f4ddfbf941191a2af10607ffcfc6061f-3493\"",
+            "sequences": 7153508
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-125-00000.npy",
+            "bytes": 31375936196,
+            "etag": "\"edef2278d9ddd8184488e6396861ef24-3741\"",
+            "sequences": 7660140
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-126-00000.npy",
+            "bytes": 34359737596,
+            "etag": "\"76548f82fe38e3061fe9c8691497dd31-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-126-00001.npy",
+            "bytes": 936659336,
+            "etag": "\"b4c641629a0cb33941c10b59a87b96f8-112\"",
+            "sequences": 228676
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-127-00000.npy",
+            "bytes": 30973641092,
+            "etag": "\"d5903410a9a4e399b2326d45a66c5409-3693\"",
+            "sequences": 7561924
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-128-00000.npy",
+            "bytes": 28888674524,
+            "etag": "\"831e5385b35334a6ecfa4b2cdb58db37-3444\"",
+            "sequences": 7052899
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-129-00000.npy",
+            "bytes": 32332051680,
+            "etag": "\"d6defccf92a38c8e067b886b2d287e07-3855\"",
+            "sequences": 7893567
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-130-00000.npy",
+            "bytes": 26663803354,
+            "etag": "\"af005ac8e193e9dde10d4efa609c3a88-3179\"",
+            "sequences": 6509717
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-131-00000.npy",
+            "bytes": 32799681712,
+            "etag": "\"b51153185cfed67cdd6d75d8f7313d28-3911\"",
+            "sequences": 8007734
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-132-00000.npy",
+            "bytes": 32274181706,
+            "etag": "\"a370dab6f311d5091c49d43fb5771117-3848\"",
+            "sequences": 7879438
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-133-00000.npy",
+            "bytes": 26955575662,
+            "etag": "\"83b3a6076c1ff1a574e53b39533c40f5-3214\"",
+            "sequences": 6580951
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-134-00000.npy",
+            "bytes": 27037996320,
+            "etag": "\"326df0bdae0ee2adba5f9a8e80675985-3224\"",
+            "sequences": 6601073
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-135-00000.npy",
+            "bytes": 32760562018,
+            "etag": "\"3ed3b7c7e35f34e44c330bbb8b5f10fb-3906\"",
+            "sequences": 7998184
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-136-00000.npy",
+            "bytes": 29975622492,
+            "etag": "\"0eedfc08b2b87982750314afe8dd61d2-3574\"",
+            "sequences": 7318267
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-137-00000.npy",
+            "bytes": 33056757474,
+            "etag": "\"df8cdd67398daf86e42017066c38586c-3941\"",
+            "sequences": 8070497
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-138-00000.npy",
+            "bytes": 32640807002,
+            "etag": "\"894b9646b17effd0ab600356cdf9ebd3-3892\"",
+            "sequences": 7968947
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-139-00000.npy",
+            "bytes": 34359738206,
+            "etag": "\"4abefddd32ed05079a61a0ae1fe95760-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-139-00001.npy",
+            "bytes": 2684597786,
+            "etag": "\"85cb882d1914701b67b700fc8aa5e089-321\"",
+            "sequences": 655419
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-140-00000.npy",
+            "bytes": 30842158676,
+            "etag": "\"f0812045ea0547e81e7be4dcc48e0ae8-3677\"",
+            "sequences": 7529823
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-141-00000.npy",
+            "bytes": 32066031680,
+            "etag": "\"25710cdd1c75517a16269160bd2ebb34-3823\"",
+            "sequences": 7828621
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-142-00000.npy",
+            "bytes": 33996748870,
+            "etag": "\"0460d2843a88ce1dc2a26ac3deb3b1ea-4053\"",
+            "sequences": 8299987
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-143-00000.npy",
+            "bytes": 34359737914,
+            "etag": "\"6d4d236a71b0db82ab5b9c960c80a4fc-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-143-00001.npy",
+            "bytes": 3421669686,
+            "etag": "\"649ae4865e048a3ed139cca4c9c8360e-408\"",
+            "sequences": 835368
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-144-00000.npy",
+            "bytes": 31968468888,
+            "etag": "\"904624af0b4b123a1b0a95d2b7c05579-3811\"",
+            "sequences": 7804801
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-145-00000.npy",
+            "bytes": 34359728258,
+            "etag": "\"c98aa04e787d033660cddfe183184dff-4096\"",
+            "sequences": 8388605
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-145-00001.npy",
+            "bytes": 829932592,
+            "etag": "\"232ac5d6bc9b83d8757b6f6cba809cae-99\"",
+            "sequences": 202620
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-146-00000.npy",
+            "bytes": 29611829590,
+            "etag": "\"c228e9869e6ddc60ad3c48e46dd2008a-3531\"",
+            "sequences": 7229450
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-147-00000.npy",
+            "bytes": 34359737856,
+            "etag": "\"30e4515f2f9e651be7944e93f228a855-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-147-00001.npy",
+            "bytes": 1093387390,
+            "etag": "\"96ae899531894fc78fb58581edd320e3-131\"",
+            "sequences": 266940
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-148-00000.npy",
+            "bytes": 32415958380,
+            "etag": "\"a797ba3604690defdf4c31cee59dadb8-3865\"",
+            "sequences": 7914052
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-149-00000.npy",
+            "bytes": 34359725860,
+            "etag": "\"53cc57e8d4163be8818749509931222d-4096\"",
+            "sequences": 8388604
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-149-00001.npy",
+            "bytes": 3133451920,
+            "etag": "\"72022aee5ca66acd65866d921e977504-374\"",
+            "sequences": 765002
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-150-00000.npy",
+            "bytes": 30169512550,
+            "etag": "\"e26903f08e9c1895a28f6675f542362d-3597\"",
+            "sequences": 7365603
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-151-00000.npy",
+            "bytes": 34359738128,
+            "etag": "\"4a7f7c54b58e7d4ca67a2b05fe4d85a5-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-151-00001.npy",
+            "bytes": 1740231284,
+            "etag": "\"cca3c3a53fcaa61672bbca3fb6c65a30-208\"",
+            "sequences": 424861
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-152-00000.npy",
+            "bytes": 34359737394,
+            "etag": "\"50d2eb114773d370edd5ea74ac60842c-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-152-00001.npy",
+            "bytes": 1949494430,
+            "etag": "\"68643a99e664e20d3cdcb765b8c5e3fe-233\"",
+            "sequences": 475950
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-153-00000.npy",
+            "bytes": 34359738108,
+            "etag": "\"7093aaf62a4fbdf8871cb44da60ad220-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-153-00001.npy",
+            "bytes": 386930758,
+            "etag": "\"a05f68946284730ac8ec0e4d0e24511b-47\"",
+            "sequences": 94465
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-154-00000.npy",
+            "bytes": 23453734274,
+            "etag": "\"76578b111f0ffe2e0bd99f75d66cff36-2796\"",
+            "sequences": 5726009
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-155-00000.npy",
+            "bytes": 31749748098,
+            "etag": "\"b25c3336b477d3bfa3c068d1201e04e8-3785\"",
+            "sequences": 7751403
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-156-00000.npy",
+            "bytes": 34359662436,
+            "etag": "\"a71a34e5920545735b0a1da5b12e14a7-4096\"",
+            "sequences": 8388589
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-156-00001.npy",
+            "bytes": 8211518036,
+            "etag": "\"c3918993a86087da3d1a4f2a87488d52-979\"",
+            "sequences": 2004765
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-157-00000.npy",
+            "bytes": 28771035122,
+            "etag": "\"391ae7f02763a21c51246e230471f797-3430\"",
+            "sequences": 7024178
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-158-00000.npy",
+            "bytes": 34359737542,
+            "etag": "\"bac0aad39e2516d873b70c665b90f907-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-158-00001.npy",
+            "bytes": 2318567708,
+            "etag": "\"de725bb8a55e1e9a413802bbc2e698ae-277\"",
+            "sequences": 566056
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-159-00000.npy",
+            "bytes": 31757790376,
+            "etag": "\"a4f8c14e5e5d9055dafbfb94b1b99ba5-3786\"",
+            "sequences": 7753366
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-160-00000.npy",
+            "bytes": 34359737750,
+            "etag": "\"1229fa81eb7feff31926587513710c0e-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-160-00001.npy",
+            "bytes": 4013150050,
+            "etag": "\"5e4a9cc6eea3c7b6a4f3d45e572543df-479\"",
+            "sequences": 979772
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-161-00000.npy",
+            "bytes": 34359737790,
+            "etag": "\"d86237e631fed6dec7ae5a1d938c663f-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-161-00001.npy",
+            "bytes": 3219540596,
+            "etag": "\"018719ba010b547b3fddf5a265a0f8f5-384\"",
+            "sequences": 786020
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-162-00000.npy",
+            "bytes": 30722474766,
+            "etag": "\"3eb5a86c030400e3f581034862ccfc72-3663\"",
+            "sequences": 7500604
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-163-00000.npy",
+            "bytes": 34359735452,
+            "etag": "\"001681bfede8091c57b28bf614a8bf7e-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-163-00001.npy",
+            "bytes": 4909588938,
+            "etag": "\"bcbe8be104aa4336acac0dfb8562b4e1-586\"",
+            "sequences": 1198630
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-164-00000.npy",
+            "bytes": 29606948072,
+            "etag": "\"59f250dab84a73d5b004b1e1b148c45f-3530\"",
+            "sequences": 7228258
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-165-00000.npy",
+            "bytes": 34359734508,
+            "etag": "\"1c6d88631f7ec6896f80bf57d5045a17-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-165-00001.npy",
+            "bytes": 1312062760,
+            "etag": "\"699be1de38bfa9561e3d151b63ed9023-157\"",
+            "sequences": 320327
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-166-00000.npy",
+            "bytes": 34359734074,
+            "etag": "\"bb2cf87a6e8ab9e1c0ebe7f45a42e0bd-4096\"",
+            "sequences": 8388606
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-166-00001.npy",
+            "bytes": 390094244,
+            "etag": "\"03465fa136ad2e61d7e3b2fd9b7ddc7d-47\"",
+            "sequences": 95237
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-167-00000.npy",
+            "bytes": 34359738288,
+            "etag": "\"693c303b0ec09616a69475bf8a188cf1-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-167-00001.npy",
+            "bytes": 91051266,
+            "etag": "\"6271724f77b6fa0a80ea2f9247ba4e4f-11\"",
+            "sequences": 22229
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-168-00000.npy",
+            "bytes": 31046592926,
+            "etag": "\"9de7ac28b1e40c4164b18c84d16c28b0-3702\"",
+            "sequences": 7579734
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-169-00000.npy",
+            "bytes": 28708801628,
+            "etag": "\"c6c6ed679801755aeeedc1a80fcd35f7-3423\"",
+            "sequences": 7008984
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-170-00000.npy",
+            "bytes": 33870903520,
+            "etag": "\"08da10de2487a32ee7d70a8a7582c9e5-4038\"",
+            "sequences": 8269263
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-171-00000.npy",
+            "bytes": 30894104902,
+            "etag": "\"c95c1f029e72821e22341ddf6a9313e7-3683\"",
+            "sequences": 7542506
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-172-00000.npy",
+            "bytes": 33650851268,
+            "etag": "\"828576def848f39afe6216c9bd38579e-4012\"",
+            "sequences": 8215539
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-173-00000.npy",
+            "bytes": 27674135072,
+            "etag": "\"1886b07d03c65fdbe13c782f16a34129-3300\"",
+            "sequences": 6756380
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-174-00000.npy",
+            "bytes": 34359737260,
+            "etag": "\"a2c463b491fb6a9cc39e6ee485d13a3b-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-174-00001.npy",
+            "bytes": 7553757242,
+            "etag": "\"4a6c5f7a9cfb66cdb892e51b59623759-901\"",
+            "sequences": 1844179
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-175-00000.npy",
+            "bytes": 33062985730,
+            "etag": "\"a9eda4f124103c02e54212df72781e7f-3942\"",
+            "sequences": 8072018
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-176-00000.npy",
+            "bytes": 31278733468,
+            "etag": "\"baa46bebf12b6ffaed4d64b530310d0e-3729\"",
+            "sequences": 7636409
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-177-00000.npy",
+            "bytes": 30077994054,
+            "etag": "\"8df10395cf13ce9975606b43af2f558b-3586\"",
+            "sequences": 7343260
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-178-00000.npy",
+            "bytes": 34271702472,
+            "etag": "\"7f2af6a696407f8c562eff48f0dc5151-4086\"",
+            "sequences": 8367114
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-179-00000.npy",
+            "bytes": 34359734166,
+            "etag": "\"26093d28ec58eedf1b427eee0e84be41-4096\"",
+            "sequences": 8388606
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-179-00001.npy",
+            "bytes": 10582963116,
+            "etag": "\"0bd1792434de3cdc07cafc365bfe8f5b-1262\"",
+            "sequences": 2583731
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-180-00000.npy",
+            "bytes": 32828221706,
+            "etag": "\"12138398b48bd76686651ce8b8f64161-3914\"",
+            "sequences": 8014702
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-181-00000.npy",
+            "bytes": 31376913310,
+            "etag": "\"563cd1f7dfece37d2b141bf7dcf8ffcf-3741\"",
+            "sequences": 7660379
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-182-00000.npy",
+            "bytes": 27502746552,
+            "etag": "\"100a5c7f19d8efb260f54d5b2bd969a6-3279\"",
+            "sequences": 6714537
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-183-00000.npy",
+            "bytes": 31022088900,
+            "etag": "\"821adf0e5f60c7535c1ef570ef7b464a-3699\"",
+            "sequences": 7573752
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-184-00000.npy",
+            "bytes": 31184203948,
+            "etag": "\"6f4d5b1e414f1de88a42321fd052b549-3718\"",
+            "sequences": 7613331
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-185-00000.npy",
+            "bytes": 34359738312,
+            "etag": "\"248f0c8e68b0df7c2860c5ff713c052a-4096\"",
+            "sequences": 8388607
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-185-00001.npy",
+            "bytes": 2723442392,
+            "etag": "\"c65891d0564b724ad98957e5e537cde5-325\"",
+            "sequences": 664902
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-186-00000.npy",
+            "bytes": 29618949470,
+            "etag": "\"9924e92a757930767817de346dc3d1cb-3531\"",
+            "sequences": 7231188
+          },
+          {
+            "url": "https://olmo-data.org/preprocessed/olmo-mix/v1_5/gpt-neox-20b-pii-special/part-187-00000.npy",
+            "bytes": 32362792910,
+            "etag": "\"8c2a26a38b1e74d3e64d3b95789823f9-3858\"",
+            "sequences": 7901072
+          }
+        ]
+      },
+      "order": {
+        "method": "released-PCG64-sampler-reconstruction",
+        "published_url": "https://olmo-checkpoints.org/ai2-llm/olmo-small/46zc5fly/train_data/global_indices.npy",
+        "first_sequence": 737280000,
+        "count": 40960,
+        "seed": 6198,
+        "epoch": 0,
+        "numpy": "2.4.6",
+        "sampler_url": "https://github.com/allenai/OLMo/blob/a737306e1b7162355fc8eea38c1138d566178cfb/olmo/data/iterable_dataset.py",
+        "sha256": "611ab3317869af2b6cf735fc5b3609791ba93ccf91145d966e6f7c57079f9094"
+      },
+      "tokenizer_sha256": "442924dc2ec5e48f36bb0b1c02727a513dcaccceb471352abefecb0420b77d21",
+      "batch_sequences": 2048,
+      "input_mode": "full-window",
+      "targets_per_sequence": 2047,
+      "original_input_tokens_per_sequence": 2048,
+      "label_rule": "Original OLMo left-shift: labels=input_ids[1:], final logit unused; no repacking",
+      "batches": [
+        {
+          "index": 0,
+          "file": "00.npy",
+          "original_batch_index": 360000,
+          "sha256": "4cb98d01789a701f1115b63db08b0de4f7bfcdc34b17096d32a7e322e2cbdded",
+          "sequence_indices_sha256": "620df62b0cda4f233b16e0f5fff4fc4fcf67acab0924b1a3ed883a6a13625ee0"
+        },
+        {
+          "index": 1,
+          "file": "01.npy",
+          "original_batch_index": 360001,
+          "sha256": "fd6aded298ac92dae9972f8e95674d6447a0421fa11432e906b1c0b230d28520",
+          "sequence_indices_sha256": "f8280aa7432cd128d36a265610a6c51fc4dc5d312718551c259311d0528fce39"
+        },
+        {
+          "index": 2,
+          "file": "02.npy",
+          "original_batch_index": 360002,
+          "sha256": "4afeace1cc333e37234d03fcd6dbe0cf3e4bfc7817d8515c4ec202c9308ed2ec",
+          "sequence_indices_sha256": "427986bc7a478317803e93d2d5021ef5651de76a30ccd2c01c54917d09954f9e"
+        },
+        {
+          "index": 3,
+          "file": "03.npy",
+          "original_batch_index": 360003,
+          "sha256": "b1fd7508da2a7458fccc6402bd7061f16944e31a51f55bb1dd907fac971370d6",
+          "sequence_indices_sha256": "2356160f45e398ce623bb631a56d5cab57da2824019c1c48b2f684834f930b54"
+        },
+        {
+          "index": 4,
+          "file": "04.npy",
+          "original_batch_index": 360004,
+          "sha256": "3139338b349b20c70bc56531fef2f3e80251e7ef03b969f2a8f82d8fe373aaed",
+          "sequence_indices_sha256": "e88926ff0b5fa8ad8e346fa9288fd4bb5e40e816fc8b63e66363132633da2ed4"
+        },
+        {
+          "index": 5,
+          "file": "05.npy",
+          "original_batch_index": 360005,
+          "sha256": "0e344f0a9d17fa517a85b5d3da0991860a573bb136cee8a3bc3b42040e3e9dbf",
+          "sequence_indices_sha256": "73e51d5c107a19a7551f28ed49718cf410007a2f8a01dcdfe6842954ed0f4823"
+        },
+        {
+          "index": 6,
+          "file": "06.npy",
+          "original_batch_index": 360006,
+          "sha256": "f42f44a689952026423ac530dd9f9d533ae277d6b302c445a88ee0944e6792ef",
+          "sequence_indices_sha256": "15a69e6d59ba7ed8b55e1acf3d1b9836426a6b0e3326fa97262c9093ef5e52d9"
+        },
+        {
+          "index": 7,
+          "file": "07.npy",
+          "original_batch_index": 360007,
+          "sha256": "042ad3b6c3da69837986d6cf07d198d182e5621948b33ec0f7c8eb65cf903f86",
+          "sequence_indices_sha256": "b69ccdc286bb05f7c71e824619c942f22dbcc8dfefb126d95b482b909ded8c20"
+        },
+        {
+          "index": 8,
+          "file": "08.npy",
+          "original_batch_index": 360008,
+          "sha256": "7c288df734c0e7c8dd29dcbecc0421c1f41324f413c1667f59b97c008c1fca2f",
+          "sequence_indices_sha256": "c2029c395b19a48ef7c40fc608225bfa030ee4b6b55ea9356df1535342e594e3"
+        },
+        {
+          "index": 9,
+          "file": "09.npy",
+          "original_batch_index": 360009,
+          "sha256": "ee2efc5c1aa010ae3197b61e9c07394e31886dee6973ac25dbb32ed3d585f16d",
+          "sequence_indices_sha256": "f29398d99fc5e470ef1670c17483030e955e65afdc6d168f7428fcd60dbc3abd"
+        },
+        {
+          "index": 10,
+          "file": "10.npy",
+          "original_batch_index": 360010,
+          "sha256": "a6f629f53a32bbd1c38689d238c096de1883b0a2f724d522f52a4a6f1a3a1e4b",
+          "sequence_indices_sha256": "d1b54e09684d013bb587ea7ebff868238b373553d536fbe7f46982b7d6022891"
+        },
+        {
+          "index": 11,
+          "file": "11.npy",
+          "original_batch_index": 360011,
+          "sha256": "0329073996285a992ac2b5cbc6c7c4bc549420ea01c1743f6d6fb2cd9af473a6",
+          "sequence_indices_sha256": "0a766859e75b278296e20614e1b933e31d55cb28f205e5067a3751670c6ccb1f"
+        },
+        {
+          "index": 12,
+          "file": "12.npy",
+          "original_batch_index": 360012,
+          "sha256": "831c7ac86635196f4b08403a55c75f15619fbbc419cf79715156ec90e019ed75",
+          "sequence_indices_sha256": "f55a9df411f9c6f5353acc74398ba7a73877a9a5a66ff9da935117379237f028"
+        },
+        {
+          "index": 13,
+          "file": "13.npy",
+          "original_batch_index": 360013,
+          "sha256": "ec49a0374bd949d9dd1784c2435b5a7754d104dd2a288d1fa536bcd9fd739992",
+          "sequence_indices_sha256": "029b9751a05399410b22213eff0c4ffab6ceb28f7fa5151be2acbe885817c4b3"
+        },
+        {
+          "index": 14,
+          "file": "14.npy",
+          "original_batch_index": 360014,
+          "sha256": "d85e96cda81f59bd29af63fcc595be819f07686df94e663178bb98636a17f77f",
+          "sequence_indices_sha256": "5b65fd0cd8165796ad84091fec4c67b56408bb78525b8f1ea183419d757bd605"
+        },
+        {
+          "index": 15,
+          "file": "15.npy",
+          "original_batch_index": 360015,
+          "sha256": "a9c5ff4e0009c0bd0c06d63d38d6754ec9a8cc938a7c984cc11e76a815a2f859",
+          "sequence_indices_sha256": "6e1e6cd4aaf5b4b83a4aba40725939a0097251057184733b21c1843494d9a4e0"
+        },
+        {
+          "index": 16,
+          "file": "16.npy",
+          "original_batch_index": 360016,
+          "sha256": "8e646db2eb8ba619e49ea5e96a3a2a94ae5d225b368040e6e669da1977b08052",
+          "sequence_indices_sha256": "d4e8960719167a52c7264abaecc9b6e0760273d581fc89116102cf01549aa87f"
+        },
+        {
+          "index": 17,
+          "file": "17.npy",
+          "original_batch_index": 360017,
+          "sha256": "7b75e399b654699f39a6a5686048bfcc4db024e58eef9e5ac72013fdcfdaf12f",
+          "sequence_indices_sha256": "32190f1b655836323af04ec4fe66098fc194b4b2c056ffc1ec284733253386d4"
+        },
+        {
+          "index": 18,
+          "file": "18.npy",
+          "original_batch_index": 360018,
+          "sha256": "4f74231419d3b8626a47679fbe49983c9dbd717a3d8be8965f332f293d9d7302",
+          "sequence_indices_sha256": "c9d5f2f991d3afb0e326c4c8167ac627c4f4bc3f9bbf200ea13b09525492f7ad"
+        },
+        {
+          "index": 19,
+          "file": "19.npy",
+          "original_batch_index": 360019,
+          "sha256": "ee2d1cb8b6e7d9076d28036e4151b99089950d3aa63f9189daf57cfa0ec46b54",
+          "sequence_indices_sha256": "2b1bdcd01420a02a438789e3206751b03fa4e87bcd21633712eaf4aed96cb0c2"
+        }
+      ],
+      "tuning": [
+        0
+      ],
+      "sensitivity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "tokenizer_sha256": "442924dc2ec5e48f36bb0b1c02727a513dcaccceb471352abefecb0420b77d21",
+    "input_mode": "full-window",
+    "input_tokens_per_sequence": 2048,
+    "parameters": 1176764416,
+    "state_hash": "eaf2d9a4fe984fd214c78ccd87b1ae6e3a7caabed0d2a3fbf22cfff3ed9c90c4",
+    "world_size": 8,
+    "batch_sequences": 2048,
+    "targets_per_sequence": 2047,
+    "precision": "BF16 weights/backward; FP32 cross entropy and accumulation; FP64 norm",
+    "implementation": "Hugging Face AutoModelForCausalLM, activation recomputation, eval",
+    "architecture": "olmo",
+    "blocks_path": "model.layers",
+    "attention": "sdpa",
+    "parameter_shard_padding": 0,
+    "torch": "2.11.0+cu128",
+    "transformers": "4.48.3",
+    "percentages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "background_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "payload_manifest_sha256": "70ed3725cbd52f6fe816a72a75164d166ca1e3a25a13202268dfc5707e208899",
+    "literal_verification": true,
+    "optimizer_updates": 0
+  },
+  "sensitivity_seconds": 745.0887970933691,
+  "cases": 300,
+  "clean_baselines": 10,
+  "full_vector_checks": [
+    {
+      "scenario": "english",
+      "percent": 10,
+      "relative_vector_error": 5.577772974464409e-08,
+      "rms": 3.560625691249893e-05,
+      "loss": 2.499990089593666,
+      "seconds": 47.28341502137482,
+      "injected_batch_sha256": "6fe594eb849312998302ab129fdc319490dbda22d99e7658cca1bd3ffbd1dc46"
+    },
+    {
+      "scenario": "common",
+      "percent": 5,
+      "relative_vector_error": 1.4878472442985667e-07,
+      "rms": 0.01647098256128872,
+      "loss": 2.685449007652096,
+      "seconds": 47.12659551948309,
+      "injected_batch_sha256": "925bea4063ade3236429d0cfb90f5de4e39ad3d1354986a0ebe7669e82ac30e3"
+    },
+    {
+      "scenario": "unrestricted",
+      "percent": 1,
+      "relative_vector_error": 1.2559856156293016e-07,
+      "rms": 0.003313701600040237,
+      "loss": 2.5206225424781223,
+      "seconds": 47.25507251359522,
+      "injected_batch_sha256": "da88094523875f5803641193fdb2230f68d9b865229fd37ebe6533fc9b5e9873"
+    }
+  ],
+  "state_unchanged": true,
+  "optimizer_updates": 0,
+  "checkpoints_saved": 0
+}
