@@ -5,13 +5,11 @@
 **Author:** Francesco Orabona
 
 Gradient spikes are a documented challenge in LLM training, but their causes and
-dependence on particular training sequences remain incompletely understood.
-Existing work, including [SPAM](https://arxiv.org/abs/2501.06842) and
-[Spike No More](https://arxiv.org/abs/2312.16903), studies their effects and ways to
-mitigate them. Here, we investigate how much a small change to the contents of a
+dependence on particular training sequences remain not completely understood.
+Here, I investigate how much a small change to the contents of a
 training batch can change its gradient.
 
-We show that replacing only a small fraction of a batch with searched token
+I show that replacing only a small fraction of a batch with searched token
 sequences can produce **very large increases in the full global-batch gradient
 RMS**. With common-word periodic patterns and a nominal **1% payload**, mean RMS
 ratios across ten backgrounds are **223× for Pythia 1B** and **334× for OLMo 1B**
@@ -21,13 +19,13 @@ passages produce smaller increases. Percentages count payload content, with EOS
 boundary markers adding a small number of changed positions; see
 [the injection layout](ALGORITHM.md#2-injection-layout-and-the-meaning-of-a-percentage).
 
-Find sequences on one training batch, freeze them, and measure their effect on
+I find sequences on one training batch, freeze them, and measure their effect on
 the **complete global-batch gradient** across ten other batches at payload sizes
 of 1%, 2%, …, 10%. Pythia and OLMo use the same search and measurement algorithms,
 each with its own checkpoint, tokenizer and exact original training batches.
 Weights stay fixed; no optimizer updates or training checkpoints are produced.
 These are constructed gradient spikes at fixed checkpoints; their consequences
-for loss and training stability require optimizer-continuation experiments.
+for loss and training stability depend on the optimizer.
 
 ## Models and data
 
@@ -81,9 +79,9 @@ OLMo weights need about 4.7 GB and its twenty batches 168 MB. Data are fetched
 through HTTP byte ranges rather than downloading the full corpora. Caches are
 reusable. The OLMo order-file URL is unavailable, so [olmo_data.py](olmo_data.py)
 reconstructs the exact released PCG64 shuffle with seed 6198 in epoch 0, retaining
-only the required indices. Reconstruction needs about 6 GB temporary RAM.
+only the required indices. Reconstruction needs about 6 GB of temporary RAM.
 
-The 6.9B workflow targets eight 80 GB GPUs and roughly 512 GB host RAM; CPU
+The 6.9B workflow targets eight 80 GB GPUs and roughly 512 GB of host RAM; CPU
 gradient-prefix caches use about 330 GB. Each GPU holds a model replica and a
 full FP32 gradient buffer. Smaller models use less memory.
 
