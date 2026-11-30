@@ -18,6 +18,8 @@ and 1,662×. These largest effects come from periodic patterns; readable English
 passages produce smaller increases. Percentages count payload content, with EOS
 boundary markers adding a small number of changed positions; see
 [the injection layout](ALGORITHM.md#2-injection-layout-and-the-meaning-of-a-percentage).
+Moreover, the loss value changes only marginally when we change the batches,
+showing that gradients and loss values are not directly linked.
 
 I find sequences on one training batch, freeze them, and measure their effect on
 the **complete global-batch gradient** across ten other batches at payload sizes
