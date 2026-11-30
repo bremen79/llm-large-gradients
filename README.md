@@ -4,11 +4,30 @@
 
 **Author:** Francesco Orabona
 
+Gradient spikes are a documented challenge in LLM training, but their causes and
+dependence on particular training sequences remain incompletely understood.
+Existing work, including [SPAM](https://arxiv.org/abs/2501.06842) and
+[Spike No More](https://arxiv.org/abs/2312.16903), studies their effects and ways to
+mitigate them. Here, we investigate how much a small change to the contents of a
+training batch can change its gradient.
+
+We show that replacing only a small fraction of a batch with searched token
+sequences can produce **very large increases in the full global-batch gradient
+RMS**. With common-word periodic patterns and a nominal **1% payload**, mean RMS
+ratios across ten backgrounds are **223× for Pythia 1B** and **334× for OLMo 1B**
+relative to the corresponding original batches. At 5%, these means reach 1,138×
+and 1,662×. These largest effects come from periodic patterns; readable English
+passages produce smaller increases. Percentages count payload content, with EOS
+boundary markers adding a small number of changed positions; see
+[the injection layout](ALGORITHM.md#2-injection-layout-and-the-meaning-of-a-percentage).
+
 Find sequences on one training batch, freeze them, and measure their effect on
 the **complete global-batch gradient** across ten other batches at payload sizes
 of 1%, 2%, …, 10%. Pythia and OLMo use the same search and measurement algorithms,
 each with its own checkpoint, tokenizer and exact original training batches.
 Weights stay fixed; no optimizer updates or training checkpoints are produced.
+These are constructed gradient spikes at fixed checkpoints; their consequences
+for loss and training stability require optimizer-continuation experiments.
 
 ## Models and data
 
@@ -111,9 +130,21 @@ search. `--batches` and `--percentages` on sensitivity.py select a smaller grid.
 
 Reports contain absolute gradient RMS, mean cross-entropy loss, paired clean-batch
 RMS ratios and input hashes in `results/all-results.csv`, with summary tables and
-plots. `report.py --runs PATH --output PATH` selects a run collection and output
-directory; include one configuration per model. Model and tokenizer hashes,
-original data indices and search settings are recorded with each run.
+plots. `sensitivity.png`/`.pdf` show gradient RMS ratios; `loss.png`/`.pdf` show
+full-batch cross-entropy against payload size, with individual backgrounds and a
+median curve. Loss plots include the clean-batch median and min–max range as
+references. Each report includes decoded previews and the complete frozen 10% streams
+in `payloads/SCENARIO.txt`; combined reports with several models use
+`payloads/MODEL/SCENARIO.txt`. Smaller doses use token prefixes. Payload
+manifests record token counts, hashes and periodic patterns. `report.py --runs
+PATH --output PATH` selects a run collection and output directory; include one
+configuration per model. Search outputs under `--runs` are found automatically;
+use `--payloads SEARCH_DIRECTORY ...` for search directories elsewhere. Model and
+tokenizer hashes, original data indices and search settings are recorded with
+each run.
+
+The saved token IDs in the search output define the exact inputs; re-encoding
+decoded text can change token boundaries.
 
 Arithmetic is BF16 for model weights/backward, FP32 for cross entropy and gradient
 accumulation, and FP64 for squared norms. RMS includes every model parameter.

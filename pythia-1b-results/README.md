@@ -4,7 +4,19 @@
 
 RMS ratios compare injected and clean gradients on the same complete batch.
 
+Decoded payload files contain the full frozen 10% token stream. Smaller doses use token prefixes, not character prefixes; injection adds EOS boundary markers separately.
+
+Use the saved token IDs in the search output to reproduce inputs exactly; re-encoding decoded text can change token boundaries.
+
 ## 1b: unrestricted
+
+[Full decoded payload](payloads/unrestricted.txt) (209,716 tokens; 10% stream).
+
+Decoded period (JSON-quoted to preserve leading spaces):
+
+```json
+" with veget"
+```
 
 | Size | N | Mean | Median | Min | Max |
 |---:|---:|---:|---:|---:|---:|
@@ -21,6 +33,14 @@ RMS ratios compare injected and clean gradients on the same complete batch.
 
 ## 1b: common
 
+[Full decoded payload](payloads/common.txt) (209,716 tokens; 10% stream).
+
+Decoded period (JSON-quoted to preserve leading spaces):
+
+```json
+" season than"
+```
+
 | Size | N | Mean | Median | Min | Max |
 |---:|---:|---:|---:|---:|---:|
 | 1% | 10 | 223.1018 | 223.9653 | 213.8122 | 227.8864 |
@@ -35,6 +55,18 @@ RMS ratios compare injected and clean gradients on the same complete batch.
 | 10% | 10 | 2276.2724 | 2285.1107 | 2181.7374 | 2324.9765 |
 
 ## 1b: english
+
+[Full decoded payload](payloads/english.txt) (209,716 tokens; 10% stream).
+
+Decoded opening (up to 500 characters):
+
+```text
+ Four Decks, Including A Very Large Sun Deck THAT Can BE Flexibly Shaded FOR Sunbathing Or An Afternoon Nap.
+
+THE Main Deck Office Has Recently Been Replaced WITH A 200-Bottle Wine Cellar Allowing Guests TO Enjoy A Large Variety OF Refined Wines. Armani’s Ideas AND Vision Have Leapt From Catwalk TO Cakewalk. Here IS THE Chance TO Charter THE Lifestyle.
+
+MARIU IS Now An RYA Training Establishment FOR Personal Water Craft. AS Such, A Temporary License TO Drive Jet Skis AND Waverunners Can BE Award
+```
 
 | Size | N | Mean | Median | Min | Max |
 |---:|---:|---:|---:|---:|---:|
@@ -51,4 +83,14 @@ RMS ratios compare injected and clean gradients on the same complete batch.
 
 Every individual absolute RMS, loss, ratio and input hash is in [all-results.csv](all-results.csv).
 
+## Gradient RMS
+
 ![Sensitivity](sensitivity.png)
+
+## Loss
+
+Full-batch next-token cross-entropy at fixed model weights. Dots show each background; the blue curve is the injected-batch median. The dashed gray line is the clean-batch median and the gray band is the clean min–max range.
+
+![Loss sensitivity](loss.png)
+
+[Loss plot (PDF)](loss.pdf)

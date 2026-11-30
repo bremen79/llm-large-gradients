@@ -1,12 +1,16 @@
-"""Collect every completed case, summary tables, and a sensitivity figure."""
+"""Collect completed cases, decoded payloads, and gradient/loss sensitivity plots."""
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
+import re
+import shutil
 from statistics import mean, median, stdev
 
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -19,10 +23,69 @@ def save_csv(path, rows):
         writer.writerows(rows)
 
 
+def export_payloads(manifest_path, output, model, *, multiple_models=False):
+    """Copy the decoded streams paired with the measured search manifest."""
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["model"] == model
+    directory = output / "payloads"
+    if multiple_models:
+        key = (re.sub(r"[^A-Za-z0-9_.-]+", "-", model).strip(".-") or "model")[:80]
+        if key != model:
+            key += "-" + hashlib.sha256(model.encode()).hexdigest()[:8]
+        directory /= key
+    directory.mkdir(parents=True, exist_ok=True)
+    records = {}
+    for scenario, payload in manifest["payloads"].items():
+        source = manifest_path.parent / payload["file"]
+        ids = np.load(source, allow_pickle=False)
+        dtype = np.dtype(manifest.get("token_dtype", "uint16")).newbyteorder("<")
+        actual = hashlib.sha256(ids.astype(dtype).tobytes()).hexdigest()
+        assert actual == payload["sha256"]
+        destination = directory / f"{scenario}.txt"
+        shutil.copyfile(source.with_suffix(".txt"), destination)
+        decoded = destination.read_text(encoding="utf-8")
+        record = dict(
+            file=destination.relative_to(output).as_posix(),
+            tokens=int(ids.size),
+            token_sha256=payload["sha256"],
+            decoded_sha256=hashlib.sha256(destination.read_bytes()).hexdigest(),
+        )
+        if "pattern" in payload["best"]:
+            details = json.loads(
+                (manifest_path.parent / f"{scenario}-search.json").read_text()
+            )
+            record.update(
+                pattern=payload["best"]["pattern"], decoded_pattern=details["text"]
+            )
+        preview = "\n".join(line.rstrip() for line in decoded[:500].splitlines())
+        records[scenario] = dict(record, preview=preview)
+    provenance = dict(
+        model=model,
+        checkpoint=manifest["config"]["checkpoint"],
+        model_state=manifest["model_state"],
+        payload_manifest_sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+        maximum_content_percent=10,
+        paths_relative_to="report directory",
+        payloads={
+            s: {k: v for k, v in r.items() if k != "preview"}
+            for s, r in records.items()
+        },
+    )
+    (directory / "manifest.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=Path("runs"))
     parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument(
+        "--payloads",
+        type=Path,
+        nargs="+",
+        default=[],
+        help="Search output directories outside --runs, if needed",
+    )
     args = parser.parse_args()
     rows = []
     checks = []
@@ -48,12 +111,30 @@ def main():
         save_csv(args.output / "literal-checks.csv", checks)
     models = sorted({r["model"] for r in rows})
     expected = 0
+    configurations = {}
     for path in args.runs.glob("**/sensitivity/experiment.json"):
         config = json.loads(path.read_text())
         expected += len(config["percentages"]) * len(config["background_indices"]) * 3
+        configurations[config["model"]] = config
+    manifests = list(args.runs.glob("**/payloads.json"))
+    manifests += [directory / "payloads.json" for directory in args.payloads]
+    by_hash = {hashlib.sha256(path.read_bytes()).hexdigest(): path for path in manifests}
+    payloads = {}
+    for model in models:
+        identity = configurations.get(model, {}).get("payload_manifest_sha256")
+        if identity not in by_hash:
+            parser.error(
+                f"Missing matching search payloads for {model}; use --payloads SEARCH_DIRECTORY"
+            )
+        payloads[model] = export_payloads(
+            by_hash[identity], args.output, model, multiple_models=len(models) > 1
+        )
     scenarios = ["unrestricted", "common", "english"]
     summary = []
     fig, axes = plt.subplots(
+        len(models), 3, figsize=(12, 3 * len(models)), squeeze=False
+    )
+    loss_fig, loss_axes = plt.subplots(
         len(models), 3, figsize=(12, 3 * len(models)), squeeze=False
     )
     lines = [
@@ -63,6 +144,10 @@ def main():
         "",
         "RMS ratios compare injected and clean gradients on the same complete batch.",
         "",
+        "Decoded payload files contain the full frozen 10% token stream. Smaller doses use token prefixes, not character prefixes; injection adds EOS boundary markers separately.",
+        "",
+        "Use the saved token IDs in the search output to reproduce inputs exactly; re-encoding decoded text can change token boundaries.",
+        "",
     ]
     for i, model in enumerate(models):
         for j, scenario in enumerate(scenarios):
@@ -70,11 +155,47 @@ def main():
                 r for r in rows if r["model"] == model and r["scenario"] == scenario
             ]
             axis = axes[i, j]
+            loss_axis = loss_axes[i, j]
             points = []
+            loss_points = []
+            payload = payloads[model][scenario]
             lines.extend(
                 [
                     f"## {model}: {scenario}",
                     "",
+                    f"[Full decoded payload]({payload['file']}) ({payload['tokens']:,} tokens; 10% stream).",
+                    "",
+                ]
+            )
+            if "decoded_pattern" in payload:
+                lines.extend(
+                    [
+                        "Decoded period (JSON-quoted to preserve leading spaces):",
+                        "",
+                        "```json",
+                        json.dumps(payload["decoded_pattern"], ensure_ascii=False),
+                        "```",
+                        "",
+                    ]
+                )
+            else:
+                preview = payload["preview"]
+                backticks = max(
+                    (len(m[0]) for m in re.finditer(r"`+", preview)), default=0
+                )
+                fence = "`" * max(3, 1 + backticks)
+                lines.extend(
+                    [
+                        "Decoded opening (up to 500 characters):",
+                        "",
+                        fence + "text",
+                        preview,
+                        fence,
+                        "",
+                    ]
+                )
+            lines.extend(
+                [
                     "| Size | N | Mean | Median | Min | Max |",
                     "|---:|---:|---:|---:|---:|---:|",
                 ]
@@ -95,6 +216,11 @@ def main():
                 summary.append(row)
                 points.append(row)
                 axis.scatter([percent] * len(values), values, s=8, alpha=0.35)
+                losses = [r["loss"] for r in selected if r["percent"] == percent]
+                loss_axis.scatter(
+                    [percent] * len(losses), losses, s=8, alpha=0.35, color="C0"
+                )
+                loss_points.append((percent, median(losses)))
                 lines.append(
                     f"| {percent}% | {len(values)} | {row['mean']:.4f} | {row['median']:.4f} | {row['minimum']:.4f} | {row['maximum']:.4f} |"
                 )
@@ -105,16 +231,48 @@ def main():
                 xlabel="Content (% of global targets)",
                 ylabel="Full gradient RMS ratio",
             )
+            clean = {r["batch_index"]: r["clean_loss"] for r in selected}
+            loss_axis.axhspan(
+                min(clean.values()), max(clean.values()),
+                color="gray", alpha=0.12, label="Clean min–max",
+            )
+            loss_axis.axhline(
+                median(clean.values()), color="gray", linestyle="--",
+                linewidth=0.9, label="Clean median",
+            )
+            loss_axis.plot(
+                [p[0] for p in loss_points], [p[1] for p in loss_points],
+                color="C0", label="Injected median",
+            )
+            loss_axis.set(
+                title=f"{model}: {scenario}",
+                xlabel="Content (% of global targets)",
+                ylabel="Mean cross-entropy (nats/token)",
+            )
+            loss_axis.legend(fontsize=7)
             lines.append("")
     save_csv(args.output / "summary.csv", summary)
     fig.tight_layout()
     fig.savefig(args.output / "sensitivity.png", dpi=160)
     fig.savefig(args.output / "sensitivity.pdf")
+    loss_fig.tight_layout()
+    loss_fig.savefig(args.output / "loss.png", dpi=160)
+    loss_fig.savefig(args.output / "loss.pdf")
     lines.extend(
         [
             "Every individual absolute RMS, loss, ratio and input hash is in [all-results.csv](all-results.csv).",
             "",
+            "## Gradient RMS",
+            "",
             "![Sensitivity](sensitivity.png)",
+            "",
+            "## Loss",
+            "",
+            "Full-batch next-token cross-entropy at fixed model weights. Dots show each background; the blue curve is the injected-batch median. The dashed gray line is the clean-batch median and the gray band is the clean min–max range.",
+            "",
+            "![Loss sensitivity](loss.png)",
+            "",
+            "[Loss plot (PDF)](loss.pdf)",
             "",
         ]
     )

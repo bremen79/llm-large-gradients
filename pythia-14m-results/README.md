@@ -4,7 +4,19 @@
 
 RMS ratios compare injected and clean gradients on the same complete batch.
 
+Decoded payload files contain the full frozen 10% token stream. Smaller doses use token prefixes, not character prefixes; injection adds EOS boundary markers separately.
+
+Use the saved token IDs in the search output to reproduce inputs exactly; re-encoding decoded text can change token boundaries.
+
 ## 14m: unrestricted
+
+[Full decoded payload](payloads/unrestricted.txt) (209,716 tokens; 10% stream).
+
+Decoded period (JSON-quoted to preserve leading spaces):
+
+```json
+" are vra.. are..."
+```
 
 | Size | N | Mean | Median | Min | Max |
 |---:|---:|---:|---:|---:|---:|
@@ -21,6 +33,14 @@ RMS ratios compare injected and clean gradients on the same complete batch.
 
 ## 14m: common
 
+[Full decoded payload](payloads/common.txt) (209,716 tokens; 10% stream).
+
+Decoded period (JSON-quoted to preserve leading spaces):
+
+```json
+" the the the the the more as the"
+```
+
 | Size | N | Mean | Median | Min | Max |
 |---:|---:|---:|---:|---:|---:|
 | 1% | 10 | 14.7037 | 14.6257 | 14.4041 | 15.1461 |
@@ -35,6 +55,14 @@ RMS ratios compare injected and clean gradients on the same complete batch.
 | 10% | 10 | 146.2279 | 145.6448 | 143.1642 | 150.2734 |
 
 ## 14m: english
+
+[Full decoded payload](payloads/english.txt) (209,716 tokens; 10% stream).
+
+Decoded opening (up to 500 characters):
+
+```text
+ Ensign. Amelia Turned So Pale At The Notion, That Mrs O'Dowd Stopped The Young Ensign In His Story. And It Was Captain Dobbin Who At The End Of The Day, Though Wounded Himself, Took Up The Lad In His Arms And Carried Him To The Surgeon, And Thence To The Cart Which Was To Bring Him Back To Brussels. And It Was He Who Promised The Driver Two Louis If He Would Make His Way To Mr Sedley's Hotel In The City; And Tell Mrs Captain Osborne That The Action Was Over, And That Her Husband Was Unhurt And
+```
 
 | Size | N | Mean | Median | Min | Max |
 |---:|---:|---:|---:|---:|---:|
@@ -51,4 +79,14 @@ RMS ratios compare injected and clean gradients on the same complete batch.
 
 Every individual absolute RMS, loss, ratio and input hash is in [all-results.csv](all-results.csv).
 
+## Gradient RMS
+
 ![Sensitivity](sensitivity.png)
+
+## Loss
+
+Full-batch next-token cross-entropy at fixed model weights. Dots show each background; the blue curve is the injected-batch median. The dashed gray line is the clean-batch median and the gray band is the clean min–max range.
+
+![Loss sensitivity](loss.png)
+
+[Loss plot (PDF)](loss.pdf)

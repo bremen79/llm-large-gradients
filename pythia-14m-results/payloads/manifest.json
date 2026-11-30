@@ -1,0 +1,54 @@
+{
+  "model": "14m",
+  "checkpoint": {
+    "repo": "EleutherAI/pythia-14m",
+    "revision": "a4bf1f4c48f4c48d384177116082d2ec87ac920e",
+    "step": 72000
+  },
+  "model_state": "ff5c6f31de0e64144979ed0562c34715e87bcbd1ab5a4c855c59d6d412e6361f",
+  "payload_manifest_sha256": "2e275ccfe56ba4c5e2589f61f6b2a33383ce9e502aa71b98310d62e77b4db213",
+  "maximum_content_percent": 10,
+  "paths_relative_to": "report directory",
+  "payloads": {
+    "unrestricted": {
+      "file": "payloads/unrestricted.txt",
+      "tokens": 209716,
+      "token_sha256": "e5a6b25c6eebc25a343e98a47a21cc824cca50f43d9cfc0bff0a2b3e06931d0f",
+      "decoded_sha256": "9b32ef7b25440553637bbae0d00865b70c1e3c71c517dab12a1739f3bc10f88f",
+      "pattern": [
+        403,
+        37312,
+        15,
+        15,
+        403,
+        15,
+        15,
+        15
+      ],
+      "decoded_pattern": " are vra.. are..."
+    },
+    "common": {
+      "file": "payloads/common.txt",
+      "tokens": 209716,
+      "token_sha256": "3bd33dacd13d97023280642383fd1ea0b299a9dc07932902129a1e92de05cd44",
+      "decoded_sha256": "5d20227b9db6c5173a48d86874e7e18bc7a4c1e172c0ecb2d3159cd2a7d263df",
+      "pattern": [
+        253,
+        253,
+        253,
+        253,
+        253,
+        625,
+        347,
+        253
+      ],
+      "decoded_pattern": " the the the the the more as the"
+    },
+    "english": {
+      "file": "payloads/english.txt",
+      "tokens": 209716,
+      "token_sha256": "f45394e2184229e004c31c1582f600681bd87c7c5bef7c14aca5cef3272b3cc8",
+      "decoded_sha256": "f7891bc766a1bde094d083965a1e2d12b76b4ad01c817dd779af099541603282"
+    }
+  }
+}

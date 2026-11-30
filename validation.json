@@ -45,7 +45,7 @@
     "english.py": "fc7b18bbe7c74d12300717419d0eb13b772c46f1aa335013c4075ffac4ae9d96",
     "models.py": "4581f1e4b26eba556d088d8aa18ec2155ab5e1fecb97d093a52dba8fe791d63b",
     "olmo_data.py": "5cf583836fa3905002b5dbcf81a59270cbe8f92c1a790e8fb29a40945c639174",
-    "report.py": "504abb25dd361bd056e9dd9a4b162672222aaaccd03eae673a4ac2ecf134d589",
+    "report.py": "b22208e75e2579df03b0126205fd196307dc9c0acd2bdb5c81b893a68c17bb26",
     "search.py": "0d3b13d5dbc33fcfd8195258f455f7daeff4c93526da3e3b5cf730f0360e3650",
     "sensitivity.py": "8745acf0ed9114741e1a946009f037320aca747d1ecbb8e70aba929222c8d5a5"
   },
@@ -323,12 +323,143 @@
     "sensitivity.py": "8745acf0ed9114741e1a946009f037320aca747d1ecbb8e70aba929222c8d5a5"
   },
   "documentation_sha256": {
-    "README.md": "87e40ea97b1d16bb66cabe8628d64f921e5931ab3810ce3bf75a80b640cd4caa",
+    "README.md": "58422598a5e671a374ae363f1a17aaaf33488afe68869358ce53740640e7832b",
     "ALGORITHM.md": "473d8edd6a510c697d88114ff5e427f5e42a54f57b3a79f7f68d6730d191bd93"
   },
   "full_four_model_original_batch_grid_completed": true,
   "all_model_cases": 1200,
   "all_model_clean_baselines": 40,
   "all_model_optimizer_updates": 0,
-  "complete_all_preset_download_resume_succeeds": true
+  "complete_all_preset_download_resume_succeeds": true,
+  "source_sha256_before_payload_export": {
+    "core.py": "afb675b29685110085d60fd73af057c585beb09ba6f032d96e784cb06c60be22",
+    "data.py": "765d506188bfa5e31c8bb18a3740df8ca2ea5b9faa1662332c8f7b0f437933b3",
+    "download.py": "a832c3fa15b0f89b93b75e8dab6bd62badfbc54b8183d5f11c3fec70d8375f46",
+    "english.py": "fc7b18bbe7c74d12300717419d0eb13b772c46f1aa335013c4075ffac4ae9d96",
+    "models.py": "4581f1e4b26eba556d088d8aa18ec2155ab5e1fecb97d093a52dba8fe791d63b",
+    "olmo_data.py": "5cf583836fa3905002b5dbcf81a59270cbe8f92c1a790e8fb29a40945c639174",
+    "report.py": "504abb25dd361bd056e9dd9a4b162672222aaaccd03eae673a4ac2ecf134d589",
+    "search.py": "0d3b13d5dbc33fcfd8195258f455f7daeff4c93526da3e3b5cf730f0360e3650",
+    "sensitivity.py": "8745acf0ed9114741e1a946009f037320aca747d1ecbb8e70aba929222c8d5a5"
+  },
+  "decoded_payload_export": {
+    "files": 12,
+    "maximum_content_percent": 10,
+    "all_match_saved_ids_decoded_with_checkpoint_tokenizer": true,
+    "scalar_results_unchanged": true,
+    "payloads": [
+      {
+        "model": "14m",
+        "scenario": "unrestricted",
+        "file": "pythia-14m-results/payloads/unrestricted.txt",
+        "tokens": 209716,
+        "decoded_sha256": "9b32ef7b25440553637bbae0d00865b70c1e3c71c517dab12a1739f3bc10f88f"
+      },
+      {
+        "model": "14m",
+        "scenario": "common",
+        "file": "pythia-14m-results/payloads/common.txt",
+        "tokens": 209716,
+        "decoded_sha256": "5d20227b9db6c5173a48d86874e7e18bc7a4c1e172c0ecb2d3159cd2a7d263df"
+      },
+      {
+        "model": "14m",
+        "scenario": "english",
+        "file": "pythia-14m-results/payloads/english.txt",
+        "tokens": 209716,
+        "decoded_sha256": "f7891bc766a1bde094d083965a1e2d12b76b4ad01c817dd779af099541603282"
+      },
+      {
+        "model": "1b",
+        "scenario": "unrestricted",
+        "file": "pythia-1b-results/payloads/unrestricted.txt",
+        "tokens": 209716,
+        "decoded_sha256": "14ae151882e86f5e10444de3159e6714ca8c47ae7b5a87201ee398e74453624b"
+      },
+      {
+        "model": "1b",
+        "scenario": "common",
+        "file": "pythia-1b-results/payloads/common.txt",
+        "tokens": 209716,
+        "decoded_sha256": "b705d186b56032dc7cbf933243baffde69002cb5bc37ddd574a8a3fb8c66ebf4"
+      },
+      {
+        "model": "1b",
+        "scenario": "english",
+        "file": "pythia-1b-results/payloads/english.txt",
+        "tokens": 209716,
+        "decoded_sha256": "96740f70faf4b7297e6fa14779b8a72e6960c1f9e48f1c9173d3189708ffe3a4"
+      },
+      {
+        "model": "6.9b",
+        "scenario": "unrestricted",
+        "file": "pythia-6.9b-results/payloads/unrestricted.txt",
+        "tokens": 209716,
+        "decoded_sha256": "4155e22cb193ecc498ccb3a3df94669a81243a4da857c1f8bbca2a70166c06d9"
+      },
+      {
+        "model": "6.9b",
+        "scenario": "common",
+        "file": "pythia-6.9b-results/payloads/common.txt",
+        "tokens": 209716,
+        "decoded_sha256": "898df38d869afc8e2666b6e0a5a7b7808478ab3dfc8d4bb0e4ea90c1adae2369"
+      },
+      {
+        "model": "6.9b",
+        "scenario": "english",
+        "file": "pythia-6.9b-results/payloads/english.txt",
+        "tokens": 209716,
+        "decoded_sha256": "790f157706337e829e15fe0a59e4b29cf7b6ed89e3c5064deb8e6e5a7dad5c76"
+      },
+      {
+        "model": "olmo-1b",
+        "scenario": "unrestricted",
+        "file": "olmo-1b-results/payloads/unrestricted.txt",
+        "tokens": 419226,
+        "decoded_sha256": "1ce9e709a933ef90bcf35a301d3fed62181b9b90a0d745984976140cf0ffaf79"
+      },
+      {
+        "model": "olmo-1b",
+        "scenario": "common",
+        "file": "olmo-1b-results/payloads/common.txt",
+        "tokens": 419226,
+        "decoded_sha256": "1ce9e709a933ef90bcf35a301d3fed62181b9b90a0d745984976140cf0ffaf79"
+      },
+      {
+        "model": "olmo-1b",
+        "scenario": "english",
+        "file": "olmo-1b-results/payloads/english.txt",
+        "tokens": 419226,
+        "decoded_sha256": "f4facc3bd33dc2bf30189fae12f01722d7d102b7a1843855603f30af74ae4565"
+      }
+    ],
+    "single_model_layout": "payloads/SCENARIO.txt",
+    "multiple_model_layout": "payloads/MODEL/SCENARIO.txt"
+  },
+  "loss_plots": {
+    "models": 4,
+    "scenarios_per_model": 3,
+    "backgrounds_per_dose": 10,
+    "percentages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "files": [
+      "loss.png",
+      "loss.pdf"
+    ],
+    "metric": "Full-batch next-token mean cross-entropy (nats/token)",
+    "injected_curve": "Median across backgrounds",
+    "clean_reference": "Median and min\u2013max across the ten original batches",
+    "numerical_results_unchanged": true,
+    "existing_rms_plots_unchanged": true
+  }
 }

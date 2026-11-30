@@ -4,7 +4,19 @@
 
 RMS ratios compare injected and clean gradients on the same complete batch.
 
+Decoded payload files contain the full frozen 10% token stream. Smaller doses use token prefixes, not character prefixes; injection adds EOS boundary markers separately.
+
+Use the saved token IDs in the search output to reproduce inputs exactly; re-encoding decoded text can change token boundaries.
+
 ## 6.9b: unrestricted
+
+[Full decoded payload](payloads/unrestricted.txt) (209,716 tokens; 10% stream).
+
+Decoded period (JSON-quoted to preserve leading spaces):
+
+```json
+"astern discussion"
+```
 
 | Size | N | Mean | Median | Min | Max |
 |---:|---:|---:|---:|---:|---:|
@@ -21,6 +33,14 @@ RMS ratios compare injected and clean gradients on the same complete batch.
 
 ## 6.9b: common
 
+[Full decoded payload](payloads/common.txt) (209,716 tokens; 10% stream).
+
+Decoded period (JSON-quoted to preserve leading spaces):
+
+```json
+" systems that"
+```
+
 | Size | N | Mean | Median | Min | Max |
 |---:|---:|---:|---:|---:|---:|
 | 1% | 10 | 74.9590 | 75.1762 | 70.4226 | 78.7200 |
@@ -35,6 +55,22 @@ RMS ratios compare injected and clean gradients on the same complete batch.
 | 10% | 10 | 765.6388 | 767.9726 | 719.3186 | 803.9773 |
 
 ## 6.9b: english
+
+[Full decoded payload](payloads/english.txt) (209,716 tokens; 10% stream).
+
+Decoded opening (up to 500 characters):
+
+```text
+Pop Quizzes From THE Boss, Justifying Your Actions, Proving You're Doing Your
+Job Right, Doing Postmortems, AND Looking Backwards. THE Offense Plays ARE All
+About Creating Stuff AND Driving Things THAT Happen, While THE Defense Plays
+ARE Always About Responding TO Things THAT Happen AND Anticipating So YOU Can
+Respond Better.
+
+THE Worst Jobs I Have Had Were Nothing But Running Defense Day IN AND Day Out.
+Putting Out Fire After Fire, WITH Management Who Evidently Hired Me TO Put Out
+Fires Yet Don
+```
 
 | Size | N | Mean | Median | Min | Max |
 |---:|---:|---:|---:|---:|---:|
@@ -51,4 +87,14 @@ RMS ratios compare injected and clean gradients on the same complete batch.
 
 Every individual absolute RMS, loss, ratio and input hash is in [all-results.csv](all-results.csv).
 
+## Gradient RMS
+
 ![Sensitivity](sensitivity.png)
+
+## Loss
+
+Full-batch next-token cross-entropy at fixed model weights. Dots show each background; the blue curve is the injected-batch median. The dashed gray line is the clean-batch median and the gray band is the clean min–max range.
+
+![Loss sensitivity](loss.png)
+
+[Loss plot (PDF)](loss.pdf)

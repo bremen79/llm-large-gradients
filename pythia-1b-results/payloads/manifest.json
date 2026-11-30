@@ -1,0 +1,42 @@
+{
+  "model": "1b",
+  "checkpoint": {
+    "repo": "EleutherAI/pythia-1b",
+    "revision": "566a4a2d532632221abdb8e8da1be1fb621a47a6",
+    "step": 72000
+  },
+  "model_state": "1d6844479fab358f71c73d67b479c36faf656c36312838574d3dd67d79b39860",
+  "payload_manifest_sha256": "e38ffa4a9657f29cba0fb052a3b5be1dee6c0b6be5f7207159383792c2bfac84",
+  "maximum_content_percent": 10,
+  "paths_relative_to": "report directory",
+  "payloads": {
+    "unrestricted": {
+      "file": "payloads/unrestricted.txt",
+      "tokens": 209716,
+      "token_sha256": "3c2e3bc52c56e779aab6b36f773b882d59e7ec7afc8ee0599b5353272730f1f5",
+      "decoded_sha256": "14ae151882e86f5e10444de3159e6714ca8c47ae7b5a87201ee398e74453624b",
+      "pattern": [
+        342,
+        8466
+      ],
+      "decoded_pattern": " with veget"
+    },
+    "common": {
+      "file": "payloads/common.txt",
+      "tokens": 209716,
+      "token_sha256": "55f04a1a9b895f67db1cd03aa08c1b856f34b9de8c3d6ffe41d3923d6963e6ce",
+      "decoded_sha256": "b705d186b56032dc7cbf933243baffde69002cb5bc37ddd574a8a3fb8c66ebf4",
+      "pattern": [
+        2952,
+        685
+      ],
+      "decoded_pattern": " season than"
+    },
+    "english": {
+      "file": "payloads/english.txt",
+      "tokens": 209716,
+      "token_sha256": "a5a9dcc012a75da8e1eb3ea8848743228b6a370390f0cb313c067b6c5acfc93a",
+      "decoded_sha256": "96740f70faf4b7297e6fa14779b8a72e6960c1f9e48f1c9173d3189708ffe3a4"
+    }
+  }
+}

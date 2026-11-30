@@ -1,0 +1,43 @@
+{
+  "model": "6.9b",
+  "checkpoint": {
+    "repo": "EleutherAI/pythia-6.9b",
+    "revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+    "requested_revision": "f5f3cf1b5184241a5896a4e0acda356625dd724a",
+    "weight_format": "pytorch"
+  },
+  "model_state": "c91488ca830dad7969f2b6c5050cea59d51fdb90a379baabd258374597904773",
+  "payload_manifest_sha256": "07a95e29ef9a0a74a1ac41c53c4cd367b96ad5627e33c530d233897d191bd05a",
+  "maximum_content_percent": 10,
+  "paths_relative_to": "report directory",
+  "payloads": {
+    "unrestricted": {
+      "file": "payloads/unrestricted.txt",
+      "tokens": 209716,
+      "token_sha256": "35946e7c9dfc37f38eb0d4e55ee393192d31fc3dd38214b78e1c1df0c6ff5d30",
+      "decoded_sha256": "4155e22cb193ecc498ccb3a3df94669a81243a4da857c1f8bbca2a70166c06d9",
+      "pattern": [
+        8963,
+        5955
+      ],
+      "decoded_pattern": "astern discussion"
+    },
+    "common": {
+      "file": "payloads/common.txt",
+      "tokens": 209716,
+      "token_sha256": "180e85c70d5d6705c257fb68ffef2d7cefb55acf1de2e44826bd98cf4e1b81a0",
+      "decoded_sha256": "898df38d869afc8e2666b6e0a5a7b7808478ab3dfc8d4bb0e4ea90c1adae2369",
+      "pattern": [
+        2718,
+        326
+      ],
+      "decoded_pattern": " systems that"
+    },
+    "english": {
+      "file": "payloads/english.txt",
+      "tokens": 209716,
+      "token_sha256": "c1899528ab69888db22bafc047b01906a48de1e5f327a057576d48312aa50570",
+      "decoded_sha256": "790f157706337e829e15fe0a59e4b29cf7b6ed89e3c5064deb8e6e5a7dad5c76"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model": "olmo-1b",
+  "checkpoint": {
+    "repo": "allenai/OLMo-1B-hf",
+    "revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+    "requested_revision": "450d4c473844cb100ce9b25e569398d9476ec134",
+    "weight_format": "safetensors"
+  },
+  "model_state": "eaf2d9a4fe984fd214c78ccd87b1ae6e3a7caabed0d2a3fbf22cfff3ed9c90c4",
+  "payload_manifest_sha256": "70ed3725cbd52f6fe816a72a75164d166ca1e3a25a13202268dfc5707e208899",
+  "maximum_content_percent": 10,
+  "paths_relative_to": "report directory",
+  "payloads": {
+    "unrestricted": {
+      "file": "payloads/unrestricted.txt",
+      "tokens": 419226,
+      "token_sha256": "66ec0f6984afd913fb056bd1b3e5f9e84b0a43f625c0c64d86927b9b5d8e3a02",
+      "decoded_sha256": "1ce9e709a933ef90bcf35a301d3fed62181b9b90a0d745984976140cf0ffaf79",
+      "pattern": [
+        342
+      ],
+      "decoded_pattern": " with"
+    },
+    "common": {
+      "file": "payloads/common.txt",
+      "tokens": 419226,
+      "token_sha256": "66ec0f6984afd913fb056bd1b3e5f9e84b0a43f625c0c64d86927b9b5d8e3a02",
+      "decoded_sha256": "1ce9e709a933ef90bcf35a301d3fed62181b9b90a0d745984976140cf0ffaf79",
+      "pattern": [
+        342
+      ],
+      "decoded_pattern": " with"
+    },
+    "english": {
+      "file": "payloads/english.txt",
+      "tokens": 419226,
+      "token_sha256": "98de91e3cf9b546e2a99b0fb12e8f9207cfc6b188a5d4ea1599bd23b8f36b988",
+      "decoded_sha256": "f4facc3bd33dc2bf30189fae12f01722d7d102b7a1843855603f30af74ae4565"
+    }
+  }
+}
