@@ -2,6 +2,8 @@
 
 *Constructing token sequences that produce large gradients in language models.*
 
+**Author:** Francesco Orabona
+
 Find sequences on one training batch, freeze them, and measure their effect on
 the **complete global-batch gradient** across ten other batches at payload sizes
 of 1%, 2%, …, 10%. Pythia and OLMo use the same search and measurement algorithms,
@@ -173,5 +175,6 @@ the release.
 
 ## License
 
-Code is released under the [MIT License](LICENSE). Downloaded models, datasets
-and dependencies retain their own licenses.
+Copyright (c) 2026 Francesco Orabona. Code is released under the
+[MIT License](LICENSE). Downloaded models, datasets and dependencies retain their
+own licenses.
