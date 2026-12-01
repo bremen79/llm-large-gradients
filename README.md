@@ -4,14 +4,14 @@
 
 **Author:** Francesco Orabona
 
-This exploration started with a **naturally occurring DNA passage in FineWeb**.
+This exploration started with a **DNA passage in FineWeb**.
 In a modded-nanogpt training run, the batch containing it produced a larger
 gradient and a small, temporary validation-loss bump. A from-scratch reproduction
 found a **2.80× full-batch gradient RMS** compared with replacing the 26
 DNA-associated windows with ordinary text from the same batch. Those windows
-occupy **5.08% of the global batch**; the replacement includes their surrounding
-text. The validation-loss peak was **0.00080 nats/token** above its pre-DNA
-value. This motivated the broader exploration of gradient RMS ratios below.
+occupy **5.08% of the global batch**, yet they manage to increase by more
+than two times the RMS of the gradient of the batch! This motivated the
+broader exploration of gradient RMS ratios below.
 
 ![Full-batch gradient RMS and loss during modded-nanogpt training](modded-nanogpt-dna-results/training.png)
 
@@ -26,24 +26,24 @@ include a close-up of the gradient spike and validation-loss bump.
 
 [Numerical results and original DNA text](modded-nanogpt-dna-results/) and a
 [minimal reproduction without downloading weights](examples/modded_nanogpt_dna/)
-are included. The trainer records gradient RMS before every optimizer update
-and saves no checkpoints.
+are included. 
 
-Gradient spikes are a documented challenge in LLM training, but their causes and
-dependence on particular training sequences remain not completely understood.
-Here, I investigate how much a small change to the contents of a
+After reafing about it, I found out that gradient spikes are a documented challenge
+in LLM training, but their causes and dependence on particular training sequences
+remain not completely understood.
+So, I decided to investigate how much a small change to the contents of a
 training batch can change its gradient.
 
-I show that replacing only a small fraction of a batch with searched token
-sequences can produce **very large increases in the full global-batch gradient
+Here, I show that replacing only a small fraction of a batch can produce
+**very large increases in the full global-batch gradient
 RMS**. With common-word periodic patterns and a nominal **1% payload**, mean RMS
 ratios across ten backgrounds are **223× for Pythia 1B** and **334× for OLMo 1B**
 relative to the corresponding original batches. At 5%, these means reach 1,138×
-and 1,662×. These largest effects come from periodic patterns; readable English
-passages produce smaller increases. Percentages count payload content, with EOS
-boundary markers adding a small number of changed positions; see
-[the injection layout](ALGORITHM.md#2-injection-layout-and-the-meaning-of-a-percentage).
-Loss changes are much smaller than the gradient RMS ratios; loss magnitude
+and 1,662×. These largest effects come from periodic patterns (like the DNA text);
+readable English passages produce smaller increases. See
+[the injection layout](ALGORITHM.md#2-injection-layout-and-the-meaning-of-a-percentage)
+for the details.
+Interestingly, loss changes are much smaller than the gradient RMS ratios. So, loss magnitude
 alone does not predict gradient norm.
 
 I find sequences on one training batch, freeze them, and measure their effect on
@@ -79,45 +79,6 @@ shard list and sampler. No baseline text is decoded, retokenized or repacked.
 Pythia stores a lookahead token for each input window. OLMo passes the full
 original window and omits its final logit from the loss, following its training
 code. Payload percentages refer to **scored target positions** in both families.
-
-## Install and run
-
-Use Python 3.11 and CUDA GPUs supporting BF16:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
-pip install -r requirements.txt
-
-python download.py
-for model in 14m 1b 6.9b olmo-1b; do
-  torchrun --standalone --nproc_per_node=gpu search.py \
-    --model "$model" --output "runs/$model/search"
-  torchrun --standalone --nproc_per_node=gpu sensitivity.py \
-    --model "$model" --payloads "runs/$model/search" \
-    --output "runs/$model/sensitivity"
-done
-python report.py
-```
-
-The downloader prepares all four presets by default. Select any subset with
-`--models 14m olmo-1b`. Use `--weights-only` or `--data-only` to prepare one stage.
-`--nproc_per_node=gpu` uses visible GPUs; `CUDA_VISIBLE_DEVICES` selects a subset.
-The default workflow produces **300 measurements per model**: three scenarios,
-ten backgrounds and ten payload sizes.
-
-Downloads contain one weight format and tokenizer files, without optimizer
-states. Pythia weights need about 16 GB in total and its twenty batches 84 MB;
-OLMo weights need about 4.7 GB and its twenty batches 168 MB. Data are fetched
-through HTTP byte ranges rather than downloading the full corpora. Caches are
-reusable. The OLMo order-file URL is unavailable, so [olmo_data.py](olmo_data.py)
-reconstructs the exact released PCG64 shuffle with seed 6198 in epoch 0, retaining
-only the required indices. Reconstruction needs about 6 GB of temporary RAM.
-
-The 6.9B workflow targets eight 80 GB GPUs and roughly 512 GB of host RAM; CPU
-gradient-prefix caches use about 330 GB. Each GPU holds a model replica and a
-full FP32 gradient buffer. Smaller models use less memory.
 
 ## How sequences are found
 
@@ -182,6 +143,45 @@ Arithmetic is BF16 for model weights/backward, FP32 for cross entropy and gradie
 accumulation, and FP64 for squared norms. RMS includes every model parameter.
 GPU reduction order, CUDA and library versions can affect numerical results.
 These measurements concern gradients; they do not measure subsequent loss spikes.
+
+## Install and run
+
+Use Python 3.11 and CUDA GPUs supporting BF16:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements.txt
+
+python download.py
+for model in 14m 1b 6.9b olmo-1b; do
+  torchrun --standalone --nproc_per_node=gpu search.py \
+    --model "$model" --output "runs/$model/search"
+  torchrun --standalone --nproc_per_node=gpu sensitivity.py \
+    --model "$model" --payloads "runs/$model/search" \
+    --output "runs/$model/sensitivity"
+done
+python report.py
+```
+
+The downloader prepares all four presets by default. Select any subset with
+`--models 14m olmo-1b`. Use `--weights-only` or `--data-only` to prepare one stage.
+`--nproc_per_node=gpu` uses visible GPUs; `CUDA_VISIBLE_DEVICES` selects a subset.
+The default workflow produces **300 measurements per model**: three scenarios,
+ten backgrounds and ten payload sizes.
+
+Downloads contain one weight format and tokenizer files, without optimizer
+states. Pythia weights need about 16 GB in total and its twenty batches 84 MB;
+OLMo weights need about 4.7 GB and its twenty batches 168 MB. Data are fetched
+through HTTP byte ranges rather than downloading the full corpora. Caches are
+reusable. The OLMo order-file URL is unavailable, so [olmo_data.py](olmo_data.py)
+reconstructs the exact released PCG64 shuffle with seed 6198 in epoch 0, retaining
+only the required indices. Reconstruction needs about 6 GB of temporary RAM.
+
+The 6.9B workflow targets eight 80 GB GPUs and roughly 512 GB of host RAM; CPU
+gradient-prefix caches use about 330 GB. Each GPU holds a model replica and a
+full FP32 gradient buffer. Smaller models use less memory.
 
 ## Other models
 
