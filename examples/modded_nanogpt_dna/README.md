@@ -15,10 +15,10 @@ payloads in the main pipeline.
 
 The [recorded four-GPU reproduction](../../modded-nanogpt-dna-results/) with
 per-update RMS logging gives a 2.80× ratio and a +0.00080 validation bump. The
-[main README](../../README.md) shows the DNA spike at update 2,507 and the paired
-validation-loss curves. The results directory contains the full training
-trajectory. The matched replacement measures the DNA effect at the same model
-and optimizer state.
+[main README](../../README.md) shows the full training RMS trace, including the
+DNA spike at update 2,507. The results directory contains the continuation
+close-up and paired validation-loss curves. The matched replacement measures
+the DNA effect at the same model and optimizer state.
 
 ## Run
 
@@ -82,7 +82,8 @@ directly, without decoding or retokenization.
 loss **before every optimizer update**, including the entire 2,506-update prefix
 and both continuations. `training-rms-statistics.json` summarizes the prefix and
 the two continuations separately; the weights evolve during these measurements.
-`training.png` plots RMS and training loss over the full trajectory. Do not use
+`training.png`, displayed in the [main README](../../README.md), plots RMS and
+training loss over the full trajectory. Do not use
 a pooled distribution across training phases as the baseline for the DNA spike.
 The prefix is shared; do not count it twice by pooling both continuations as
 independent runs.
@@ -91,8 +92,9 @@ independent runs.
 each update, and **full global-batch gradient RMS before the optimizer step**.
 RMS is reported for the mean token loss across all trainable parameters; logging
 does not rescale the summed gradients consumed by the optimizers.
-`comparison.png`, displayed in the [main README](../../README.md), plots validation
-loss after each update and gradient RMS before each update. `summary.json` gives the
+`comparison.png`, displayed on the [results page](../../modded-nanogpt-dna-results/),
+plots validation loss after each update and gradient RMS before each update.
+`summary.json` gives the
 initial RMS ratio, validation peak, maximum paired excess, and first return to
 the pre-DNA validation value within the twenty updates. A first crossing does not
 establish permanent recovery. `progress.jsonl` includes prefix validation, and

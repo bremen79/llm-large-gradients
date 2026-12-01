@@ -5,8 +5,9 @@ than a matched replacement batch, followed by a small validation-loss bump.
 The [reproduction scripts](../examples/modded_nanogpt_dna/) train from scratch,
 retain the branch state in RAM, and save no checkpoints.
 Full-batch gradient RMS is recorded before every optimizer update.
-The [main README](../README.md) shows the close-up comparison of the DNA gradient
-spike and validation-loss bump; the full training trajectory is shown below.
+The [main README](../README.md) shows the full training trajectory, including
+the DNA gradient spike. Training statistics and the continuation close-up are
+provided below.
 
 The model uses the historical modded-nanogpt Track-3 entry-6 architecture and
 optimizers: Muon for transformer matrices and auxiliary AdamW for the other
@@ -19,11 +20,10 @@ schedule and optimizer history.
 
 The four-GPU reproduction records full-batch mean-token-loss gradient RMS
 **before every optimizer update** and training loss on the same batches. The
-upper panel uses a logarithmic scale. RMS generally decreases during training;
+upper panel in the [main README's training figure](../README.md) uses a
+logarithmic scale. RMS generally decreases during training;
 the orange spike is the DNA batch at update **2,507**, followed by nineteen
 ordinary batches. The green continuation replaces the DNA-associated windows.
-
-![Gradient RMS and loss during training](training.png)
 
 The shared prefix has 2,506 updates:
 
@@ -73,8 +73,11 @@ Losses are cross-entropy in nats/token. A first crossing does not establish
 permanent recovery. The gradient effect is substantial, while the validation
 bump is small; gradient magnitude alone does not determine training harm.
 
-The close-up [figure in the main README](../README.md) compares validation loss
-after each update and gradient RMS before each update for these two continuations.
+The close-up below compares validation loss after each update (left) and gradient
+RMS before each update (right). Blue is the original DNA batch; orange is the
+replacement. The dashed line marks the pre-DNA validation loss.
+
+![DNA and replacement continuations](comparison.png)
 
 [Every continuation measurement](measurements.csv), [summary](summary.json),
 [run metadata](run.json) and [artifact provenance](provenance.json) are included.
