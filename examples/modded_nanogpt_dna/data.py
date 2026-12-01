@@ -26,12 +26,8 @@ def prefix_hash(path, count):
     return h.hexdigest()
 
 
-def required_files(survey=False):
-    return {**PROVENANCE["files"], **(PROVENANCE["survey_files"] if survey else {})}
-
-
-def validate(directory, survey=False):
-    for name, record in required_files(survey).items():
+def validate(directory):
+    for name, record in PROVENANCE["files"].items():
         path = directory / name
         if prefix_hash(path, record["prefix_bytes"]) != record["prefix_sha256"]:
             raise ValueError(f"Token-prefix checksum mismatch: {path}")
@@ -56,9 +52,9 @@ def save_dna(batches, output):
 
 
 class Batches:
-    def __init__(self, directory, survey=False):
+    def __init__(self, directory):
         self.shards = []
-        for name in required_files(survey):
+        for name in PROVENANCE["files"]:
             if "train" not in name:
                 continue
             path = directory / name
@@ -121,10 +117,10 @@ class Batches:
         )
 
 
-def download(directory, survey=False):
+def download(directory):
     directory.mkdir(parents=True, exist_ok=True)
     with requests.Session() as session:
-        for name, record in required_files(survey).items():
+        for name, record in PROVENANCE["files"].items():
             destination = directory / name
             partial = destination.with_suffix(".part")
             if destination.exists() and destination.stat().st_size < record["prefix_bytes"]:
@@ -176,6 +172,5 @@ def download(directory, survey=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
-    parser.add_argument("--survey", action="store_true", help="Also download prefixes for the full frozen-checkpoint corpus survey")
     args = parser.parse_args()
-    download(args.data, args.survey)
+    download(args.data)

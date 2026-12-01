@@ -11,12 +11,16 @@ found a **2.80× full-batch gradient RMS** compared with replacing the 26
 DNA-associated windows with ordinary text from the same batch. Those windows
 occupy **5.08% of the global batch**; the replacement includes their surrounding
 text. The validation-loss peak was **0.00080 nats/token** above its pre-DNA
-value. This motivated the broader
-exploration of gradient RMS ratios below.
-In a separate scan at the original frozen checkpoint, the DNA batch had the
-largest RMS among 3,800 full batches covering 99.6% of the local 2B training tokens, at
-**2.90× their median**. Fixed-checkpoint comparisons separate data effects from
-the changes in RMS that occur as the model trains.
+value. This motivated the broader exploration of gradient RMS ratios below.
+
+![Full-batch gradient RMS and loss during modded-nanogpt training](modded-nanogpt-dna-results/training.png)
+
+The figure records full-batch gradient RMS **before every optimizer update**
+(top, logarithmic scale) and training loss (bottom). RMS generally decreases
+during training; the DNA batch produces the orange spike at update **2,507**.
+Its effect is measured against the replacement batch at the same model state,
+not against gradients from earlier training phases.
+
 [Numerical results and original DNA text](modded-nanogpt-dna-results/) and a
 [minimal reproduction without downloading weights](examples/modded_nanogpt_dna/)
 are included. The trainer records gradient RMS before every optimizer update

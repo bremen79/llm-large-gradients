@@ -123,36 +123,6 @@ def rms_statistics(rows):
     return result
 
 
-def frozen_survey(model, batches, output, rank, world_size):
-    values = []
-    model.eval()
-    log = (output / "fixed-checkpoint-batches.csv").open("w", buffering=1) if rank == 0 else None
-    if rank == 0:
-        writer = csv.DictWriter(log, fieldnames=["batch", "shard", "offset", "loss", "gradient_rms", "flagged"])
-        writer.writeheader()
-    for index in range(sum(count for _, _, count in batches.shards)):
-        model.zero_grad(set_to_none=True)
-        # The original fixed-state scan used 32-window microbatches.
-        loss = gradients(model, batches.local_batch(index, rank, world_size=world_size), microbatch=32)
-        rms = gradient_rms(model)
-        values.append(rms)
-        dist.all_reduce(loss, op=dist.ReduceOp.SUM)
-        if rank == 0:
-            _, shard, offset = batches.global_batch(index)
-            writer.writerow(dict(batch=index, shard=shard, offset=offset,
-                                 loss=loss.item() / BATCH, gradient_rms=rms, flagged=rms > 1e-5))
-            if (index + 1) % 100 == 0:
-                print(f"Frozen survey: {index + 1}/{sum(n for _, _, n in batches.shards)} batches", flush=True)
-    model.zero_grad(set_to_none=True)
-    model.train()
-    if rank == 0:
-        log.close()
-        statistics = dict(describe(values), scope="Fixed weights after update 2506; no optimizer updates during scan", tokens=len(values) * BATCH,
-                          world_size=world_size, maximum_batch=int(np.argmax(values)), above_1e_5=sum(x > 1e-5 for x in values),
-                          dna_to_median=values[2506] / float(np.median(values)))
-        (output / "fixed-checkpoint-statistics.json").write_text(json.dumps(statistics, indent=2) + "\n")
-
-
 def report(output, rows, baseline, elapsed, training_rows):
     dna = [r for r in rows if r["case"] == "dna"]
     control = [r for r in rows if r["case"] == "replaced"]
@@ -213,22 +183,6 @@ def report(output, rows, baseline, elapsed, training_rows):
     fig.tight_layout()
     fig.savefig(output / "training.png", dpi=160)
     plt.close(fig)
-    if (output / "fixed-checkpoint-batches.csv").exists():
-        with (output / "fixed-checkpoint-batches.csv").open() as f:
-            values = np.array([float(r["gradient_rms"]) for r in csv.DictReader(f)])
-        fig, axes = plt.subplots(1, 2, figsize=(10, 3.5))
-        axes[0].plot(values, linewidth=0.5)
-        axes[0].scatter([2506], [values[2506]], color="crimson", label="DNA batch", zorder=3)
-        axes[0].set(xlabel="Training batch index", ylabel="Full-batch gradient RMS")
-        axes[1].hist(values, bins=75)
-        axes[1].axvline(values[2506], color="crimson", label="DNA batch")
-        axes[1].set(xlabel="Full-batch gradient RMS", ylabel="Batch count")
-        for ax in axes:
-            ax.legend()
-        fig.suptitle("Fixed checkpoint: no optimizer updates")
-        fig.tight_layout()
-        fig.savefig(output / "fixed-checkpoint.png", dpi=160)
-        plt.close(fig)
     print(json.dumps(summary, indent=2), flush=True)
 
 
@@ -236,7 +190,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--output", type=Path, default=Path("runs/modded-nanogpt-dna"))
-    parser.add_argument("--survey", action="store_true", help="At update 2506, also measure all 3,800 original batches with weights fixed")
     args = parser.parse_args()
     world_size = int(os.environ.get("WORLD_SIZE", "0"))
     if world_size not in (1, 2, 4, 8):
@@ -249,18 +202,17 @@ def main():
     rank = dist.get_rank()
     if rank == 0:
         args.output.mkdir(parents=True, exist_ok=False)
-        validate(args.data, args.survey)
+        validate(args.data)
         files = ["native.py", "data.py", "reproduce.py", "provenance.json"]
         run = dict(
             recipe=PROVENANCE, torch=torch.__version__, cuda=torch.version.cuda,
             gpu=torch.cuda.get_device_name(), world_size=world_size,
             microbatch_windows=64, accumulation_steps=8 // world_size,
-            frozen_corpus_survey=args.survey,
             source_sha256={name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() for name in files},
         )
         (args.output / "run.json").write_text(json.dumps(run, indent=2) + "\n")
     dist.barrier()
-    batches = Batches(args.data, args.survey)
+    batches = Batches(args.data)
     if rank == 0:
         save_dna(batches, args.output)
     dist.barrier()
@@ -313,8 +265,6 @@ def main():
     # One in-memory branch point per rank, including the rank-owned Muon state.
     saved = cpu_copy(dict(model=model.state_dict(), optimizers=[opt.state_dict() for opt in optimizers]))
     cpu_rng, cuda_rng = torch.get_rng_state(), torch.cuda.get_rng_state()
-    if args.survey:
-        frozen_survey(model, batches, args.output, rank, world_size)
     rows = []
     for case in ("dna", "replaced"):
         model.load_state_dict(saved["model"])

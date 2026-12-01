@@ -116,49 +116,5 @@
       "full_bytes": 200001024,
       "full_sha256": "6bc06a838d5a258fb51a3c2a3d14fd784f83b173f408d8d2d3f85b3290094a96"
     }
-  },
-  "survey_files": {
-    "fineweb_train_000014.bin": {
-      "prefix_bytes": 199230466,
-      "prefix_sha256": "fce07fc2df208bff313e30ac16d50e9f1f559bbf09834ecf9da9fa74c225205b",
-      "full_bytes": 200001024,
-      "full_sha256": "6bc06a838d5a258fb51a3c2a3d14fd784f83b173f408d8d2d3f85b3290094a96"
-    },
-    "fineweb_train_000015.bin": {
-      "prefix_bytes": 199230466,
-      "prefix_sha256": "e2f8e414d4b164977d981b2a8e6ede5383d8f86a2c44f14adee1eb11368ff691",
-      "full_bytes": 200001024,
-      "full_sha256": "09ad252e5d641862f89c31e4f0fa9559933d3e2bc6f657fc05f63166c2d74741"
-    },
-    "fineweb_train_000016.bin": {
-      "prefix_bytes": 199230466,
-      "prefix_sha256": "c9e690e4266ca60aa3a459bd0bd23529ef17d69498b8aa4fad55efa010f13581",
-      "full_bytes": 200001024,
-      "full_sha256": "56e97975654bb7a1f08f1397dd7894146dd7f8c36bc9fdd71da9675c43ab9a85"
-    },
-    "fineweb_train_000017.bin": {
-      "prefix_bytes": 199230466,
-      "prefix_sha256": "836b86d8c970054d990f6f8d5ba0dc7ea1ea79e0deb360d4ded3d666fce1f750",
-      "full_bytes": 200001024,
-      "full_sha256": "a51e60d3f9fce16a9dbcb20e5333e1c8e379acf3a703e63b1fecfef49aa17458"
-    },
-    "fineweb_train_000018.bin": {
-      "prefix_bytes": 199230466,
-      "prefix_sha256": "63b3ac7d601d09c24e60e12b95c38bf549daa5fa671eff20210894c2a628543e",
-      "full_bytes": 200001024,
-      "full_sha256": "8a35ee9b00834e085e20383711d1fa13efe9d05d3d20161cebd60d73ac935fe9"
-    },
-    "fineweb_train_000019.bin": {
-      "prefix_bytes": 199230466,
-      "prefix_sha256": "329f33d5aa3dab1b1e15c1056bbd095abf663b9504cce78e50c0ef23eb6d867b",
-      "full_bytes": 200001024,
-      "full_sha256": "e4c82c17c1805a8d946580bb09f10575add3fb56dc3305729d75eae083fa2856"
-    },
-    "fineweb_train_000020.bin": {
-      "prefix_bytes": 199230466,
-      "prefix_sha256": "395cd563a83fb59dca65031fce30e22236ca9d870c78be8b6ac35102a01e8006",
-      "full_bytes": 200001024,
-      "full_sha256": "bbdb7866974ce4389c888fce7394a2c05e71cb6a0f1ada2e2a37520a03302b6c"
-    }
   }
 }

@@ -14,9 +14,9 @@ gradient. This natural-data example is separate from the searched Pythia/OLMo
 payloads in the main pipeline.
 
 The [recorded four-GPU reproduction](../../modded-nanogpt-dna-results/) with
-per-update RMS logging gives a 2.80× ratio and a +0.00080 validation bump. Training
-RMS changes strongly with phase, so the results emphasize the fixed-checkpoint
-reference distribution while retaining the complete training curve.
+per-update RMS logging gives a 2.80× ratio and a +0.00080 validation bump. The
+training curve shows RMS generally decreasing, with the DNA spike at update
+2,507. The matched replacement measures its effect at the same model state.
 
 ## Run
 
@@ -44,23 +44,6 @@ results live in `runs/modded-nanogpt-dna/`. Both are ignored by Git. Choose othe
 locations with `--data DIRECTORY` on both commands and `--output DIRECTORY` on
 the trainer. An existing directory of complete original shards is also accepted.
 Use a new output directory for each run.
-
-To also gather a **fixed-checkpoint reference distribution**, pass `--survey`
-to both commands:
-
-```bash
-python examples/modded_nanogpt_dna/data.py --survey
-torchrun --standalone --nproc_per_node=8 \
-  examples/modded_nanogpt_dna/reproduce.py --survey
-```
-
-This downloads about **4.01 GB** in total and adds a full forward/backward pass
-over 3,800 batches from twenty training shards, at the frozen update-2,506 model.
-It uses the original survey's 32-window microbatches, performs no optimizer
-updates during the scan, then restores the in-memory state for the two
-continuations. `fixed-checkpoint-batches.csv`, `fixed-checkpoint-statistics.json`
-and `fixed-checkpoint.png` contain that distribution. Training RMS evolves with
-the model, so use the frozen distribution for comparisons across corpus batches.
 
 ## What is reproduced
 
@@ -97,9 +80,10 @@ directly, without decoding or retokenization.
 loss **before every optimizer update**, including the entire 2,506-update prefix
 and both continuations. `training-rms-statistics.json` summarizes the prefix and
 the two continuations separately; the weights evolve during these measurements.
-`training.png` plots RMS and training loss over the full trajectory. These
-statistics differ from a corpus survey at one fixed checkpoint. The prefix is
-shared; do not count it twice by pooling both continuations as independent runs.
+`training.png` plots RMS and training loss over the full trajectory. Do not use
+a pooled distribution across training phases as the baseline for the DNA spike.
+The prefix is shared; do not count it twice by pooling both continuations as
+independent runs.
 
 `measurements.csv` records each branch's training loss, validation loss after
 each update, and **full global-batch gradient RMS before the optimizer step**.
