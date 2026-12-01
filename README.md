@@ -144,6 +144,27 @@ accumulation, and FP64 for squared norms. RMS includes every model parameter.
 GPU reduction order, CUDA and library versions can affect numerical results.
 These measurements concern gradients; they do not measure subsequent loss spikes.
 
+## Garbled text in FineWeb
+
+Besides DNA, earlier gradient diagnostics identified **nine contributing
+1,024-token windows** containing garbled dissertation text already present in
+FineWeb. They are windows **199–207 of batch 2,328** (zero-based), in
+`fineweb_train_000013.bin`, at shard token offsets **25,369,600–25,378,816**
+(end exclusive). The verified source document is Holly S. Atkins's 2011
+dissertation. PDF/font extraction damage is plausible; its exact cause has not
+been established.
+
+The [locator record](examples/modded_nanogpt_dna/fineweb-garbled-text.json)
+contains the upstream document ID and URL, exact token and character ranges,
+gradient attribution and checksums. Its historical Hugging Face row number no
+longer identifies this document. The
+[recovery script](examples/modded_nanogpt_dna/recover_garbled_text.py) downloads
+only the original 1 MB batch and verifies the document and all nine windows:
+
+```bash
+python examples/modded_nanogpt_dna/recover_garbled_text.py
+```
+
 ## Install and run
 
 Use Python 3.11 and CUDA GPUs supporting BF16:

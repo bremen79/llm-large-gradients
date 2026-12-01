@@ -1,0 +1,276 @@
+{
+  "format_version": 1,
+  "indexing": "All indices are zero-based. Token and Unicode character ranges are half-open. Shard token offsets exclude the 1024-byte binary header.",
+  "tokenized_corpus": {
+    "dataset": "kjj0/fineweb10B-gpt2",
+    "revision": "889765ea1f903759787add96995d81171b632d0c",
+    "shard": "fineweb_train_000013.bin",
+    "full_file_bytes": 200001024,
+    "full_file_sha256": "6cc3884bf19a2d9b4a12d52e4861276da2e3c6614ce97e6bfa0769d701f7a4c5",
+    "token_dtype": "uint16 little-endian",
+    "header_bytes": 1024,
+    "tokenizer": "tiktoken:gpt2"
+  },
+  "batch": {
+    "index": 2328,
+    "sequences": 512,
+    "targets_per_sequence": 1024,
+    "target_tokens": 524288,
+    "input_token_range_in_shard": [
+      25165824,
+      25690112
+    ],
+    "tokens_with_lookahead_range_in_shard": [
+      25165824,
+      25690113
+    ],
+    "file_byte_range": [
+      50332672,
+      51381250
+    ],
+    "raw_uint16_sha256": "c9f22b0fbb528706260c85233620347261afe2edcb664c517c37bb2aabb9cf53",
+    "mean_token_loss": 3.387773275375366,
+    "gradient_rms": 1.0147863154995866e-05
+  },
+  "document": {
+    "dataset": "HuggingFaceFW/fineweb",
+    "config": "sample-10BT",
+    "split": "train",
+    "id": "<urn:uuid:8c8e766a-f0cc-452b-8e6d-29fc4cdb61a1>",
+    "title": "A Case Study of Adolescent Females' Perceptions of Identity in an After School Book Club",
+    "author": "Holly S. Atkins",
+    "year": 2011,
+    "source_url": "http://digital.lib.usf.edu/SFS0028211/00001",
+    "dump": "CC-MAIN-2017-39",
+    "crawl_date": "2017-09-23T03:56:37Z",
+    "warc_file": "s3://commoncrawl/crawl-data/CC-MAIN-2017-39/segments/1505818689471.25/warc/CC-MAIN-20170923033313-20170923053313-00237.warc.gz",
+    "input_token_range_in_shard": [
+      25278039,
+      25380283
+    ],
+    "tokens": 102244,
+    "characters": 466029,
+    "decoded_utf8_sha256": "a503eda49de9b67748628e5a3f3e62fe0e7a9c03963a3e1586f4047edf513c5f",
+    "historical_filter_row_index": 1682704,
+    "row_index_warning": "The historical filter result reported row_idx 1682704. The current rows endpoint at that offset returns another document; do not use this as a stable viewer location. Find this document by its id or source URL and verify the text hash.",
+    "lookup_url": "https://datasets-server.huggingface.co/filter?dataset=HuggingFaceFW%2Ffineweb&config=sample-10BT&split=train&where=%22id%22%3D%27%3Curn%3Auuid%3A8c8e766a-f0cc-452b-8e6d-29fc4cdb61a1%3E%27&offset=0&length=1"
+  },
+  "measurement": {
+    "model": "Historical modded-nanogpt Track-3 entry 6",
+    "seed": 42,
+    "completed_training_updates": 2506,
+    "world_size": 8,
+    "parameters": 162354816,
+    "model_sha256": "df03e4de1b45fcb99eb55144257eeff08f4e1fd12fe184ad7976b330f78b86fe",
+    "normalization": "Gradient RMS of mean target-token cross-entropy over all trainable parameters, before optimizer transformations.",
+    "selection_rule": "signed contribution > max(0.01, median + 6 * 1.4826 * MAD), across all 512 windows",
+    "signed_contribution_definition": "dot(g_window, g_batch) / (512 * squared_norm(g_batch)); g_window is the mean loss gradient for one window.",
+    "selection_threshold": 0.01,
+    "selected_windows": 9,
+    "selected_content_fraction": 0.017578125,
+    "selected_signed_contribution": 0.35916049346499573,
+    "interpretation": "These are gradient-contributing windows, containing both ordinary prose and garbled text. Attribution does not isolate exact causal characters or prove individual validation harm. PDF/font extraction damage is a plausible explanation for the text, not a verified extraction mechanism."
+  },
+  "verification": {
+    "checked_at_utc": "2026-12-01T08:52:53.534449+00:00",
+    "pinned_remote_batch_exactly_matches_saved_fixture": true,
+    "full_document_decoded_from_verified_batch_matches_saved_upstream_text": true,
+    "all_nine_window_slices_match_original_shard_and_saved_measurements": true,
+    "current_upstream_dataset_revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+    "current_rows_endpoint_at_historical_index_matches_document": false,
+    "upstream_evidence": "The saved FineWeb filter response contains the entire 466029-character document with no truncated cells, exactly matching its local token decode. Current row lookup is not a fresh confirmation of that upstream record.",
+    "current_upstream_id_filter_http_status": 503,
+    "upstream_lookup_note": "Fresh ID/title filter and search requests returned HTTP 503. The pinned public token batch was successfully fetched and byte-verified; upstream full-text identity was checked against the preserved earlier API response."
+  },
+  "windows": [
+    {
+      "sequence_index": 199,
+      "input_token_range_in_shard": [
+        25369600,
+        25370624
+      ],
+      "target_token_range_in_shard": [
+        25369601,
+        25370625
+      ],
+      "document_character_range": [
+        443382,
+        445474
+      ],
+      "preceding_20_characters": "s the book authentic",
+      "input_uint16_sha256": "30badd4f334ef5ececc593c65ed738f8e08630ae170831e53f9aec4ff0b1d359",
+      "decoded_utf8_sha256": "7a32c160d96142390ba04c9079794ec5cdfa62183dafb59c50654fd3a23404f4",
+      "mean_token_loss": 4.871947288513184,
+      "individual_gradient_rms": 0.000311393327514478,
+      "signed_squared_batch_norm_contribution": 0.03384675930334463
+    },
+    {
+      "sequence_index": 200,
+      "input_token_range_in_shard": [
+        25370624,
+        25371648
+      ],
+      "target_token_range_in_shard": [
+        25370625,
+        25371649
+      ],
+      "document_character_range": [
+        445474,
+        446755
+      ],
+      "preceding_20_characters": "&2X!C'&'+! G''E8!G''",
+      "input_uint16_sha256": "1283f2011b12eea4f7bc342ef3831f6c2de9c86f6cd97323c0f510b1afcea9ad",
+      "decoded_utf8_sha256": "b8b5ea7406e1a8e3d603811a851f0af8cbe8b99e0e2b77b2b2c26644212bed99",
+      "mean_token_loss": 5.375609874725342,
+      "individual_gradient_rms": 0.0004357259323770837,
+      "signed_squared_batch_norm_contribution": 0.045764660047541914
+    },
+    {
+      "sequence_index": 201,
+      "input_token_range_in_shard": [
+        25371648,
+        25372672
+      ],
+      "target_token_range_in_shard": [
+        25371649,
+        25372673
+      ],
+      "document_character_range": [
+        446755,
+        448051
+      ],
+      "preceding_20_characters": ">.@! 1'&(#%.(()*?.''",
+      "input_uint16_sha256": "07e3c65326786db79596059df8a4cf41b4ac13c78ce929cb731c0796011471aa",
+      "decoded_utf8_sha256": "18a0f9ae79bffc60c59c3473e09661956b1a449207cb53056cbabad3bdc459fe",
+      "mean_token_loss": 5.59830379486084,
+      "individual_gradient_rms": 0.0004368273630277003,
+      "signed_squared_batch_norm_contribution": 0.048142892960050684
+    },
+    {
+      "sequence_index": 202,
+      "input_token_range_in_shard": [
+        25372672,
+        25373696
+      ],
+      "target_token_range_in_shard": [
+        25372673,
+        25373697
+      ],
+      "document_character_range": [
+        448051,
+        449428
+      ],
+      "preceding_20_characters": "33&%%'()4&33+5&\"0 !!",
+      "input_uint16_sha256": "56b7200c16ddfc6cc970e3b69858a9adb3fe5892f8e2f9d31181cd0965d89187",
+      "decoded_utf8_sha256": "3b09cc3e8cbf51e0f35c4bd741e8c22dc526c0ba031327ddac5a7aeb107e143c",
+      "mean_token_loss": 5.113556861877441,
+      "individual_gradient_rms": 0.00033016777593129147,
+      "signed_squared_batch_norm_contribution": 0.027259696288330602
+    },
+    {
+      "sequence_index": 203,
+      "input_token_range_in_shard": [
+        25373696,
+        25374720
+      ],
+      "target_token_range_in_shard": [
+        25373697,
+        25374721
+      ],
+      "document_character_range": [
+        449428,
+        451449
+      ],
+      "preceding_20_characters": "#3,'4)4,00)$#%3,1')$",
+      "input_uint16_sha256": "611b48ecb6afdf7fecf53a45c212a94aa951bd6f392b0480ce911ac6f4d93e53",
+      "decoded_utf8_sha256": "429a33a6c6fd3fa670b3786a81a5ac698f0e479c2f38394245b3529d4eee8aad",
+      "mean_token_loss": 4.649196624755859,
+      "individual_gradient_rms": 0.00034604287591049585,
+      "signed_squared_batch_norm_contribution": 0.018879773059647005
+    },
+    {
+      "sequence_index": 204,
+      "input_token_range_in_shard": [
+        25374720,
+        25375744
+      ],
+      "target_token_range_in_shard": [
+        25374721,
+        25375745
+      ],
+      "document_character_range": [
+        451449,
+        454101
+      ],
+      "preceding_20_characters": "anca (pauses) Let me",
+      "input_uint16_sha256": "04d25d0018a1f09ba824e666cfbd9caec11dcb08ddde6dcae1b0af525dc236f3",
+      "decoded_utf8_sha256": "0cdc51cf82a4b11762bbe1bcf185d0f9e501e152c97062e8dd7b1da715bc995a",
+      "mean_token_loss": 4.549744606018066,
+      "individual_gradient_rms": 0.000267886281159774,
+      "signed_squared_batch_norm_contribution": 0.02866415263910484
+    },
+    {
+      "sequence_index": 205,
+      "input_token_range_in_shard": [
+        25375744,
+        25376768
+      ],
+      "target_token_range_in_shard": [
+        25375745,
+        25376769
+      ],
+      "document_character_range": [
+        454101,
+        455371
+      ],
+      "preceding_20_characters": "I2-.1*4 !-/!-!,-4N;1",
+      "input_uint16_sha256": "6d46babfb5caa622be91c6247e181c09c209a07b9752a8c9ec110d74fde15204",
+      "decoded_utf8_sha256": "b9b29a27fa53ac88296e710be0c5f4db54fbe6c2a7877b331399f624a910a23c",
+      "mean_token_loss": 5.655710220336914,
+      "individual_gradient_rms": 0.0005458606262750569,
+      "signed_squared_batch_norm_contribution": 0.05806501748834695
+    },
+    {
+      "sequence_index": 206,
+      "input_token_range_in_shard": [
+        25376768,
+        25377792
+      ],
+      "target_token_range_in_shard": [
+        25376769,
+        25377793
+      ],
+      "document_character_range": [
+        455371,
+        456696
+      ],
+      "preceding_20_characters": "/*8+(7/!14;;/)+-!()!",
+      "input_uint16_sha256": "40b0aae6e21bb6616c74e09ebaf9701ae5ac97f89d00737e0ea78dee1a597d8f",
+      "decoded_utf8_sha256": "e3ba520e8fa06940ada528101b838407280280c995800196dc363273d40553c0",
+      "mean_token_loss": 5.7794928550720215,
+      "individual_gradient_rms": 0.0005545703545967059,
+      "signed_squared_batch_norm_contribution": 0.05961150857314535
+    },
+    {
+      "sequence_index": 207,
+      "input_token_range_in_shard": [
+        25377792,
+        25378816
+      ],
+      "target_token_range_in_shard": [
+        25377793,
+        25378817
+      ],
+      "document_character_range": [
+        456696,
+        458869
+      ],
+      "preceding_20_characters": "6!$:7/!&//)!+,()B()*",
+      "input_uint16_sha256": "e81a114ef01166e9a597baaa905dafe6dde2a553eed9a1916166dbd4e038681d",
+      "decoded_utf8_sha256": "84335c65628618cbf5abf4aa63d3b5af6707f6e05611b4314e40b3e4f048c44f",
+      "mean_token_loss": 5.101604461669922,
+      "individual_gradient_rms": 0.00035422725223383715,
+      "signed_squared_batch_norm_contribution": 0.038926033105483766
+    }
+  ]
+}

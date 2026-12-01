@@ -127,6 +127,38 @@ The DNA gradient is not the largest gradient over the entire training history;
 its effect is assessed against the matched replacement at the same model and
 optimizer state. The prefix is shared, not two independent training runs.
 
+## Locating garbled FineWeb text
+
+The separate [garbled-text locator](fineweb-garbled-text.json) records nine
+contributing windows in `fineweb_train_000013.bin`: global batch 2,328, windows
+199–207. All indices are zero-based; ranges are half-open and shard token offsets
+exclude the 1,024-byte binary header. This is a different batch from the DNA
+example. The record includes the source document ID, URL and full-text hash,
+individual gradient measurements, signed contributions, exact token and document
+character ranges, and preceding twenty characters for each window.
+
+To recover the original batch, its complete document and the nine decoded windows:
+
+```bash
+python examples/modded_nanogpt_dna/recover_garbled_text.py
+```
+
+This downloads 1,048,578 bytes from the pinned public token shard, without model
+weights. It verifies the batch, the full 466,029-character document and each
+window before writing to `runs/fineweb-garbled-text/`. Use `--output DIRECTORY`
+for another location. `batch-tokens.npy` contains 524,289 uint16 IDs including
+lookahead: reshape `ids[:-1]` and `ids[1:]` to `(512, 1024)` for inputs and targets.
+
+The document is Holly S. Atkins's 2011 dissertation. Its garbled text exactly
+matches the saved upstream FineWeb record; it was not introduced by our decoding.
+The historical filter row number 1,682,704 currently resolves to another record
+in the rows API, so use the document ID, source URL and checksum to identify it.
+PDF/font extraction damage remains a hypothesis. The selected windows account
+for **35.92% of the batch's squared gradient norm** under the recorded signed
+attribution; this is not proof that every character or window independently
+causes a validation-loss bump. These are earlier diagnostic measurements, not
+additional spikes measured in the training trace above.
+
 ## Outputs and provenance
 
 The bundled files in [results/](results/) are:
