@@ -1,24 +1,15 @@
-# The motivating DNA example, without a weight download
+# The motivating DNA experiment
 
 This example trains the historical **modded-nanogpt Track-3 entry-6** model from
 scratch, then compares two continuations from the same model and optimizer state.
 It downloads no weights and saves no checkpoints. The branch point stays in RAM.
 
-In our earlier seed-42 run, the natural DNA-containing batch produced a
-**2.76× full-batch gradient RMS** relative to replacing its DNA windows. Validation
-cross-entropy briefly rose by **0.00108 nats/token** above its pre-DNA value;
-the maximum excess over the replacement continuation was **0.00075**.
-These are historical observations, not guaranteed bitwise results on other
-hardware or software versions. The validation bump is small, despite the larger
-gradient. This natural-data example is separate from the searched Pythia/OLMo
-payloads in the main pipeline.
-
-The [recorded four-GPU reproduction](../../modded-nanogpt-dna-results/) with
-per-update RMS logging gives a 2.80× ratio and a +0.00080 validation bump. The
-[main README](../../README.md) shows the full training RMS trace, including the
-DNA spike at update 2,507. The results directory contains the continuation
-close-up and paired validation-loss curves. The matched replacement measures
-the DNA effect at the same model and optimizer state.
+The recorded reproduction found a **2.80× full-batch gradient RMS** for the
+natural DNA-containing FineWeb batch compared with replacing its DNA-associated
+windows. Validation loss briefly rose by **0.00080 nats/token** above its pre-DNA
+value. The [main README](../../README.md) shows the full training RMS trace,
+including the DNA spike at update **2,507**. This directory contains the
+reproduction scripts and their [recorded outputs](results/).
 
 ## Run
 
@@ -41,17 +32,20 @@ numerical trajectory can differ from the reference run.
 
 Downloads use about **2.67 GB**: checksummed prefixes of fourteen original
 training shards and one validation shard, rather than the full corpus. Byte-range
-downloads resume after interruption. Data live in `cache/modded-nanogpt-dna/`;
-results live in `runs/modded-nanogpt-dna/`. Both are ignored by Git. Choose other
-locations with `--data DIRECTORY` on both commands and `--output DIRECTORY` on
-the trainer. An existing directory of complete original shards is also accepted.
-Use a new output directory for each run.
+downloads resume after interruption. New downloads go to
+`cache/modded-nanogpt-dna/`; new run outputs go to `runs/modded-nanogpt-dna/`.
+Both are ignored by Git. The bundled `results/` directory contains the published
+measurements, not a working output directory. Choose other locations with
+`--data DIRECTORY` on both commands and `--output DIRECTORY` on the trainer.
+An existing directory of complete original shards is also accepted. Use a new
+output directory for each run.
 
 ## What is reproduced
 
 - The unmodified entry-6 architecture and Muon implementation, including its
   rational logit softcap and twelve Newton–Schulz iterations.
-- Seed 42; 12 layers, width 768; 512 windows × 1,024 targets per global update.
+- Seed 42; 12 layers, width 768; 162,354,816 parameters; 512 windows × 1,024 targets
+  per global update.
 - Muon for transformer matrices and the original auxiliary AdamW for embeddings,
   output head and vectors. Its weight decay is zero; Muon's is 0.025.
 - The original 3,375-update learning-rate schedule, even though this experiment
@@ -64,8 +58,9 @@ Muon momentum, auxiliary optimizer state and RNG state into RAM. It runs two
 20-update branches, restoring that state before each:
 
 1. **DNA:** consume the original next batch, then the following nineteen batches.
-2. **Replacement:** replace rank-3 windows 27–52 with rank-0 windows 27–52 from
-   that same batch, then consume the exact same nineteen following batches.
+2. **Replacement:** replace global windows 219–244 with windows 27–52 from that
+   same batch, then consume the exact same nineteen following batches. These
+   are rank-3 and rank-0 windows 27–52, respectively, in the eight-GPU layout.
 
 Both inputs and next-token targets are replaced. These 26 windows occupy
 **26,624 / 524,288 = 5.078125%** of global target positions. The control replaces
@@ -76,36 +71,92 @@ The trigger is original update 2,507: `fineweb_train_000014.bin`, token offset
 18,874,368. Its raw token hash is checked before branching. Tokens are used
 directly, without decoding or retokenization.
 
+## Recorded results
+
+The bundled from-scratch run uses four A100 80 GB GPUs and takes **39 minutes
+4 seconds**, including validation and both branches. No checkpoints are saved.
+
+| Measurement | Value |
+|---|---:|
+| DNA full-batch gradient RMS | 1.58603 × 10⁻⁵ |
+| Replacement full-batch gradient RMS | 5.66883 × 10⁻⁶ |
+| DNA/replacement RMS ratio | **2.79782×** |
+| Validation loss before DNA | 3.36864510 |
+| Peak DNA validation loss, update 2,509 | 3.36944580 |
+| Peak increase above pre-DNA loss | **0.00080070** |
+| Maximum paired excess over replacement | 0.00063629 |
+| First crossing below pre-DNA validation loss | Update 2,515: nine updates |
+
+Losses are cross-entropy in nats/token. A first crossing does not establish
+permanent recovery. The gradient effect is substantial, while the validation
+bump is small; gradient magnitude alone does not determine training harm.
+
+The close-up compares validation loss after each update (left) and full-batch
+mean-token-loss gradient RMS before each update (right). Blue is the original
+DNA batch; orange is the replacement. The dashed line marks the pre-DNA
+validation loss.
+
+![DNA and replacement continuations](results/comparison.png)
+
+An earlier eight-GPU seed-42 run gave a 2.76× ratio, a +0.00108 validation-loss
+peak and a maximum paired excess of 0.00075. These are separate historical
+observations, not the numbers plotted here. Results need not be bitwise identical
+across hardware or software versions. This natural-data example is separate
+from the searched Pythia/OLMo payloads in the main pipeline.
+
+## RMS during training
+
+The [full training figure in the main README](../../README.md) records RMS
+before every optimizer update and training loss on the same batches. Its upper
+panel uses a logarithmic scale. RMS generally decreases during training; the
+orange spike is the DNA batch at update 2,507. The green continuation replaces
+the DNA-associated windows.
+
+The shared prefix has 2,506 updates:
+
+| Training phase | Gradient RMS |
+|---|---:|
+| Median over first 250 updates | 2.09814 × 10⁻⁵ |
+| Median over last 250 prefix updates | 5.43023 × 10⁻⁶ |
+| Early maximum, at update 4 | 1.58940 × 10⁻⁴ |
+
+The first-to-last median ratio is **3.86×**; the early maximum is about **29×**
+the late median. Even before the DNA update, 480 prefix updates exceed 10⁻⁵.
+Thus a single pooled training distribution would mix very different phases.
+The DNA gradient is not the largest gradient over the entire training history;
+its effect is assessed against the matched replacement at the same model and
+optimizer state. The prefix is shared, not two independent training runs.
+
 ## Outputs and provenance
 
-`training.csv` records the full-batch mean-token-loss gradient RMS and training
-loss **before every optimizer update**, including the entire 2,506-update prefix
-and both continuations. `training-rms-statistics.json` summarizes the prefix and
-the two continuations separately; the weights evolve during these measurements.
-`training.png`, displayed in the [main README](../../README.md), plots RMS and
-training loss over the full trajectory. Do not use
-a pooled distribution across training phases as the baseline for the DNA spike.
-The prefix is shared; do not count it twice by pooling both continuations as
-independent runs.
+The bundled files in [results/](results/) are:
 
-`measurements.csv` records each branch's training loss, validation loss after
-each update, and **full global-batch gradient RMS before the optimizer step**.
-RMS is reported for the mean token loss across all trainable parameters; logging
-does not rescale the summed gradients consumed by the optimizers.
-`comparison.png`, displayed on the [results page](../../modded-nanogpt-dna-results/),
-plots validation loss after each update and gradient RMS before each update.
-`summary.json` gives the
-initial RMS ratio, validation peak, maximum paired excess, and first return to
-the pre-DNA validation value within the twenty updates. A first crossing does not
-establish permanent recovery. `progress.jsonl` includes prefix validation, and
-`run.json` records the recipe, runtime and source hashes. `dna-sample.txt` saves
-the original 26 DNA-associated input windows, decoded with GPT-2's tokenizer;
-`dna-sample.json` records their scope, token positions and hashes. They form a
-contiguous excerpt, not the complete biological document.
+- [training.csv](results/training.csv): full-batch mean-token-loss gradient RMS
+  and training loss before every update, including the prefix and both branches.
+- [training-rms-statistics.json](results/training-rms-statistics.json): separate
+  statistics for the prefix and the two continuations.
+- [training.png](results/training.png): the full trajectory, displayed in the
+  main README.
+- [measurements.csv](results/measurements.csv): branch training loss, gradient RMS
+  before each update and validation loss after each update.
+- [comparison.png](results/comparison.png): the continuation close-up above.
+- [summary.json](results/summary.json): the matched RMS ratio, validation peak,
+  maximum paired excess and first return to the pre-DNA validation value.
+- [run.json](results/run.json): recipe, runtime and source hashes.
+- [dna-sample.txt](results/dna-sample.txt) and
+  [dna-sample.json](results/dna-sample.json): the 26 original input windows decoded
+  with GPT-2's tokenizer, with token positions and hashes. This is a contiguous
+  26,624-token, 54,954-character excerpt, not the complete biological document.
+- [results/provenance.json](results/provenance.json): measurement and artifact
+  provenance, including current released source hashes.
 
-[provenance.json](provenance.json) pins the public dataset revision, token-prefix
-hashes, trigger location and the original logged trainer's source URL and hash.
-[native.py](native.py) copies its model and Muon definitions unchanged.
+A new run also writes `progress.jsonl` with prefix validation measurements.
+RMS is measured across all trainable parameters before optimizer transformations;
+logging does not rescale the summed gradients consumed by the optimizers.
+
+The source [provenance.json](provenance.json) pins the public dataset revision,
+token-prefix hashes, trigger location and original logged trainer's source URL
+and hash. [native.py](native.py) copies its model and Muon definitions unchanged.
 The original MIT notice is retained in
 [LICENSE.modded-nanogpt](LICENSE.modded-nanogpt); the surrounding reproduction code
 uses the repository's MIT license.

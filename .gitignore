@@ -2,6 +2,8 @@ cache/
 runs/
 /data/
 results/
+!/examples/modded_nanogpt_dna/results/
+!/examples/modded_nanogpt_dna/results/**
 .venv/
 __pycache__/
 *.log
