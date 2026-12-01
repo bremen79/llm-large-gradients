@@ -4,6 +4,8 @@ runs/
 results/
 !/examples/modded_nanogpt_dna/results/
 !/examples/modded_nanogpt_dna/results/**
+!/examples/prediction_gradients/results/
+!/examples/prediction_gradients/results/**
 .venv/
 __pycache__/
 *.log

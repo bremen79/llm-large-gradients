@@ -323,9 +323,10 @@
     "sensitivity.py": "8745acf0ed9114741e1a946009f037320aca747d1ecbb8e70aba929222c8d5a5"
   },
   "documentation_sha256": {
-    "README.md": "d6d35b6f9d54d7dda08f1b12fe1cf043f1885b67368740cc3822a85d310bc645",
+    "README.md": "ba198964f48409cb1cb03cc46ec8860422729d4bee7e7511cc66eaffbe2296e3",
     "ALGORITHM.md": "ac3728ebc31bc4efe22c67b6b20c21abb4766ac8f1a1b7fe437296d3cbd3b63d",
-    "examples/modded_nanogpt_dna/README.md": "0bd176296d3a53accdb28dc60c947184f069549508ad40f0e512909435806244"
+    "examples/modded_nanogpt_dna/README.md": "0bd176296d3a53accdb28dc60c947184f069549508ad40f0e512909435806244",
+    "examples/prediction_gradients/README.md": "1a916ab38471aab87ad05403ec132ad3eb093211e91433e2786b0c10e0371fee"
   },
   "full_four_model_original_batch_grid_completed": true,
   "all_model_cases": 1200,
@@ -626,5 +627,31 @@
     "model_weights_downloaded": 0,
     "optimizer_updates": 0,
     "checkpoints_saved": 0
+  },
+  "prediction_gradient_analysis": {
+    "directory": "examples/prediction_gradients",
+    "results_directory": "examples/prediction_gradients/results",
+    "provenance_sha256": "dfe60c163156ed4487a6cac272b68ddc43d0c4cb52aaf79101fe99edc0327b40",
+    "completed": true,
+    "world_size": 4,
+    "prediction_gradients": 22528,
+    "original_batch_window_gradients": 10240,
+    "model_unchanged": true,
+    "optimizer_updates": 0,
+    "checkpoints_saved": 0,
+    "gradient_vectors_saved": 0,
+    "mean_full_batch_rms_ratio": 223.10181097004744,
+    "maximum_relative_published_ratio_difference": 4.5707627682745056e-09,
+    "maximum_relative_gradient_reconstruction_error": 0.009346247455402296,
+    "all_prediction_positions_and_original_windows_present": true,
+    "all_scalar_results_finite": true,
+    "full_batch_input_hashes_match_published": true,
+    "norm_decomposition_and_factorization_verified": true,
+    "precision": "Published BF16 checkpoint evaluation; FP32 gradient accumulation, FP64 scalar products",
+    "source_sha256": {
+      "examples/prediction_gradients/analyze.py": "dc53f6dc451db5074f98fdff89ba32459ff1621450370a2a731807e4a0bba9bf",
+      "examples/prediction_gradients/report.py": "3b80be10a5cb41ddb4238faaabdc0ad6162454216a64ca668f094a656e69b157",
+      "examples/prediction_gradients/README.md": "1a916ab38471aab87ad05403ec132ad3eb093211e91433e2786b0c10e0371fee"
+    }
   }
 }

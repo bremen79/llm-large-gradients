@@ -144,6 +144,12 @@ accumulation, and FP64 for squared norms. RMS includes every model parameter.
 GPU reduction order, CUDA and library versions can affect numerical results.
 These measurements concern gradients; they do not measure subsequent loss spikes.
 
+The [prediction-gradient analysis](examples/prediction_gradients/README.md)
+examines why the Pythia 1B `season than` payload produces large gradients.
+Within a payload window, its individual prediction gradients are both larger
+and much more aligned than those in ten unmodified control windows. The analysis
+also measures cancellation between all windows of the original full batches.
+
 ## Garbled text in FineWeb
 
 Besides DNA, earlier gradient diagnostics identified **nine contributing

@@ -1,0 +1,62 @@
+[
+  {
+    "control": "clean-01",
+    "mean_individual_norm_ratio": 49.35222797892704,
+    "alignment_ratio": 27.137567956815648,
+    "reconstructed_window_rms_ratio": 1339.299440598391
+  },
+  {
+    "control": "clean-02",
+    "mean_individual_norm_ratio": 101.69719420889666,
+    "alignment_ratio": 29.24347512760812,
+    "reconstructed_window_rms_ratio": 2973.979369395402
+  },
+  {
+    "control": "clean-03",
+    "mean_individual_norm_ratio": 38.02357066001359,
+    "alignment_ratio": 35.04052002453323,
+    "reconstructed_window_rms_ratio": 1332.36568911646
+  },
+  {
+    "control": "clean-04",
+    "mean_individual_norm_ratio": 39.30522163450091,
+    "alignment_ratio": 33.40022766248128,
+    "reconstructed_window_rms_ratio": 1312.8033509166148
+  },
+  {
+    "control": "clean-05",
+    "mean_individual_norm_ratio": 39.66362844491011,
+    "alignment_ratio": 34.05999285090211,
+    "reconstructed_window_rms_ratio": 1350.9429012744758
+  },
+  {
+    "control": "clean-06",
+    "mean_individual_norm_ratio": 66.0924057609117,
+    "alignment_ratio": 25.387534026504607,
+    "reconstructed_window_rms_ratio": 1677.9232001486946
+  },
+  {
+    "control": "clean-07",
+    "mean_individual_norm_ratio": 40.33674665881782,
+    "alignment_ratio": 32.95391855750245,
+    "reconstructed_window_rms_ratio": 1329.2538642692914
+  },
+  {
+    "control": "clean-08",
+    "mean_individual_norm_ratio": 40.995150230185,
+    "alignment_ratio": 31.64250834935234,
+    "reconstructed_window_rms_ratio": 1297.189383441582
+  },
+  {
+    "control": "clean-09",
+    "mean_individual_norm_ratio": 35.77716325244385,
+    "alignment_ratio": 35.02778042886229,
+    "reconstructed_window_rms_ratio": 1253.194618774164
+  },
+  {
+    "control": "clean-10",
+    "mean_individual_norm_ratio": 69.33731780964101,
+    "alignment_ratio": 25.18333417139123,
+    "reconstructed_window_rms_ratio": 1746.144844948146
+  }
+]
