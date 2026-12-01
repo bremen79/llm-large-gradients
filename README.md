@@ -1,20 +1,20 @@
-# How much of a training batch does it take to change the gradient?
+# Full-batch gradient sensitivity in language models
 
 **Francesco Orabona**
 
-At update 2,507 of a language model training run I found a long stretch of DNA in the FineWeb batch. I ran the update twice from the same state, once with the original batch and once with ordinary text in place of the 26 windows containing the passage. Those windows accounted for just 5% of the batch. Keeping them made the gradient **2.80 times as large**. Validation loss rose briefly. The [DNA experiment](examples/modded_nanogpt_dna/README.md) includes the comparison and the text itself.
+This repository measures how replacing a small fraction of a language-model training batch changes its parameter gradient. The sequence search and alignment experiments hold the model weights fixed. The DNA comparison also follows subsequent training updates.
 
-![Full-batch gradient RMS and training loss](examples/modded_nanogpt_dna/results/training.png)
+| Experiment | Comparison | Result |
+|---|---|---|
+| [Sequence search](ALGORITHM.md) | Replace 1% of scored positions with a repeated common-word pattern; average over ten held-out batches | *season than* gives 223× the original gradient norm on Pythia 1B; *with* gives 334× on OLMo 1B. Mean Pythia 1B loss falls from 2.118 to 2.106 nats/token. |
+| [Prediction-gradient alignment](examples/prediction_gradients/README.md) | One full Pythia 1B *season than* window and ten original windows | Averaging preserves 99.8% of the mean individual gradient length in the repeated window versus a median of 3.1% in the controls. |
+| [DNA in FineWeb](examples/modded_nanogpt_dna/README.md) | Two modded-nanogpt continuations from the same state; replace 26 of 512 windows at update 2,507 | The original batch gives 2.80× the replacement batch's gradient norm. Validation loss briefly rises by 0.00080 nats/token above its pre-DNA value. |
 
-The upper panel shows the gradient before each update. The orange spike is the DNA batch; green shows its replacement. The lower panel shows training loss.
+## Fixed-checkpoint results
 
-How much could I change the gradient if I chose the text myself? I searched for short patterns on one batch, then tried them on ten other batches with the model weights held fixed. On Pythia 1B, filling 1% of a batch with *season than season than* made the full-batch gradient norm **223 times as large** on average. On OLMo 1B, repeating *with* gave **334×**. The loss gave little hint of the change: on Pythia 1B mean token loss actually fell from 2.118 to 2.106.
+For a batch $B$ with $m$ equally weighted windows, let $g(B)=m^{-1}\sum_{i=1}^m \nabla_\theta \ell_i(\theta)$, where $\ell_i$ is the mean next-token loss in window $i$. The reported ratio is $\|g(B')\|_2/\|g(B)\|_2$ for modified batch $B'$ at the same parameters. Dividing each norm by the square root of the parameter count gives the same ratio in RMS units.
 
-Requiring readable English made the search harder. Even at 5%, selected passages gave about **2×** on Pythia 1B and **3.3×** on OLMo 1B. Why did two words do so much more? In the Pythia window, the individual predictions produced unusually large gradients, and the largest ones pointed in almost the same direction. The [per-prediction experiment](examples/prediction_gradients/README.md) measures both effects.
-
-## Results
-
-The table gives the gradient RMS on the modified batch divided by the RMS on the same original batch, averaged over ten batches at 5% replacement. Each model links to the results from 1% through 10%.
+The table reports mean ratios across ten held-out batches at 5% replacement. The model reports give results from 1% through 10%.
 
 | Model | Unrestricted | Common words | Readable English |
 |---|---:|---:|---:|
@@ -23,7 +23,7 @@ The table gives the gradient RMS on the modified batch divided by the RMS on the
 | [Pythia 6.9B](pythia-6.9b-results/README.md) | 300.039× | 382.305× | 1.519× |
 | [OLMo 1B](olmo-1b-results/README.md) | 1662.199× | 1662.199× | 3.333× |
 
-## Another unusual batch in FineWeb
+## FineWeb window attribution
 
 Nine windows from Holly S. Atkins’s 2011 dissertation contained ordinary prose mixed with garbled text. At a fixed checkpoint, they occupied **1.76%** of one batch and accounted for **35.9%** of its gradient along the full batch’s gradient direction. This attribution covers the entire windows. The [source record and recovery instructions](examples/modded_nanogpt_dna/README.md#locating-garbled-fineweb-text) identify the original text in FineWeb.
 
@@ -48,7 +48,7 @@ code. Payload percentages refer to **scored target positions** in both families.
 
 ## How sequences are found
 
-I scored candidates by the RMS of the **whole batch's gradient**, so the score accounts for cancellation between windows. I ran three searches at 5% replacement:
+Each search scores candidates at 5% replacement using the RMS of the whole batch gradient.
 
 1. **Unrestricted:** mutate periodic patterns of 1, 2, 4, 8 or 16 tokens, excluding
    special, whitespace-only and invalid decoded tokens.
@@ -59,7 +59,7 @@ I scored candidates by the RMS of the **whole batch's gradient**, so the score a
    edits. No artificial phrase repetition is introduced. Readability is assessed
    by explicit heuristics.
 
-I chose a separate sequence for each model and search. To vary the amount of text, I used progressively longer prefixes of the same token sequence, up to 10% of the batch. The periodic patterns start over in each window. For English, I kept the passages selected at 5% and appended previously unused passages for larger replacements. The table reports the best sequences I found within the search budget.
+Each model and search yields a separate sequence. Each replacement size uses a prefix of that sequence, up to 10% of the batch. The periodic patterns start over in each window. For English, larger replacements retain the passages selected at 5% and append unused passages. Results describe the best candidates found within the search budget.
 
 [ALGORITHM.md](ALGORITHM.md) gives the equations, candidate construction,
 filtering rules, sketch projections, greedy gains, mutation budgets and exact

@@ -1,22 +1,37 @@
-# Where the “season than” gradient comes from
+# Prediction-gradient magnitude and alignment on Pythia 1B
 
-On Pythia 1B, filling 1% of a batch with *season than* made the batch gradient 223 times as large. Why? Were the individual predictions producing larger gradients, were those gradients pointing in the same direction, or both?
+At training step 72,000, the analysis differentiates all 2,048 next-token losses in one full *season than* window and in the first window of each of ten original Pile batches. Each prediction retains its preceding context.
 
-I measured the gradient of each of the 2,048 predictions in one full window of the repeated text. For comparison I took the first window from each of the ten original batches. The mean prediction-gradient norm was **41 times as large** as the median of the ten control means. And averaging preserved **99.8%** of the mean gradient length in the repeated window, compared with **3.1%** in the median control. The two effects multiply when comparing one window with another. The 223× figure compares two *whole batches*, including the text they share.
+## Within-window decomposition
+
+For prediction gradients $g_1,\ldots,g_T$, define the alignment ratio $\rho$ by
+
+$$
+\rho=\frac{\|\sum_i g_i\|_2}{\sum_i\|g_i\|_2},
+\qquad
+\left\|\frac1T\sum_i g_i\right\|_2
+=\rho\,\frac1T\sum_i\|g_i\|_2 .
+$$
+
+| Measurement | Repeated window | Median of ten control windows |
+|---|---:|---:|
+| Mean individual gradient norm | 4,358 | 107.2 |
+| Alignment ratio | 0.99772 | 0.03090 |
+| Mean next-token loss (nats) | 0.963 | 2.202 |
+
+The two factors multiply for each paired comparison. Relative to the first control, the individual norm ratio is 49.35 and the alignment ratio is 27.14, giving a reconstructed **1,339× window gradient ratio**. [Factors for all ten controls](results/factors.json)
 
 ![Gradient magnitude and direction by prediction position](results/prediction-gradients.png)
 
-Read the plot from left to right as the repeated context grows. The last half of the window accounts for about **93%** of the signed contribution along the window gradient. Was one difficult prediction at the end responsible? The final end-of-sequence target had a loss of 6.54 nats but contributed only **0.015%** on that measure. The gradients for the two alternating words also agreed: summing separately over positions predicting *season* and *than* gave two vectors with cosine **0.994**.
+The last 1,024 positions account for 93.1% of the signed contribution along the window gradient. The final end-of-sequence prediction contributes 0.015% despite a loss of 6.54 nats. The cosine between the summed gradients for *season* targets and *than* targets is 0.994.
 
-![Comparison of prediction magnitudes and alignment with each clean window](results/gradient-factors.png)
+![Magnitude and alignment factors for each control](results/gradient-factors.png)
 
-## How the numbers fit together
+## Full-batch decomposition
 
-Let ρ be the length of the sum of the prediction gradients divided by the sum of their lengths. Then the norm of the window’s mean gradient is exactly ρ times the mean individual norm. For the first control window, for example, the two factors are 49.35 and 27.14: together they give a **1,339×** window ratio. The [per-control factors](results/factors.json) give the comparison for all ten windows.
+Across ten batches the mean **full-batch** gradient norm ratio at 1% replacement is **223.1×**. Write the modified batch gradient as $R+P$, where $R$ sums the retained windows' contributions and $P$ sums the modified windows' contributions, including the partially replaced window. In all ten batches, $\|P\|_2^2/\|R+P\|_2^2$ exceeds 0.9999.
 
-A small ρ is quite ordinary when averaging vectors that point in unrelated directions. To see whether the *original batches* showed unusual opposition, I compared the squared length of each batch’s sum with what I would expect if I independently flipped the signs of its 1,024 window gradients. The observed squared length was **3.63–4.00 times** that expectation. The original windows reinforced one another on balance. In the modified batches, the repeated windows dominated the sum. Their cross-term with the retained text was small in every batch.
-
-This explains how the gradients combine for this pattern at this checkpoint. Why the individual predictions develop such large gradients as the context grows is still open.
+For the original window gradients $w_j$, the ratio $\|\sum_j w_j\|_2^2/\sum_j\|w_j\|_2^2$ ranges from 3.63 to 4.00. The denominator is the expected squared norm after independently flipping each gradient's sign with probability one half. Values above one indicate net reinforcement across windows.
 
 ## Reproduce the measurements
 
@@ -31,8 +46,8 @@ python examples/prediction_gradients/report.py \
   --run runs/prediction-gradient-alignment/full
 ```
 
-I used Pythia 1B at step 72,000 and the original Pile batches. Each prediction sees its full preceding context. The full-batch comparison includes the ten identical replacement windows, the partially changed eleventh window and the end-of-sequence boundaries used in the original search. The four-GPU run took about 17½ minutes on A100 80 GB cards.
+The full-batch comparison includes the ten identical replacement windows, the partially changed eleventh window and the end-of-sequence boundaries used in the original search. The four-GPU run took about 17½ minutes on A100 80 GB cards.
 
-Backward passes use BF16 with FP32 accumulation and FP64 scalar products. As a numerical check I compared the sum of the individual prediction gradients with a direct backward pass on the mean loss. The largest relative discrepancy across the eleven windows was 0.935%.
+Backward passes use BF16 with FP32 accumulation and FP64 scalar products. A numerical check compares the average of the individual gradients with a direct backward pass on the mean loss. The largest relative discrepancy across the eleven windows was 0.935%.
 
 [Per-position measurements](results/payload.csv) include the target, loss, gradient norm, cosine with the window gradient and signed contribution. The [full summary](results/summary.json) records the window statistics, target groups and batch decompositions. The report command produces the detailed tables and plots for a new run.

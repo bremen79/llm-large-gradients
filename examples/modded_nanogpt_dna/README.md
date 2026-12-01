@@ -1,12 +1,12 @@
-# What did the DNA passage do to the gradient?
+# FineWeb DNA batch: paired training continuations
 
-At update 2,507 of a modded-nanogpt run on FineWeb I ran the same update twice from the same model and optimizer state. One batch contained a DNA passage. In the other I replaced the 26 windows containing it with ordinary text copied from elsewhere in the batch. Both runs then saw the same nineteen batches.
+At update 2,507 both modded-nanogpt continuations start from identical model and optimizer states. One uses the original FineWeb batch. The other replaces the 26 DNA-associated windows with ordinary text from the same batch. Both use the same nineteen subsequent batches.
 
 ![Validation loss and gradient around the DNA batch](results/comparison.png)
 
 Keeping the DNA windows made the full-batch gradient **2.80 times as large** (right). Validation loss on that branch peaked two updates later, just **0.00080 nats per token** above its value before the DNA arrived (left). Blue shows the original batch and orange its replacement.
 
-Could the prose surrounding the DNA account for the difference? The 2.80× comparison replaced entire windows, surrounding text included. In a separate run, replacing only the nucleotides gave a **2.63×** ratio.
+The 2.80× comparison includes the prose surrounding the DNA because the control replaces entire windows. In a separate run, replacing only the nucleotides gave a **2.63×** ratio.
 
 ## Recorded results
 
@@ -25,7 +25,9 @@ The table gives the four-GPU run. For comparison, an eight-GPU run with the same
 
 ## RMS during training
 
-The [full training figure in the main README](../../README.md) records RMS
+![Full training gradient RMS and loss](results/training.png)
+
+The figure records RMS
 before every optimizer update and training loss on the same batches. Its upper
 panel uses a logarithmic scale. RMS generally decreases during training; the
 orange spike is the DNA batch at update 2,507. The green continuation replaces
@@ -48,7 +50,7 @@ optimizer state. The prefix is shared, not two independent training runs.
 
 ## Locating garbled FineWeb text
 
-In a separate measurement, nine consecutive windows from Holly S. Atkins’s 2011 dissertation occupied **1.76%** of a batch and accounted for **35.9%** of its gradient along the full batch’s gradient direction. I evaluated batch 2,328 at the checkpoint after 2,506 updates. The windows mix ordinary prose with garbled characters already present in FineWeb. The attribution covers both. PDF or font extraction could explain the garbling; its origin is uncertain.
+In a separate measurement, nine consecutive windows from Holly S. Atkins’s 2011 dissertation occupied **1.76%** of a batch and accounted for **35.9%** of its gradient along the full batch’s gradient direction. The measurement uses batch 2,328 at the checkpoint after 2,506 updates. The windows mix ordinary prose with garbled characters already present in FineWeb. The attribution covers both. PDF or font extraction could explain the garbling; its origin is uncertain.
 
 To recover the original batch, its complete document and the nine decoded windows:
 
@@ -132,8 +134,7 @@ The bundled files in [results/](results/) are:
   and training loss before every update, including the prefix and both branches.
 - [training-rms-statistics.json](results/training-rms-statistics.json): separate
   statistics for the prefix and the two continuations.
-- [training.png](results/training.png): the full trajectory, displayed in the
-  main README.
+- [training.png](results/training.png): the full trajectory, shown above.
 - [measurements.csv](results/measurements.csv): branch training loss, gradient RMS
   before each update and validation loss after each update.
 - [comparison.png](results/comparison.png): the continuation close-up above.
