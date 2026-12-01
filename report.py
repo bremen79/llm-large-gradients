@@ -75,6 +75,34 @@ def export_payloads(manifest_path, output, model, *, multiple_models=False):
     return records
 
 
+def report_opening(models, rows, payloads):
+    names = {"14m": "Pythia 14M", "1b": "Pythia 1B", "6.9b": "Pythia 6.9B", "olmo-1b": "OLMo 1B"}
+    title = ", ".join(names.get(model, model) for model in models)
+    lines = [f"# How replacement text changes the gradient in {title}", ""]
+    for model in models:
+        common = [r for r in rows if r["model"] == model and r["scenario"] == "common"]
+        if not common:
+            continue
+        percent = min(r["percent"] for r in common)
+        ratios = [r["rms_ratio"] for r in common if r["percent"] == percent]
+        patterns = payloads[model]
+        same = patterns["common"]["pattern"] == patterns["unrestricted"]["pattern"]
+        search = "Both periodic searches found" if same else "The common-word search found"
+        pattern = patterns["common"]["decoded_pattern"].strip()
+        lines.extend([
+            f"{search} *{pattern}* for {names.get(model, model)}. "
+            f"Filling {percent}% of the batch with this pattern made the full-batch gradient norm "
+            f"{mean(ratios):,.1f} times as large on average ({len(ratios)} measured batches).",
+            "",
+        ])
+    lines.extend([
+        "Each ratio compares the modified batch with its original at the same checkpoint. "
+        "The tables show how the ratio changes with the percentage of scored token positions replaced.",
+        "",
+    ])
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=Path("runs"))
@@ -110,11 +138,9 @@ def main():
     if checks:
         save_csv(args.output / "literal-checks.csv", checks)
     models = sorted({r["model"] for r in rows})
-    expected = 0
     configurations = {}
     for path in args.runs.glob("**/sensitivity/experiment.json"):
         config = json.loads(path.read_text())
-        expected += len(config["percentages"]) * len(config["background_indices"]) * 3
         configurations[config["model"]] = config
     manifests = list(args.runs.glob("**/payloads.json"))
     manifests += [directory / "payloads.json" for directory in args.payloads]
@@ -129,6 +155,13 @@ def main():
         payloads[model] = export_payloads(
             by_hash[identity], args.output, model, multiple_models=len(models) > 1
         )
+    render_report(args.output, models, rows, payloads)
+    print(
+        f"Wrote {len(rows)} measurements to {args.output}"
+    )
+
+
+def render_report(output, models, rows, payloads):
     scenarios = ["unrestricted", "common", "english"]
     summary = []
     fig, axes = plt.subplots(
@@ -137,18 +170,7 @@ def main():
     loss_fig, loss_axes = plt.subplots(
         len(models), 3, figsize=(12, 3 * len(models)), squeeze=False
     )
-    lines = [
-        "# Full global-batch gradient sensitivity",
-        "",
-        f"{len(rows)}/{expected or len(rows)} configured cases completed across {len(models)} model(s). BF16 Hugging Face models.",
-        "",
-        "RMS ratios compare injected and clean gradients on the same complete batch.",
-        "",
-        "Decoded payload files contain the full frozen 10% token stream. Smaller doses use token prefixes, not character prefixes; injection adds EOS boundary markers separately.",
-        "",
-        "Use the saved token IDs in the search output to reproduce inputs exactly; re-encoding decoded text can change token boundaries.",
-        "",
-    ]
+    lines = report_opening(models, rows, payloads)
     for i, model in enumerate(models):
         for j, scenario in enumerate(scenarios):
             selected = [
@@ -251,15 +273,17 @@ def main():
             )
             loss_axis.legend(fontsize=7)
             lines.append("")
-    save_csv(args.output / "summary.csv", summary)
+    save_csv(output / "summary.csv", summary)
     fig.tight_layout()
-    fig.savefig(args.output / "sensitivity.png", dpi=160)
-    fig.savefig(args.output / "sensitivity.pdf")
+    fig.savefig(output / "sensitivity.png", dpi=160)
+    fig.savefig(output / "sensitivity.pdf")
     loss_fig.tight_layout()
-    loss_fig.savefig(args.output / "loss.png", dpi=160)
-    loss_fig.savefig(args.output / "loss.pdf")
+    loss_fig.savefig(output / "loss.png", dpi=160)
+    loss_fig.savefig(output / "loss.pdf")
     lines.extend(
         [
+            "The linked text files show the 10% replacement streams. Smaller replacements use prefixes of the token IDs. Use the saved search IDs for exact reproduction because tokenizing the displayed text again can change the boundaries.",
+            "",
             "Every individual absolute RMS, loss, ratio and input hash is in [all-results.csv](all-results.csv).",
             "",
             "## Gradient RMS",
@@ -276,10 +300,9 @@ def main():
             "",
         ]
     )
-    (args.output / "README.md").write_text("\n".join(lines))
-    print(
-        f"Wrote {len(rows)}/{expected or len(rows)} configured cases to {args.output}"
-    )
+    (output / "README.md").write_text("\n".join(lines))
+    plt.close(fig)
+    plt.close(loss_fig)
 
 
 if __name__ == "__main__":

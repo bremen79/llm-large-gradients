@@ -1,15 +1,68 @@
-# The motivating DNA experiment
+# What did the DNA passage do to the gradient?
 
-This example trains the historical **modded-nanogpt Track-3 entry-6** model from
-scratch, then compares two continuations from the same model and optimizer state.
-It downloads no weights and saves no checkpoints. The branch point stays in RAM.
+At update 2,507 of a modded-nanogpt run on FineWeb I ran the same update twice from the same model and optimizer state. One batch contained a DNA passage. In the other I replaced the 26 windows containing it with ordinary text copied from elsewhere in the batch. Both runs then saw the same nineteen batches.
 
-The recorded reproduction found a **2.80× full-batch gradient RMS** for the
-natural DNA-containing FineWeb batch compared with replacing its DNA-associated
-windows. Validation loss briefly rose by **0.00080 nats/token** above its pre-DNA
-value. The [main README](../../README.md) shows the full training RMS trace,
-including the DNA spike at update **2,507**. This directory contains the
-reproduction scripts and their [recorded outputs](results/).
+![Validation loss and gradient around the DNA batch](results/comparison.png)
+
+Keeping the DNA windows made the full-batch gradient **2.80 times as large** (right). Validation loss on that branch peaked two updates later, just **0.00080 nats per token** above its value before the DNA arrived (left). Blue shows the original batch and orange its replacement.
+
+Could the prose surrounding the DNA account for the difference? The 2.80× comparison replaced entire windows, surrounding text included. In a separate run, replacing only the nucleotides gave a **2.63×** ratio.
+
+## Recorded results
+
+| Measurement | Value |
+|---|---:|
+| DNA full-batch gradient RMS | 1.58603 × 10⁻⁵ |
+| Replacement full-batch gradient RMS | 5.66883 × 10⁻⁶ |
+| DNA/replacement RMS ratio | **2.79782×** |
+| Validation loss before DNA | 3.36864510 |
+| Peak DNA validation loss, update 2,509 | 3.36944580 |
+| Peak increase above pre-DNA loss | **0.00080070** |
+| Maximum paired excess over replacement | 0.00063629 |
+| First crossing below pre-DNA validation loss | Update 2,515: nine updates |
+
+The table gives the four-GPU run. For comparison, an eight-GPU run with the same seed gave a 2.76× gradient ratio and a peak validation increase of 0.00108 nats per token.
+
+## RMS during training
+
+The [full training figure in the main README](../../README.md) records RMS
+before every optimizer update and training loss on the same batches. Its upper
+panel uses a logarithmic scale. RMS generally decreases during training; the
+orange spike is the DNA batch at update 2,507. The green continuation replaces
+the DNA-associated windows.
+
+The shared prefix has 2,506 updates:
+
+| Training phase | Gradient RMS |
+|---|---:|
+| Median over first 250 updates | 2.09814 × 10⁻⁵ |
+| Median over last 250 prefix updates | 5.43023 × 10⁻⁶ |
+| Early maximum, at update 4 | 1.58940 × 10⁻⁴ |
+
+The first-to-last median ratio is **3.86×**; the early maximum is about **29×**
+the late median. Even before the DNA update, 480 prefix updates exceed 10⁻⁵.
+Thus a single pooled training distribution would mix very different phases.
+The DNA gradient is not the largest gradient over the entire training history;
+its effect is assessed against the matched replacement at the same model and
+optimizer state. The prefix is shared, not two independent training runs.
+
+## Locating garbled FineWeb text
+
+In a separate measurement, nine consecutive windows from Holly S. Atkins’s 2011 dissertation occupied **1.76%** of a batch and accounted for **35.9%** of its gradient along the full batch’s gradient direction. I evaluated batch 2,328 at the checkpoint after 2,506 updates. The windows mix ordinary prose with garbled characters already present in FineWeb. The attribution covers both. PDF or font extraction could explain the garbling; its origin is uncertain.
+
+To recover the original batch, its complete document and the nine decoded windows:
+
+```bash
+python examples/modded_nanogpt_dna/recover_garbled_text.py
+```
+
+This downloads 1,048,578 bytes from the pinned public token shard, without model
+weights. It verifies the batch, the full 466,029-character document and each
+window before writing to `runs/fineweb-garbled-text/`. Use `--output DIRECTORY`
+for another location. `batch-tokens.npy` contains 524,289 uint16 IDs including
+lookahead: reshape `ids[:-1]` and `ids[1:]` to `(512, 1024)` for inputs and targets.
+
+For upstream lookup, use the document ID and checksum in the [locator record](fineweb-garbled-text.json). The historical row number now points to another document.
 
 ## Run
 
@@ -40,6 +93,8 @@ measurements, not a working output directory. Choose other locations with
 An existing directory of complete original shards is also accepted. Use a new
 output directory for each run.
 
+The recorded four-GPU run took 39 minutes including both continuations and validation. The trainer keeps the branch point in RAM.
+
 ## What is reproduced
 
 - The unmodified entry-6 architecture and Muon implementation, including its
@@ -63,101 +118,11 @@ Muon momentum, auxiliary optimizer state and RNG state into RAM. It runs two
    are rank-3 and rank-0 windows 27–52, respectively, in the eight-GPU layout.
 
 Both inputs and next-token targets are replaced. These 26 windows occupy
-**26,624 / 524,288 = 5.078125%** of global target positions. The control replaces
-entire windows, including surrounding text. The earlier nucleotide-only control
-gave a separate 2.63× ratio; it is not the control implemented here.
+**26,624 / 524,288 = 5.078125%** of global target positions.
 
 The trigger is original update 2,507: `fineweb_train_000014.bin`, token offset
 18,874,368. Its raw token hash is checked before branching. Tokens are used
 directly, without decoding or retokenization.
-
-## Recorded results
-
-The bundled from-scratch run uses four A100 80 GB GPUs and takes **39 minutes
-4 seconds**, including validation and both branches. No checkpoints are saved.
-
-| Measurement | Value |
-|---|---:|
-| DNA full-batch gradient RMS | 1.58603 × 10⁻⁵ |
-| Replacement full-batch gradient RMS | 5.66883 × 10⁻⁶ |
-| DNA/replacement RMS ratio | **2.79782×** |
-| Validation loss before DNA | 3.36864510 |
-| Peak DNA validation loss, update 2,509 | 3.36944580 |
-| Peak increase above pre-DNA loss | **0.00080070** |
-| Maximum paired excess over replacement | 0.00063629 |
-| First crossing below pre-DNA validation loss | Update 2,515: nine updates |
-
-Losses are cross-entropy in nats/token. A first crossing does not establish
-permanent recovery. The gradient effect is substantial, while the validation
-bump is small; gradient magnitude alone does not determine training harm.
-
-The close-up compares validation loss after each update (left) and full-batch
-mean-token-loss gradient RMS before each update (right). Blue is the original
-DNA batch; orange is the replacement. The dashed line marks the pre-DNA
-validation loss.
-
-![DNA and replacement continuations](results/comparison.png)
-
-An earlier eight-GPU seed-42 run gave a 2.76× ratio, a +0.00108 validation-loss
-peak and a maximum paired excess of 0.00075. These are separate historical
-observations, not the numbers plotted here. Results need not be bitwise identical
-across hardware or software versions. This natural-data example is separate
-from the searched Pythia/OLMo payloads in the main pipeline.
-
-## RMS during training
-
-The [full training figure in the main README](../../README.md) records RMS
-before every optimizer update and training loss on the same batches. Its upper
-panel uses a logarithmic scale. RMS generally decreases during training; the
-orange spike is the DNA batch at update 2,507. The green continuation replaces
-the DNA-associated windows.
-
-The shared prefix has 2,506 updates:
-
-| Training phase | Gradient RMS |
-|---|---:|
-| Median over first 250 updates | 2.09814 × 10⁻⁵ |
-| Median over last 250 prefix updates | 5.43023 × 10⁻⁶ |
-| Early maximum, at update 4 | 1.58940 × 10⁻⁴ |
-
-The first-to-last median ratio is **3.86×**; the early maximum is about **29×**
-the late median. Even before the DNA update, 480 prefix updates exceed 10⁻⁵.
-Thus a single pooled training distribution would mix very different phases.
-The DNA gradient is not the largest gradient over the entire training history;
-its effect is assessed against the matched replacement at the same model and
-optimizer state. The prefix is shared, not two independent training runs.
-
-## Locating garbled FineWeb text
-
-The separate [garbled-text locator](fineweb-garbled-text.json) records nine
-contributing windows in `fineweb_train_000013.bin`: global batch 2,328, windows
-199–207. All indices are zero-based; ranges are half-open and shard token offsets
-exclude the 1,024-byte binary header. This is a different batch from the DNA
-example. The record includes the source document ID, URL and full-text hash,
-individual gradient measurements, signed contributions, exact token and document
-character ranges, and preceding twenty characters for each window.
-
-To recover the original batch, its complete document and the nine decoded windows:
-
-```bash
-python examples/modded_nanogpt_dna/recover_garbled_text.py
-```
-
-This downloads 1,048,578 bytes from the pinned public token shard, without model
-weights. It verifies the batch, the full 466,029-character document and each
-window before writing to `runs/fineweb-garbled-text/`. Use `--output DIRECTORY`
-for another location. `batch-tokens.npy` contains 524,289 uint16 IDs including
-lookahead: reshape `ids[:-1]` and `ids[1:]` to `(512, 1024)` for inputs and targets.
-
-The document is Holly S. Atkins's 2011 dissertation. Its garbled text exactly
-matches the saved upstream FineWeb record; it was not introduced by our decoding.
-The historical filter row number 1,682,704 currently resolves to another record
-in the rows API, so use the document ID, source URL and checksum to identify it.
-PDF/font extraction damage remains a hypothesis. The selected windows account
-for **35.92% of the batch's squared gradient norm** under the recorded signed
-attribution; this is not proof that every character or window independently
-causes a validation-loss bump. These are earlier diagnostic measurements, not
-additional spikes measured in the training trace above.
 
 ## Outputs and provenance
 

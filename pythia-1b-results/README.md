@@ -1,12 +1,8 @@
-# Full global-batch gradient sensitivity
+# How replacement text changes the gradient in Pythia 1B
 
-300/300 configured cases completed across 1 model(s). BF16 Hugging Face models.
+The common-word search found *season than* for Pythia 1B. Filling 1% of the batch with this pattern made the full-batch gradient norm 223.1 times as large on average (10 measured batches).
 
-RMS ratios compare injected and clean gradients on the same complete batch.
-
-Decoded payload files contain the full frozen 10% token stream. Smaller doses use token prefixes, not character prefixes; injection adds EOS boundary markers separately.
-
-Use the saved token IDs in the search output to reproduce inputs exactly; re-encoding decoded text can change token boundaries.
+Each ratio compares the modified batch with its original at the same checkpoint. The tables show how the ratio changes with the percentage of scored token positions replaced.
 
 ## 1b: unrestricted
 
@@ -80,6 +76,8 @@ MARIU IS Now An RYA Training Establishment FOR Personal Water Craft. AS Such, A 
 | 8% | 10 | 2.8063 | 2.8222 | 2.7040 | 2.8512 |
 | 9% | 10 | 3.0845 | 3.1017 | 2.9681 | 3.1347 |
 | 10% | 10 | 3.3666 | 3.3842 | 3.2369 | 3.4235 |
+
+The linked text files show the 10% replacement streams. Smaller replacements use prefixes of the token IDs. Use the saved search IDs for exact reproduction because tokenizing the displayed text again can change the boundaries.
 
 Every individual absolute RMS, loss, ratio and input hash is in [all-results.csv](all-results.csv).
 

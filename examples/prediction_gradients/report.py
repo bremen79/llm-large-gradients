@@ -102,7 +102,7 @@ def main():
     aligned_contribution = sum(float(r["signed_squared_window_norm_contribution"]) for r in aligned)
     lines += ["", f"Largest relative reconstruction error across windows: **{maximum_error:.3%}**.",
               "This is the measured mismatch between separately accumulated BF16 prediction",
-              "gradients and one direct combined backward pass, not a statistical confidence interval.", "",
+              "gradients and one direct combined backward pass.", "",
               "## Target groups and EOS", "",
               f"**{len(aligned)} of {len(records[0])}** prediction gradients have cosine above 0.99 with the window gradient.",
               f"Their signed squared-window-norm contributions sum to **{aligned_contribution:.6g}**.",

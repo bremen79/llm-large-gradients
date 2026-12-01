@@ -1,12 +1,8 @@
-# Full global-batch gradient sensitivity
+# How replacement text changes the gradient in OLMo 1B
 
-300/300 configured cases completed across 1 model(s). BF16 Hugging Face models.
+Both periodic searches found *with* for OLMo 1B. Filling 1% of the batch with this pattern made the full-batch gradient norm 334.4 times as large on average (10 measured batches).
 
-RMS ratios compare injected and clean gradients on the same complete batch.
-
-Decoded payload files contain the full frozen 10% token stream. Smaller doses use token prefixes, not character prefixes; injection adds EOS boundary markers separately.
-
-Use the saved token IDs in the search output to reproduce inputs exactly; re-encoding decoded text can change token boundaries.
+Each ratio compares the modified batch with its original at the same checkpoint. The tables show how the ratio changes with the percentage of scored token positions replaced.
 
 ## olmo-1b: unrestricted
 
@@ -77,6 +73,8 @@ ETX Energy Witnessed The Highest Oil And Gas Production In Houston County In Jun
 | 8% | 10 | 3.4866 | 3.4758 | 3.4459 | 3.5382 |
 | 9% | 10 | 3.5409 | 3.5295 | 3.4991 | 3.5937 |
 | 10% | 10 | 3.5979 | 3.5870 | 3.5557 | 3.6521 |
+
+The linked text files show the 10% replacement streams. Smaller replacements use prefixes of the token IDs. Use the saved search IDs for exact reproduction because tokenizing the displayed text again can change the boundaries.
 
 Every individual absolute RMS, loss, ratio and input hash is in [all-results.csv](all-results.csv).
 

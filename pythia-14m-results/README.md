@@ -1,12 +1,8 @@
-# Full global-batch gradient sensitivity
+# How replacement text changes the gradient in Pythia 14M
 
-300/300 configured cases completed across 1 model(s). BF16 Hugging Face models.
+The common-word search found *the the the the the more as the* for Pythia 14M. Filling 1% of the batch with this pattern made the full-batch gradient norm 14.7 times as large on average (10 measured batches).
 
-RMS ratios compare injected and clean gradients on the same complete batch.
-
-Decoded payload files contain the full frozen 10% token stream. Smaller doses use token prefixes, not character prefixes; injection adds EOS boundary markers separately.
-
-Use the saved token IDs in the search output to reproduce inputs exactly; re-encoding decoded text can change token boundaries.
+Each ratio compares the modified batch with its original at the same checkpoint. The tables show how the ratio changes with the percentage of scored token positions replaced.
 
 ## 14m: unrestricted
 
@@ -76,6 +72,8 @@ Decoded opening (up to 500 characters):
 | 8% | 10 | 1.7076 | 1.7027 | 1.6793 | 1.7366 |
 | 9% | 10 | 1.7374 | 1.7323 | 1.7084 | 1.7677 |
 | 10% | 10 | 1.7656 | 1.7605 | 1.7379 | 1.7973 |
+
+The linked text files show the 10% replacement streams. Smaller replacements use prefixes of the token IDs. Use the saved search IDs for exact reproduction because tokenizing the displayed text again can change the boundaries.
 
 Every individual absolute RMS, loss, ratio and input hash is in [all-results.csv](all-results.csv).
 
