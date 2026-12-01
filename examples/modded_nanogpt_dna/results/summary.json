@@ -1,0 +1,11 @@
+{
+  "baseline_validation_loss": 3.3686450958251952,
+  "initial_full_batch_rms_ratio": 2.7978162607274095,
+  "peak_dna_validation_loss": 3.36944580078125,
+  "peak_dna_update": 2509,
+  "peak_above_baseline": 0.0008007049560547763,
+  "maximum_paired_validation_excess": 0.0006362915039064276,
+  "first_update_at_or_below_baseline": 2515,
+  "elapsed_seconds": 2344.4900053963065,
+  "saved_checkpoints": 0
+}

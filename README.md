@@ -22,10 +22,10 @@ DNA batch produces the orange spike at update **2,507**. The green continuation
 replaces its DNA-associated windows; both continuations then use the same
 nineteen following batches. The **2.80×** ratio compares the DNA and replacement
 batches at the same model state. The
-[recorded results](examples/modded_nanogpt_dna/#recorded-results) include a
+[recorded results](examples/modded_nanogpt_dna/README.md#recorded-results) include a
 close-up of the gradient spike and validation-loss bump.
 
-The [DNA example](examples/modded_nanogpt_dna/) contains the reproduction
+The [DNA example](examples/modded_nanogpt_dna/README.md) contains the reproduction
 scripts, numerical results and original DNA text.
 
 After reafing about it, I found out that gradient spikes are a documented challenge
