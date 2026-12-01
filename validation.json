@@ -323,8 +323,10 @@
     "sensitivity.py": "8745acf0ed9114741e1a946009f037320aca747d1ecbb8e70aba929222c8d5a5"
   },
   "documentation_sha256": {
-    "README.md": "58422598a5e671a374ae363f1a17aaaf33488afe68869358ce53740640e7832b",
-    "ALGORITHM.md": "473d8edd6a510c697d88114ff5e427f5e42a54f57b3a79f7f68d6730d191bd93"
+    "README.md": "d52f87e8d2ab7f1dd34af5d4e8d294df37a8f6ac2c2a482eb9abcd35776313e1",
+    "ALGORITHM.md": "ac3728ebc31bc4efe22c67b6b20c21abb4766ac8f1a1b7fe437296d3cbd3b63d",
+    "examples/modded_nanogpt_dna/README.md": "c473172bec6d3c0e1d36961410116359897f06edb39f83def8f6894e8e51238a",
+    "modded-nanogpt-dna-results/README.md": "d23c23db29c190273568a54ef90086444deacacd713754bce709a2c80780a1da"
   },
   "full_four_model_original_batch_grid_completed": true,
   "all_model_cases": 1200,
@@ -461,5 +463,161 @@
     "clean_reference": "Median and min\u2013max across the ten original batches",
     "numerical_results_unchanged": true,
     "existing_rms_plots_unchanged": true
-  }
+  },
+  "modded_nanogpt_dna_example": {
+    "scope": "Weights-free native seed-42 training and paired continuation example; main fixed-weight searches unchanged",
+    "source_and_data": {
+      "exact_source_nodes": 10,
+      "trigger_matches": true,
+      "all_token_prefixes_match": true
+    },
+    "download": {
+      "public_http_byte_ranges_verified": true,
+      "downloaded_prefixes": [
+        "fineweb_val_000000.bin",
+        "fineweb_train_000014.bin"
+      ],
+      "other_thirteen_prefixes": "Reused read-only local originals after pinned public LFS hash verification",
+      "partial_download_resume_exact": true,
+      "partial_shard_loader_preserves_original_counts": true
+    },
+    "in_memory_optimizer_restore": {
+      "in_memory_restore_exact": true,
+      "nonzero_adam_and_muon_state": true,
+      "repeated_step_weights_identical": true,
+      "matched_window_control_exact": true,
+      "scope": "One-rank one-window mechanics check, not the eight-rank from-scratch scientific reproduction."
+    },
+    "full_from_scratch_eight_gpu_run_completed": false,
+    "reason": "Four-GPU full from-scratch reproduction completed; eight-GPU reference was not rerun",
+    "download_bytes": 2669689886,
+    "checkpoints_saved": 0,
+    "source_sha256": {
+      "examples/modded_nanogpt_dna/LICENSE.modded-nanogpt": "8c8d17398ecce3dd3fcb1bb77b5d268a427f8250f364ac655c9b38df5b693f6b",
+      "examples/modded_nanogpt_dna/README.md": "c473172bec6d3c0e1d36961410116359897f06edb39f83def8f6894e8e51238a",
+      "examples/modded_nanogpt_dna/data.py": "3d0224e88e028146f25c99a97962af8a3edd6639e4c78e67748ed23bc408bf19",
+      "examples/modded_nanogpt_dna/native.py": "33d6bb2ffef9658c129088a3f343c69aa1c4903a55dfa270b1ec982b12ada8ec",
+      "examples/modded_nanogpt_dna/provenance.json": "e4acdbfdd760b8e5a92ee05fda919419a92a74e8899a5abcd21b74c9fd73c070",
+      "examples/modded_nanogpt_dna/reproduce.py": "2c2315c03945daa5bcd982741106fedfebcfa4e7eaec79b0975afa285e45059e"
+    },
+    "historical_reference": {
+      "full_batch_rms_ratio_whole_window_control": 2.75554471305,
+      "validation_peak_above_baseline": 0.0010822772979737,
+      "maximum_paired_validation_excess": 0.0007465362548826
+    },
+    "supported_gpu_counts": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "gpu_partitioning": {
+      "world_sizes": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "global_inputs_and_targets_identical": true,
+      "global_replacement_identical": true
+    },
+    "four_gpu_run": {
+      "status": "completed",
+      "output": "runs/modded-nanogpt-dna-4gpu",
+      "visible_gpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "accumulation_steps": 2,
+      "global_batch_tokens": 524288,
+      "checkpoints_saved": 0,
+      "measurements": 40,
+      "summary": {
+        "baseline_validation_loss": 3.368134307861328,
+        "initial_full_batch_rms_ratio": 2.7736024145112532,
+        "peak_dna_validation_loss": 3.369097900390625,
+        "peak_dna_update": 2509,
+        "peak_above_baseline": 0.0009635925292972303,
+        "maximum_paired_validation_excess": 0.0007690429687499112,
+        "first_update_at_or_below_baseline": 2515,
+        "elapsed_seconds": 2337.486291402951,
+        "saved_checkpoints": 0
+      },
+      "artifacts_sha256": {
+        "run.json": "8e852b806e2fe53faec71c6098af1f36d520e7eea2f87ae6d0723ed77415666d",
+        "summary.json": "94660b9293f1ad8fa298180508ca04d941b15a626ac9167dc91b9a5169345ccb",
+        "measurements.csv": "9c29a8664187bedf650e1bbe75cafa7cf660c8b963462abe14dea725c3da5042",
+        "comparison.png": "ae8b33f5bec6f068c2e642fec8e27cc598d44295a1e4b8115bd2d34171c024d7",
+        "progress.jsonl": "d35aad32fe960cb29a6e56b77c74e4095c547560b4a2b847871d349238ba5c2c"
+      }
+    },
+    "full_from_scratch_four_gpu_run_completed": true,
+    "full_from_scratch_four_gpu_training_rms_run_completed": true,
+    "training_rms_run": {
+      "status": "completed",
+      "world_size": 4,
+      "recorded_updates": 2546,
+      "prefix_updates": 2506,
+      "continuation_updates_per_case": 20,
+      "summary": {
+        "baseline_validation_loss": 3.3686450958251952,
+        "initial_full_batch_rms_ratio": 2.7978162607274095,
+        "peak_dna_validation_loss": 3.36944580078125,
+        "peak_dna_update": 2509,
+        "peak_above_baseline": 0.0008007049560547763,
+        "maximum_paired_validation_excess": 0.0006362915039064276,
+        "first_update_at_or_below_baseline": 2515,
+        "elapsed_seconds": 2344.4900053963065,
+        "saved_checkpoints": 0
+      },
+      "all_recorded_values_finite": true,
+      "phase_comparison": {
+        "scope": "Descriptive comparison of first and last250prefix updates at evolving model weights, not a stationary baseline",
+        "first250_median": 2.0981397135277634e-05,
+        "last250_median": 5.430230780600334e-06,
+        "median_ratio": 3.863813156935119,
+        "early_peak_to_late_median": 29.26950326406993,
+        "prefix_updates_above_1e_5": 480
+      },
+      "checkpoints_saved": 0,
+      "public_directory": "modded-nanogpt-dna-results"
+    },
+    "frozen_survey_reproduction": {
+      "optional_flag": "--survey",
+      "batches": 3800,
+      "download_bytes": 4005581866,
+      "full_original_data_prefixes_verified": true,
+      "full_corpus_rerun_at_new_four_gpu_checkpoint": false,
+      "single_full_batch_verification": {
+        "batch": 0,
+        "reference_rms": 5.231074906143268e-06,
+        "measured_rms": 5.230796500931315e-06,
+        "relative_rms_difference": 5.3221415664772564e-05,
+        "reference_loss": 3.3292617797851562,
+        "measured_loss": 3.329261541366577,
+        "weights_unchanged": true,
+        "optimizer_updates": 0,
+        "scope": "One full frozen batch; single GPU with32-window microbatches versus original eight-GPU reduction. Not a new full-corpus scan."
+      }
+    },
+    "public_results_sha256": {
+      "README.md": "d23c23db29c190273568a54ef90086444deacacd713754bce709a2c80780a1da",
+      "comparison.png": "f4ed27ed6868a8d27a960a30d034568d749694972ceaf24eba04d4051f42bdd2",
+      "dna-sample.json": "04cf4fb3b4ccc177df3a6e4eb575ec66c0b46e1a215e114cb878053a46c8ddf9",
+      "dna-sample.txt": "4f1fa0685f1c431472cf9124cf7328767b6f85ad3287d1a3ca6a97a0f316ad22",
+      "fixed-checkpoint-batches.csv": "a6a4e4bd477b1f84059a7b80f59e46210ad825647bb987aaed74cea238220ce6",
+      "fixed-checkpoint-statistics.json": "4b9e1ed801d1302807348015a33218e60e91f9dda9982a122ab7f5b303502c14",
+      "fixed-checkpoint.png": "0a1a8f481bda207bad9327e5166988fd43b279ed5ca6a70f8e5af2ce9120309c",
+      "measurements.csv": "6f1c9ff51ee138ef448376c76bc73369141ad17794ff5edb3b86ec8f30a2488f",
+      "provenance.json": "83b94c18097dd7164e8b60eeeb53a19af295a5922a8911a081862fbad1f604bd",
+      "run.json": "58d0c458e6a38370a0dfe94485fae3f6d54c8e600dacf0939003874fa81df5cb",
+      "summary.json": "a2007237ffda1b6bbc09390b9adf850a75590a59ffff3eaadcae5d7963d68684",
+      "training-rms-statistics.json": "3c11ddff5d7032ee0d5009eefe57fb8fbf0ebb8fce52c86d9362baaa3ac3cc4a",
+      "training.csv": "ea5afe58241d0fbfcc0572a5cead4e934c6f776c4f6bf31f7446b44970aeeb3a",
+      "training.png": "06b736ba740d302b2234a0e6fc4cc58fa1671f94ee84451c0beafcf698379ab2"
+    }
+  },
+  "all_model_optimizer_updates_scope": "Only the fixed-weight Pythia/OLMo payload experiments; native DNA training is recorded separately."
 }

@@ -264,12 +264,17 @@ failure. Ratios across models also depend on their clean gradient scale, tokeniz
 checkpoint, parameterization and original batch dimensions; absolute RMS and clean
 RMS are reported alongside ratios.
 
-The search is stochastic and budget-limited. A restricted token pool can make a
-fixed budget more effective, so the common-word search can find a stronger winner
-than the unrestricted search. Neither winner is a certified maximum.
+The algorithms are stochastic, budget-limited heuristics. They provide no
+guarantee of finding the maximum full-batch gradient RMS, even within the chosen
+sequence constraints. Gradient reuse and sketch-based proposals reduce the
+computational cost of finding sequences with large gradient effects. Reported
+results describe the best candidates found within the recorded search budget.
+
+A restricted token pool can make a fixed budget more effective, so the
+common-word search can find a stronger winner than the unrestricted search.
 Common-token filtering and English sketch proposals may miss better sequences.
-The English filters
-are heuristic and permit capitalization that is unusual in ordinary documents.
+The English filters are heuristic and permit capitalization that is unusual in
+ordinary documents.
 Only the final reported scores use the unprojected full gradient. Reproduction
 records include checkpoint/tokenizer hashes, input hashes, source provenance,
 search settings and model-state hashes before and after the run.

@@ -4,6 +4,24 @@
 
 **Author:** Francesco Orabona
 
+This exploration started with a **naturally occurring DNA passage in FineWeb**.
+In a modded-nanogpt training run, the batch containing it produced a larger
+gradient and a small, temporary validation-loss bump. A from-scratch reproduction
+found a **2.80× full-batch gradient RMS** compared with replacing the 26
+DNA-associated windows with ordinary text from the same batch. Those windows
+occupy **5.08% of the global batch**; the replacement includes their surrounding
+text. The validation-loss peak was **0.00080 nats/token** above its pre-DNA
+value. This motivated the broader
+exploration of gradient RMS ratios below.
+In a separate scan at the original frozen checkpoint, the DNA batch had the
+largest RMS among 3,800 full batches covering 99.6% of the local 2B training tokens, at
+**2.90× their median**. Fixed-checkpoint comparisons separate data effects from
+the changes in RMS that occur as the model trains.
+[Numerical results and original DNA text](modded-nanogpt-dna-results/) and a
+[minimal reproduction without downloading weights](examples/modded_nanogpt_dna/)
+are included. The trainer records gradient RMS before every optimizer update
+and saves no checkpoints.
+
 Gradient spikes are a documented challenge in LLM training, but their causes and
 dependence on particular training sequences remain not completely understood.
 Here, I investigate how much a small change to the contents of a
@@ -18,16 +36,23 @@ and 1,662×. These largest effects come from periodic patterns; readable English
 passages produce smaller increases. Percentages count payload content, with EOS
 boundary markers adding a small number of changed positions; see
 [the injection layout](ALGORITHM.md#2-injection-layout-and-the-meaning-of-a-percentage).
-Moreover, the loss value changes only marginally when we change the batches,
-showing that gradients and loss values are not directly linked.
+Loss changes are much smaller than the gradient RMS ratios; loss magnitude
+alone does not predict gradient norm.
 
 I find sequences on one training batch, freeze them, and measure their effect on
 the **complete global-batch gradient** across ten other batches at payload sizes
 of 1%, 2%, …, 10%. Pythia and OLMo use the same search and measurement algorithms,
 each with its own checkpoint, tokenizer and exact original training batches.
-Weights stay fixed; no optimizer updates or training checkpoints are produced.
+In the Pythia/OLMo pipeline, weights stay fixed; no optimizer updates or training
+checkpoints are produced.
 These are constructed gradient spikes at fixed checkpoints; their consequences
 for loss and training stability depend on the optimizer.
+
+The search algorithms are **efficient heuristics for finding sequences that
+produce large gradient changes**. They are not guaranteed to find the maximal
+change, even within a scenario's constraints. Their purpose is to construct
+disruptive sequences for controlled gradient experiments within a practical
+compute budget.
 
 ## Models and data
 
