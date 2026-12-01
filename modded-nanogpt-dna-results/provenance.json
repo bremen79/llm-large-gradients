@@ -26,14 +26,14 @@
   "source_note": "Run-time source hashes identify the code used for the recorded measurements. Released source hashes identify the current reproduction scripts; the training updates and paired-continuation procedure are unchanged. Numerical trajectories are not guaranteed bitwise identical across hardware and software versions.",
   "released_source_sha256": {
     "examples/modded_nanogpt_dna/LICENSE.modded-nanogpt": "8c8d17398ecce3dd3fcb1bb77b5d268a427f8250f364ac655c9b38df5b693f6b",
-    "examples/modded_nanogpt_dna/README.md": "c4feeada4670dafaa5c2b5724fa5446240818efb0e67037d37622d474fa776c2",
+    "examples/modded_nanogpt_dna/README.md": "2f7ff8f630c2e52dd0a468abe1ae38485e1f4bdae567e861e2fc009b7185bcff",
     "examples/modded_nanogpt_dna/data.py": "965d33fcb18328cfd45a4ef990d4d0a2aa8079705c246c666ee517d6a726a285",
     "examples/modded_nanogpt_dna/native.py": "33d6bb2ffef9658c129088a3f343c69aa1c4903a55dfa270b1ec982b12ada8ec",
     "examples/modded_nanogpt_dna/provenance.json": "902b86bd4926bf11c1522c0c22df164fdccf8d16fadc0c3bc34eaf0125b7f495",
     "examples/modded_nanogpt_dna/reproduce.py": "0c537c51a7257de5896f7d83cf13ef2eb1ecea97865af1fa1e9cbf47121cb749"
   },
   "files_sha256": {
-    "README.md": "5c983f441134412bf18a65b875fea1f908193040fa9f6ebe19d85f4ab9003a4c",
+    "README.md": "b0cb6a23f2d5cf561f0494a7a53d0e6b39d5e60cbebf2e1b4564d8396702e562",
     "comparison.png": "f4ed27ed6868a8d27a960a30d034568d749694972ceaf24eba04d4051f42bdd2",
     "dna-sample.json": "04cf4fb3b4ccc177df3a6e4eb575ec66c0b46e1a215e114cb878053a46c8ddf9",
     "dna-sample.txt": "4f1fa0685f1c431472cf9124cf7328767b6f85ad3287d1a3ca6a97a0f316ad22",

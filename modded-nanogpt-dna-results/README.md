@@ -5,6 +5,8 @@ than a matched replacement batch, followed by a small validation-loss bump.
 The [reproduction scripts](../examples/modded_nanogpt_dna/) train from scratch,
 retain the branch state in RAM, and save no checkpoints.
 Full-batch gradient RMS is recorded before every optimizer update.
+The [main README](../README.md) shows the close-up comparison of the DNA gradient
+spike and validation-loss bump; the full training trajectory is shown below.
 
 The model uses the historical modded-nanogpt Track-3 entry-6 architecture and
 optimizers: Muon for transformer matrices and auxiliary AdamW for the other
@@ -71,7 +73,8 @@ Losses are cross-entropy in nats/token. A first crossing does not establish
 permanent recovery. The gradient effect is substantial, while the validation
 bump is small; gradient magnitude alone does not determine training harm.
 
-![DNA and replacement continuations](comparison.png)
+The close-up [figure in the main README](../README.md) compares validation loss
+after each update and gradient RMS before each update for these two continuations.
 
 [Every continuation measurement](measurements.csv), [summary](summary.json),
 [run metadata](run.json) and [artifact provenance](provenance.json) are included.

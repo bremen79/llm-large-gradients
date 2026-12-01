@@ -15,8 +15,10 @@ payloads in the main pipeline.
 
 The [recorded four-GPU reproduction](../../modded-nanogpt-dna-results/) with
 per-update RMS logging gives a 2.80× ratio and a +0.00080 validation bump. The
-training curve shows RMS generally decreasing, with the DNA spike at update
-2,507. The matched replacement measures its effect at the same model state.
+[main README](../../README.md) shows the DNA spike at update 2,507 and the paired
+validation-loss curves. The results directory contains the full training
+trajectory. The matched replacement measures the DNA effect at the same model
+and optimizer state.
 
 ## Run
 
@@ -89,7 +91,8 @@ independent runs.
 each update, and **full global-batch gradient RMS before the optimizer step**.
 RMS is reported for the mean token loss across all trainable parameters; logging
 does not rescale the summed gradients consumed by the optimizers.
-`comparison.png` plots validation loss and gradient RMS. `summary.json` gives the
+`comparison.png`, displayed in the [main README](../../README.md), plots validation
+loss after each update and gradient RMS before each update. `summary.json` gives the
 initial RMS ratio, validation peak, maximum paired excess, and first return to
 the pre-DNA validation value within the twenty updates. A first crossing does not
 establish permanent recovery. `progress.jsonl` includes prefix validation, and

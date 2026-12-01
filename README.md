@@ -13,13 +13,16 @@ occupy **5.08% of the global batch**; the replacement includes their surrounding
 text. The validation-loss peak was **0.00080 nats/token** above its pre-DNA
 value. This motivated the broader exploration of gradient RMS ratios below.
 
-![Full-batch gradient RMS and loss during modded-nanogpt training](modded-nanogpt-dna-results/training.png)
+![DNA gradient spike and validation-loss bump during modded-nanogpt training](modded-nanogpt-dna-results/comparison.png)
 
-The figure records full-batch gradient RMS **before every optimizer update**
-(top, logarithmic scale) and training loss (bottom). RMS generally decreases
-during training; the DNA batch produces the orange spike at update **2,507**.
-Its effect is measured against the replacement batch at the same model state,
-not against gradients from earlier training phases.
+Both continuations start from the same model and optimizer state after 2,506
+updates. The blue curve uses the original DNA-containing batch at update
+**2,507**; the orange curve replaces its DNA-associated windows. Both then use
+the same nineteen following batches. The right panel shows full-batch gradient
+RMS **before each update**; the left shows validation loss **after each update**,
+with a dashed line marking the pre-DNA value. The gradient spike is brief and
+the validation-loss bump is small. The complete training trajectory and RMS
+statistics are in the [DNA results](modded-nanogpt-dna-results/).
 
 [Numerical results and original DNA text](modded-nanogpt-dna-results/) and a
 [minimal reproduction without downloading weights](examples/modded_nanogpt_dna/)
