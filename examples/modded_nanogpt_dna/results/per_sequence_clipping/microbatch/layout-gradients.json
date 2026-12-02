@@ -1,0 +1,38 @@
+[
+  {
+    "replaced": false,
+    "arm": "ordinary",
+    "cosine": 0.9999986610904172,
+    "relative_error": 0.001636796385251918
+  },
+  {
+    "replaced": false,
+    "arm": "p95",
+    "cosine": 0.6974005896527733,
+    "relative_error": 1.7461548720705427
+  },
+  {
+    "replaced": false,
+    "arm": "sequence",
+    "cosine": 0.9999970782624742,
+    "relative_error": 0.0024173635658612676
+  },
+  {
+    "replaced": true,
+    "arm": "ordinary",
+    "cosine": 0.9999952255614675,
+    "relative_error": 0.0030901572492492394
+  },
+  {
+    "replaced": true,
+    "arm": "p95",
+    "cosine": 0.9996699565693322,
+    "relative_error": 0.027634899019478895
+  },
+  {
+    "replaced": true,
+    "arm": "sequence",
+    "cosine": 0.9999953102485335,
+    "relative_error": 0.003062597620590682
+  }
+]
