@@ -23,6 +23,8 @@ The 2.80× comparison includes the prose surrounding the DNA because the control
 
 The table gives the four-GPU run. For comparison, an eight-GPU run with the same seed gave a 2.76× gradient ratio and a peak validation increase of 0.00108 nats per token.
 
+The [per-sequence clipping replay](results/per_sequence_clipping/README.md) compares this event with two sequence caps and a whole-batch cap. It includes the validation curves, per-update measurements and code to reproduce them.
+
 ## RMS during training
 
 ![Full training gradient RMS and loss](results/training.png)
