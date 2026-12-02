@@ -1,5 +1,7 @@
 # Per-sequence clipping on the FineWeb trigger
 
+The [batched clipping follow-up](bookkeeping/README.md) benchmarks a faster implementation and measures how often a few windows dominate the batch gradient in a held-out shard.
+
 Clipping each sequence before averaging reduced peak excess validation loss by **72%** on the FineWeb batch at update 2,507. We replayed this batch from the same weights, optimizer states and RNG state in each branch. The unusual batch touched 26 of 512 windows. Its matched control used the original example’s 26 donor replacements. Each pair used the same clipping rule on that update and ordinary training on the next 19 updates.
 
 ![Full-validation loss on the original branch minus its matched replacement branch at each of 20 updates](paired_full_validation_excess.png)

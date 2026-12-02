@@ -52,7 +52,24 @@ def gradient_norm(params):
     return torch.stack([p.grad.detach().float().square().sum(dtype=torch.float64) for p in params]).sum().sqrt()
 
 
-def window_sums(model, batch, cap=math.inf, group=1, collect=False):
+def gather_window_norms(local):
+    if not dist.is_initialized():
+        return local
+    parts = [None] * dist.get_world_size()
+    dist.all_gather_object(parts, local)
+    return [v for rank_norms in parts for v in rank_norms]
+
+
+def window_sums(model, batch, cap=math.inf, group=1, collect=False, *, backend="explicit", micro=16):
+    if backend in ("bk", "bk-ghost-head"):
+        if group != 1:
+            raise ValueError("Bookkeeping clips individual sequences")
+        from bk_clip import bookkeeping_sums
+        loss, norms = bookkeeping_sums(model, batch, cap, micro=micro,
+                                      ghost_head=backend=="bk-ghost-head", collect=collect)
+        return loss, gather_window_norms(norms) if collect else []
+    if backend != "explicit":
+        raise ValueError(f"Unknown sequence clipping backend: {backend}")
     x, y = batch
     params = list(model.parameters())
     sums = [torch.zeros_like(p, dtype=torch.float32) for p in params]
@@ -75,11 +92,18 @@ def window_sums(model, batch, cap=math.inf, group=1, collect=False):
     for p,s in zip(params,sums):
         dist.all_reduce(s)
         p.grad = s.to(p.dtype)
-    if collect:
-        gathered = [None]*dist.get_world_size()
-        dist.all_gather_object(gathered,magnitudes)
-        magnitudes = [m for block in gathered for m in block]
-    return loss, magnitudes
+    return loss, gather_window_norms(magnitudes) if collect else magnitudes
+
+
+def calibration_norms(model, batch, backend, micro):
+    if backend == "explicit":
+        return window_sums(model, batch, collect=True)[1]
+    from bk_clip import bookkeeping_sums
+    if backend not in ("bk", "bk-ghost-head"):
+        raise ValueError(f"Unknown calibration backend: {backend}")
+    _, norms = bookkeeping_sums(model, batch, math.inf, micro=micro,
+                                ghost_head=backend=="bk-ghost-head", norms_only=True)
+    return gather_window_norms(norms)
 
 
 @torch.no_grad()
@@ -136,6 +160,12 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--prefix",type=Path,required=True,help="Reusable same-config checkpoint directory")
     parser.add_argument("--micro",type=int,default=16)
+    parser.add_argument("--clip-backend", choices=("explicit","bk","bk-ghost-head"), default="explicit",
+                        help="Per-sequence gradient implementation for the clipped training steps")
+    parser.add_argument("--clip-micro",type=int,default=16,
+                        help="Sequences per physical microbatch for the bookkeeping backends")
+    parser.add_argument("--fast-calibration",action="store_true",
+                        help="Use the selected backend to estimate the cap from the preceding batch")
     parser.add_argument("--validation-windows",type=int,default=512)
     parser.add_argument("--steps",type=int,default=20)
     parser.add_argument("--modes",nargs="+",choices=MODES,default=MODES)
@@ -146,6 +176,8 @@ def main():
     args=parser.parse_args()
     if args.modes[0]!="raw" or len(set(args.modes))!=len(args.modes):
         parser.error("The raw reference must run first and each mode must appear once")
+    if args.clip_micro < 1:
+        parser.error("--clip-micro must be positive")
     if not 0 <= args.full_validation_from_lag < args.steps:
         parser.error("Invalid first full validation lag")
     full_lags={mode:[i for i in range(args.full_validation_from_lag,args.steps)
@@ -193,6 +225,7 @@ def main():
         restore(model,opts,torch.load(directory/f"{start}-{rank}.pt",map_location="cpu",weights_only=True))
     if rank==0:
         (args.output/"config.json").write_text(json.dumps(dict(**protocol,start=start,
+            clip_backend=args.clip_backend,clip_micro=args.clip_micro,fast_calibration=args.fast_calibration,
             steps=args.steps,validation_windows=args.validation_windows,modes=args.modes,
             full_validation_windows=full_val[1].shape[0]*world,
             full_validation_lags=full_lags,
@@ -219,7 +252,7 @@ def main():
     assert hashlib.sha256(ids.tobytes()).hexdigest()==protocol["trigger"]
     # Freeze the sequence and aggregate thresholds using the preceding clean batch.
     cal=batches.local_batch(2505,rank,world_size=world)
-    _,magnitudes=window_sums(model,cal,collect=True)
+    magnitudes=calibration_norms(model,cal,args.clip_backend if args.fast_calibration else "explicit",args.clip_micro)
     tau=2*float(np.median(magnitudes))
     tau95=float(np.percentile(magnitudes,95))
     seq_caps={"seq_once":tau,"seq_persistent":tau,"seq_fixed":tau,"seq_inf_once":math.inf,
@@ -256,7 +289,7 @@ def main():
                     del stored
                     loss=None
                 elif mode in seq_caps and (i==0 or mode.endswith("_persistent")):
-                    loss,_=window_sums(model,batch,seq_caps[mode])
+                    loss,_=window_sums(model,batch,seq_caps[mode],backend=args.clip_backend,micro=args.clip_micro)
                 else:
                     loss=gradients(model,batch,args.micro)
                     if mode=="batch_once" and i==0:
