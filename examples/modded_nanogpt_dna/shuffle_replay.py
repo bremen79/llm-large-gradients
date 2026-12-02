@@ -10,7 +10,7 @@ import numpy as np
 import torch
 import torch.distributed as dist
 
-from clipping_replay import restore, validation
+from clipping_replay import restore, validation, window_sums
 from data import BATCH, PROVENANCE, Batches
 from microbatch_replay import microbatch_gradients
 from native import GPT
@@ -50,10 +50,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
-    p.add_argument("--seed", type=int, required=True)
-    p.add_argument("--arm", choices=["ordinary","clip"], required=True)
+    layout = p.add_mutually_exclusive_group(required=True)
+    layout.add_argument("--seed", type=int)
+    layout.add_argument("--order-file", type=Path, help="JSON array of the 512 original window indices")
+    p.add_argument("--arm", choices=["ordinary","clip","sequence"], required=True)
     p.add_argument("--spread", action="store_true")
+    p.add_argument("--sequence-cap", type=float, default=1.075)
+    p.add_argument("--branch", choices=("original","donor","both"), default="both")
     args = p.parse_args()
+    if args.order_file and args.spread:
+        p.error("--spread applies to a seeded permutation")
+    if not (math.isfinite(args.sequence_cap) and args.sequence_cap > 0):
+        p.error("--sequence-cap must be finite and positive")
     torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
     dist.init_process_group("nccl", device_id=torch.device("cuda", torch.cuda.current_device()))
     rank = dist.get_rank()
@@ -69,7 +77,14 @@ def main():
     data = Batches(args.root/"fineweb")
     trigger_hash = hashlib.sha256(data.global_batch(TRIGGER)[0].tobytes()).hexdigest()
     assert trigger_hash == PROVENANCE["trigger"]["raw_uint16_sha256"]
-    order = permutation(args.seed, args.spread)
+    if args.order_file is None:
+        order = permutation(args.seed, args.spread)
+    else:
+        order = np.asarray(json.loads(args.order_file.read_text()))
+        if order.dtype.kind not in ("i", "u") or not np.array_equal(np.sort(order), np.arange(512)):
+            raise ValueError("Expected a permutation of window indices 0 through 511")
+        order = order.astype(np.int64)
+    cap = args.sequence_cap if args.arm == "sequence" else CAP
     idx = torch.as_tensor(order, device="cuda")
     batches = []
     for replaced in (False, True):
@@ -90,19 +105,25 @@ def main():
             tmp = target.with_suffix(".tmp")
             tmp.write_text(json.dumps(value,indent=2,allow_nan=False))
             tmp.replace(target)
-    save("config.json", dict(seed=args.seed, spread=args.spread, arm=args.arm, cap=CAP, size=SIZE,
+    save("config.json", dict(seed=args.seed, spread=args.spread, arm=args.arm, cap=cap, size=SIZE, branch=args.branch,
                              model_seed=42, order=order.tolist(), occupancy=occupancy, trigger_hash=trigger_hash,
                              checkpoint=checkpoint.parent.name, validation_tokens=10485760))
     rows = []
     norms = {}
-    for donor in (False, True):
+    branches = (False, True) if args.branch == "both" else (args.branch == "donor",)
+    for donor in branches:
         restore(model, opts, state)
         for lag in range(20):
             index = TRIGGER+lag
             batch = local[donor] if lag == 0 else data.local_batch(index, rank, world_size=2)
-            if lag == 0 and args.arm == "clip":
-                loss, values = microbatch_gradients(model, batch, SIZE, CAP, collect=True)
-                assert len(values) == 32 and all(math.isfinite(v) for v in values)
+            if lag == 0 and args.arm != "ordinary":
+                if args.arm == "sequence":
+                    loss, values = window_sums(model, batch, cap, backend="bk", micro=SIZE, collect=True)
+                    expected_norms = 512
+                else:
+                    loss, values = microbatch_gradients(model, batch, SIZE, cap, collect=True)
+                    expected_norms = 32
+                assert len(values) == expected_norms and all(math.isfinite(v) for v in values)
                 norms["donor" if donor else "original"] = values
                 save("norms.json",norms)
             else:

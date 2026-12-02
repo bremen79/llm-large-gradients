@@ -1,0 +1,155 @@
+{
+  "sequence_cap": 1.075,
+  "previous_packed_cap": 1.0752113071925538,
+  "previous_packed_peak_reduction": 0.7235198261812616,
+  "trigger_sha256": "c196a732b35de2a2f33b68ec4057301a54288039714d683bc8d7d7b7af25e7fa",
+  "new_validation_measurements": 200,
+  "matched_layout_updates": 100,
+  "layouts": {
+    "packed": {
+      "occupied_groups": 3,
+      "ordinary_peak": 0.0007022857666014737,
+      "microbatch_peak": 0.00012321472167942105,
+      "per_sequence_peak": 0.00021781921386709868,
+      "per_sequence_peak_reduction": 0.6898424769148075,
+      "microbatch_peak_reduction": 0.824551873981889,
+      "ordinary_mean": 0.0005731010437012074,
+      "per_sequence_mean": 0.00012748718261712533,
+      "per_sequence_mean_reduction": 0.7775485073386252,
+      "absolute_lower_updates": 20,
+      "paired_lower_updates": 20,
+      "largest_donor_loss_difference": 3.1280517577947364e-05,
+      "first_peak_update": 2513,
+      "norm_checks": {
+        "original": {
+          "clipped": 111,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.0,
+          "passage_mean_weight": 0.29501119333998244
+        },
+        "donor": {
+          "clipped": 86,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.0,
+          "passage_mean_weight": 0.9958093737906946
+        }
+      }
+    },
+    "101": {
+      "occupied_groups": 17,
+      "ordinary_peak": 0.0007202148437497335,
+      "microbatch_peak": 0.0005229949951170987,
+      "per_sequence_peak": 0.00020599365234375,
+      "per_sequence_peak_reduction": 0.7139830508473518,
+      "microbatch_peak_reduction": 0.2738347457625665,
+      "ordinary_mean": 0.0005769538879394576,
+      "per_sequence_mean": 0.00012836456298830344,
+      "per_sequence_mean_reduction": 0.7775133062249624,
+      "absolute_lower_updates": 20,
+      "paired_lower_updates": 20,
+      "largest_donor_loss_difference": 4.806518554678618e-05,
+      "first_peak_update": 2513,
+      "norm_checks": {
+        "original": {
+          "clipped": 111,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.0013945269005488647,
+          "passage_mean_weight": 0.29500253038356494
+        },
+        "donor": {
+          "clipped": 86,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.0003755310777571186,
+          "passage_mean_weight": 0.9958120288609718
+        }
+      }
+    },
+    "202": {
+      "occupied_groups": 19,
+      "ordinary_peak": 0.0006996154785157138,
+      "microbatch_peak": 0.0005676269531251776,
+      "per_sequence_peak": 0.00021705627441370723,
+      "per_sequence_peak_reduction": 0.6897491821161414,
+      "microbatch_peak_reduction": 0.18865866957454924,
+      "ordinary_mean": 0.0005763435363769886,
+      "per_sequence_mean": 0.00013216018676758256,
+      "per_sequence_mean_reduction": 0.7706919945725981,
+      "absolute_lower_updates": 20,
+      "paired_lower_updates": 20,
+      "largest_donor_loss_difference": 4.539489746102632e-05,
+      "first_peak_update": 2513,
+      "norm_checks": {
+        "original": {
+          "clipped": 111,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.004221898665471957,
+          "passage_mean_weight": 0.2950513422890929
+        },
+        "donor": {
+          "clipped": 86,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.0004771614716063688,
+          "passage_mean_weight": 0.9958113752149393
+        }
+      }
+    },
+    "303": {
+      "occupied_groups": 20,
+      "ordinary_peak": 0.0007255554199216974,
+      "microbatch_peak": 0.00060272216796875,
+      "per_sequence_peak": 0.00020256042480459868,
+      "per_sequence_peak_reduction": 0.7208201892745021,
+      "microbatch_peak_reduction": 0.1692954784435401,
+      "ordinary_mean": 0.0005855560302734153,
+      "per_sequence_mean": 0.000129032135009699,
+      "per_sequence_mean_reduction": 0.7796416938111803,
+      "absolute_lower_updates": 20,
+      "paired_lower_updates": 20,
+      "largest_donor_loss_difference": 3.62396240234375e-05,
+      "first_peak_update": 2513,
+      "norm_checks": {
+        "original": {
+          "clipped": 111,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.0016744337514866814,
+          "passage_mean_weight": 0.29499523220442103
+        },
+        "donor": {
+          "clipped": 86,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.0005075711224789003,
+          "passage_mean_weight": 0.9958126960797855
+        }
+      }
+    },
+    "spread": {
+      "occupied_groups": 26,
+      "ordinary_peak": 0.0007278442382814276,
+      "microbatch_peak": 0.0006572723388673651,
+      "per_sequence_peak": 0.00019569396972674014,
+      "per_sequence_peak_reduction": 0.7311320754715196,
+      "microbatch_peak_reduction": 0.09696016771486105,
+      "ordinary_mean": 0.0005721092224120871,
+      "per_sequence_mean": 0.00013280868530272106,
+      "per_sequence_mean_reduction": 0.767861310218384,
+      "absolute_lower_updates": 20,
+      "paired_lower_updates": 20,
+      "largest_donor_loss_difference": 5.760192871129277e-05,
+      "first_peak_update": 2513,
+      "norm_checks": {
+        "original": {
+          "clipped": 111,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.001997807535289886,
+          "passage_mean_weight": 0.29503305544137953
+        },
+        "donor": {
+          "clipped": 86,
+          "threshold_disagreements_vs_packed": 0,
+          "max_relative_norm_change_vs_packed": 0.00034769373206677834,
+          "passage_mean_weight": 0.9958056187878346
+        }
+      }
+    }
+  }
+}

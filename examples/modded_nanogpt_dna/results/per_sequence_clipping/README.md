@@ -1,5 +1,7 @@
 # Per-sequence clipping on the FineWeb trigger
 
+The [fixed-cap per-sequence comparison](sequence-layouts/README.md) tests each window separately on those same five layouts, including one passage window per microbatch.
+
 The [GPU microbatch clipping experiment](microbatch/README.md) compares the same 26 passage windows packed together, randomly shuffled, and spread one per group, with the cap held fixed.
 
 The [batched clipping follow-up](bookkeeping/README.md) benchmarks a faster implementation and measures how often a few windows dominate the batch gradient in a held-out shard.
