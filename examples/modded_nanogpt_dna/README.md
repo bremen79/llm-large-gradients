@@ -23,6 +23,59 @@ The 2.80× comparison includes the prose surrounding the DNA because the control
 
 The table gives the four-GPU run. For comparison, an eight-GPU run with the same seed gave a 2.76× gradient ratio and a peak validation increase of 0.00108 nats per token.
 
+## Clipping the same batch
+
+Clipping each sequence's gradient reduced peak excess validation loss by
+**69.0–73.1%** across five layouts of the same batch. Clipping a whole 16-window
+GPU microbatch reduced it by **82.5%** when the DNA windows stayed together,
+but only **9.7%** when they were spread one per group.
+
+| Trigger layout | Groups with DNA windows | Per-sequence reduction | Microbatch reduction |
+|---|---:|---:|---:|
+| Packed | 3 | 69.0% | 82.5% |
+| Shuffle 101 | 17 | 71.4% | 27.4% |
+| Shuffle 202 | 19 | 69.0% | 18.9% |
+| Shuffle 303 | 20 | 72.1% | 16.9% |
+| One DNA window per group | 26 | 73.1% | 9.7% |
+
+Each layout compares ordinary training, per-sequence clipping and microbatch
+clipping from the same model, optimizer and RNG state. Each method has an
+original-DNA and donor-replacement branch with the same window order. Clipping
+is applied only at update 2,507; the next nineteen updates are ordinary training.
+Excess loss is the original branch's full validation loss minus its matched donor
+branch's loss. Each percentage compares the largest excess over those twenty
+updates with ordinary training in that layout. This is one event and one model
+seed; the three shuffle seeds change only the order of the trigger batch.
+
+![Clipping under different window layouts](results/clipping/comparison.png)
+
+The [combined measurements](results/clipping/loss.csv) and
+[summary](results/clipping/summary.json) preserve the author's recorded two-GPU
+runs. The fixed caps are **1.075** for individual sequence mean-loss gradients
+and **0.2919550225138664** for microbatch mean-loss gradients, derived from the
+preceding batch's 95th-percentile norms. The implementation uses one batched
+backward per 16 windows to obtain separate per-sequence clipping weights.
+Repeated embedding indices are coalesced before their norm is calculated.
+Mixed-precision arithmetic makes the two clipping implementations approximate;
+the PR's matched-physical-batch autograd check found 0.15% relative vector error.
+
+After downloading the data as below, reproduce the comparison with:
+
+```bash
+torchrun --standalone --nproc_per_node=2 \
+  examples/modded_nanogpt_dna/reproduce.py --compare-clipping \
+  --output runs/dna-clipping
+```
+
+This option uses two GPUs and 16-window microbatches, including during the
+shared training prefix and validation. It trains once through update 2,506 and
+holds the complete branch state in RAM for all thirty continuations. It writes
+`loss.csv`, `summary.json`, `comparison.png`, the training-RMS log and `run.json`
+with source, permutation and branch-state hashes. No checkpoints or gradient
+vectors are saved. The original command below keeps its 64-window microbatches
+and two continuations. The full two-GPU training replay has not been rerun after
+this refactoring; bundled numerical results and the figure are unchanged.
+
 ## RMS during training
 
 ![Full training gradient RMS and loss](results/training.png)
