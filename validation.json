@@ -325,7 +325,7 @@
   "documentation_sha256": {
     "README.md": "ba198964f48409cb1cb03cc46ec8860422729d4bee7e7511cc66eaffbe2296e3",
     "ALGORITHM.md": "ac3728ebc31bc4efe22c67b6b20c21abb4766ac8f1a1b7fe437296d3cbd3b63d",
-    "examples/modded_nanogpt_dna/README.md": "0bd176296d3a53accdb28dc60c947184f069549508ad40f0e512909435806244",
+    "examples/modded_nanogpt_dna/README.md": "9e3619f250ca04c09c7de78f1df58d41cc1f388a064d9dd763f9e815de7fc7c8",
     "examples/prediction_gradients/README.md": "1a916ab38471aab87ad05403ec132ad3eb093211e91433e2786b0c10e0371fee"
   },
   "full_four_model_original_batch_grid_completed": true,
@@ -494,13 +494,14 @@
     "checkpoints_saved": 0,
     "source_sha256": {
       "examples/modded_nanogpt_dna/LICENSE.modded-nanogpt": "8c8d17398ecce3dd3fcb1bb77b5d268a427f8250f364ac655c9b38df5b693f6b",
-      "examples/modded_nanogpt_dna/README.md": "0bd176296d3a53accdb28dc60c947184f069549508ad40f0e512909435806244",
+      "examples/modded_nanogpt_dna/README.md": "9e3619f250ca04c09c7de78f1df58d41cc1f388a064d9dd763f9e815de7fc7c8",
       "examples/modded_nanogpt_dna/data.py": "965d33fcb18328cfd45a4ef990d4d0a2aa8079705c246c666ee517d6a726a285",
       "examples/modded_nanogpt_dna/native.py": "33d6bb2ffef9658c129088a3f343c69aa1c4903a55dfa270b1ec982b12ada8ec",
       "examples/modded_nanogpt_dna/provenance.json": "902b86bd4926bf11c1522c0c22df164fdccf8d16fadc0c3bc34eaf0125b7f495",
-      "examples/modded_nanogpt_dna/reproduce.py": "0c537c51a7257de5896f7d83cf13ef2eb1ecea97865af1fa1e9cbf47121cb749",
+      "examples/modded_nanogpt_dna/reproduce.py": "7814a83ac56b3aa68626c34bfa2232a2a499cefb9520f497dab4093a99f16351",
       "examples/modded_nanogpt_dna/fineweb-garbled-text.json": "1391606d2197dd1d781d810173a80dfe39fe2d44ced82928c85414a23fb58d07",
-      "examples/modded_nanogpt_dna/recover_garbled_text.py": "576fca40cab48eefab7860a45f7b0db4b1029ce5f511b71d57366a8604627ca2"
+      "examples/modded_nanogpt_dna/recover_garbled_text.py": "576fca40cab48eefab7860a45f7b0db4b1029ce5f511b71d57366a8604627ca2",
+      "examples/modded_nanogpt_dna/clipping.py": "4f9ddce38709424366e7b11b3eeb30af69fbcfe3b20441ef6b883bc45b656d1b"
     },
     "historical_reference": {
       "full_batch_rms_ratio_whole_window_control": 2.75554471305,
@@ -591,7 +592,7 @@
       "dna-sample.json": "04cf4fb3b4ccc177df3a6e4eb575ec66c0b46e1a215e114cb878053a46c8ddf9",
       "dna-sample.txt": "4f1fa0685f1c431472cf9124cf7328767b6f85ad3287d1a3ca6a97a0f316ad22",
       "measurements.csv": "6f1c9ff51ee138ef448376c76bc73369141ad17794ff5edb3b86ec8f30a2488f",
-      "provenance.json": "01c8cb527aed4f3ef1014361c836be375e371e470a2ec1b040828abd1e7581cf",
+      "provenance.json": "118e430dccb8801bd32817b626a61d4e883b42ccb6cdc1d8dd4fc6c5d6d57a0f",
       "run.json": "58d0c458e6a38370a0dfe94485fae3f6d54c8e600dacf0939003874fa81df5cb",
       "summary.json": "a2007237ffda1b6bbc09390b9adf850a75590a59ffff3eaadcae5d7963d68684",
       "training-rms-statistics.json": "3c11ddff5d7032ee0d5009eefe57fb8fbf0ebb8fce52c86d9362baaa3ac3cc4a",
@@ -652,6 +653,68 @@
       "examples/prediction_gradients/analyze.py": "dc53f6dc451db5074f98fdff89ba32459ff1621450370a2a731807e4a0bba9bf",
       "examples/prediction_gradients/report.py": "3b80be10a5cb41ddb4238faaabdc0ad6162454216a64ca668f094a656e69b157",
       "examples/prediction_gradients/README.md": "1a916ab38471aab87ad05403ec132ad3eb093211e91433e2786b0c10e0371fee"
+    }
+  },
+  "clipping_comparison": {
+    "recorded_revision": "0dd3286e84a95a45074d687941c01a63dfacb5af",
+    "entry_point": "examples/modded_nanogpt_dna/reproduce.py --compare-clipping",
+    "gpu_count": 2,
+    "microbatch_windows": 16,
+    "checkpoint_files_written": 0,
+    "full_training_replay_after_refactoring": false,
+    "checks": {
+      "independent_cpu_autograd": true,
+      "all_five_permutations_match_recorded_arrays": true,
+      "ram_model_optimizer_restore": true,
+      "report_reconstructs_recorded_600_losses": true,
+      "cuda_reference_comparison": [
+        {
+          "method": "sequence-repeat",
+          "relative_gradient_error": 0.0,
+          "cosine": 1.0,
+          "max_relative_norm_error": 0.0,
+          "clipping_decision_disagreements": 0,
+          "norms": 512,
+          "loss_difference": 0.0
+        },
+        {
+          "method": "sequence",
+          "relative_gradient_error": 0.0,
+          "cosine": 1.0,
+          "max_relative_norm_error": 0.0,
+          "clipping_decision_disagreements": 0,
+          "norms": 512,
+          "loss_difference": 0.0
+        },
+        {
+          "method": "microbatch",
+          "relative_gradient_error": 0.0,
+          "cosine": 1.0,
+          "max_relative_norm_error": 0.0,
+          "clipping_decision_disagreements": 0,
+          "norms": 32,
+          "loss_difference": 0.0
+        }
+      ],
+      "cuda_scope": "Two-GPU gradient comparison at cached native step-2506 weights; deterministic execution. Not a replay of the newly recorded two-GPU prefix.",
+      "controller_smoke": {
+        "scope": "Two-GPU synthetic small-model run with a two-update prefix; all actual comparison branches and 20-step loops exercised.",
+        "rows": 600,
+        "branches": 30,
+        "all_restored_model_hashes_equal": true,
+        "optimizer_hashes_recorded": true,
+        "checkpoint_files_written": 0
+      }
+    },
+    "source_sha256": {
+      "examples/modded_nanogpt_dna/reproduce.py": "7814a83ac56b3aa68626c34bfa2232a2a499cefb9520f497dab4093a99f16351",
+      "examples/modded_nanogpt_dna/clipping.py": "4f9ddce38709424366e7b11b3eeb30af69fbcfe3b20441ef6b883bc45b656d1b",
+      "examples/modded_nanogpt_dna/README.md": "9e3619f250ca04c09c7de78f1df58d41cc1f388a064d9dd763f9e815de7fc7c8"
+    },
+    "results_sha256": {
+      "examples/modded_nanogpt_dna/results/clipping/comparison.png": "886d853a4f185f02f2c2c3b28f842b4277743acc1e0508257d3610f758d12367",
+      "examples/modded_nanogpt_dna/results/clipping/loss.csv": "fa67b64d7ea2bec074d908a9a6a4f4b40db282d2aebd714bb6635a9f9ed6dda6",
+      "examples/modded_nanogpt_dna/results/clipping/summary.json": "52618e57841205f7059ec311874ac5b7efcff9bf6485a1ec5ab6722c46bfd303"
     }
   }
 }

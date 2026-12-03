@@ -92,12 +92,12 @@ def gradient_rms(model):
 
 
 @torch.no_grad()
-def validation(model, batch):
+def validation(model, batch, microbatch=64):
     model.eval()
     inputs, targets = batch
     loss = torch.zeros((), device="cuda")
-    for i in range(0, len(inputs), 64):
-        loss += model(inputs[i : i + 64], targets[i : i + 64])
+    for i in range(0, len(inputs), microbatch):
+        loss += model(inputs[i : i + microbatch], targets[i : i + microbatch])
     dist.all_reduce(loss, op=dist.ReduceOp.SUM)
     model.train()
     return loss.item() / (20 * BATCH)
@@ -186,14 +186,43 @@ def report(output, rows, baseline, elapsed, training_rows):
     print(json.dumps(summary, indent=2), flush=True)
 
 
+def state_hash(value):
+    """Fingerprint the RAM branch state without serializing a checkpoint."""
+    h = hashlib.sha256()
+    def visit(v):
+        if isinstance(v, torch.Tensor):
+            h.update(str((str(v.dtype), tuple(v.shape))).encode())
+            h.update(v.contiguous().reshape(-1).view(torch.uint8).numpy())
+        elif isinstance(v, dict):
+            for key in sorted(v, key=repr):
+                h.update(repr(key).encode())
+                visit(v[key])
+        elif isinstance(v, (tuple, list)):
+            for item in v:
+                visit(item)
+        else:
+            h.update(repr(v).encode())
+    visit(value)
+    return h.hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--output", type=Path, default=Path("runs/modded-nanogpt-dna"))
+    parser.add_argument("--compare-clipping", action="store_true",
+                        help="Run the published five-layout clipping comparison on two GPUs")
     args = parser.parse_args()
     world_size = int(os.environ.get("WORLD_SIZE", "0"))
     if world_size not in (1, 2, 4, 8):
         parser.error("Use torchrun with 1, 2, 4 or 8 CUDA GPUs")
+    if args.compare_clipping and world_size != 2:
+        parser.error("The recorded clipping comparison uses two GPUs and 16-window microbatches")
+    microbatch = 16 if args.compare_clipping else 64
+    if args.compare_clipping:
+        import clipping
+        torch._dynamo.config.recompile_limit = 64
+        orders = clipping.layout_orders()
     torch.manual_seed(42)
     device = torch.device("cuda", int(os.environ["LOCAL_RANK"]))
     torch.cuda.set_device(device)
@@ -204,12 +233,19 @@ def main():
         args.output.mkdir(parents=True, exist_ok=False)
         validate(args.data)
         files = ["native.py", "data.py", "reproduce.py", "provenance.json"]
+        if args.compare_clipping:
+            files.append("clipping.py")
         run = dict(
             recipe=PROVENANCE, torch=torch.__version__, cuda=torch.version.cuda,
             gpu=torch.cuda.get_device_name(), world_size=world_size,
-            microbatch_windows=64, accumulation_steps=8 // world_size,
+            microbatch_windows=microbatch,
+            accumulation_steps=BATCH // (world_size * microbatch * PROVENANCE["sequence_length"]),
             source_sha256={name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() for name in files},
         )
+        if args.compare_clipping:
+            run["clipping_comparison"] = dict(sequence_cap=clipping.SEQUENCE_CAP,
+                microbatch_cap=clipping.MICROBATCH_CAP,
+                order_sha256={name: clipping.order_hash(order) for name, order in orders.items()})
         (args.output / "run.json").write_text(json.dumps(run, indent=2) + "\n")
     dist.barrier()
     batches = Batches(args.data)
@@ -226,7 +262,10 @@ def main():
     log = (args.output / "progress.jsonl").open("w", buffering=1) if rank == 0 else None
     training_file = (args.output / "training.csv").open("w", buffering=1) if rank == 0 else None
     if rank == 0:
-        training_writer = csv.DictWriter(training_file, fieldnames=["case", "update", "training_loss", "gradient_rms"])
+        fields = ["case", "update", "training_loss", "gradient_rms"]
+        if args.compare_clipping:
+            fields += ["layout", "method"]
+        training_writer = csv.DictWriter(training_file, fieldnames=fields)
         training_writer.writeheader()
     training_rows = []
 
@@ -236,8 +275,10 @@ def main():
             if "validation_loss" in row or row["update"] % 125 == 0:
                 print(json.dumps(row), flush=True)
 
-    def record_training(case, update, loss, rms):
+    def record_training(case, update, loss, rms, layout="prefix", method="ordinary"):
         row = dict(case=case, update=update, training_loss=loss.item() / BATCH, gradient_rms=rms)
+        if args.compare_clipping:
+            row.update(layout=layout, method=method)
         training_rows.append(row)
         if rank == 0:
             training_writer.writerow(row)
@@ -245,11 +286,11 @@ def main():
 
     for step in range(2507):
         if step % 125 == 0 or step == 2506:
-            baseline = validation(model, val_batch)
+            baseline = validation(model, val_batch, microbatch)
             record(dict(case="prefix", update=step, validation_loss=baseline, elapsed_seconds=time.perf_counter() - started))
         if step == 2506:
             break
-        loss = gradients(model, batches.local_batch(step, rank, world_size=world_size))
+        loss = gradients(model, batches.local_batch(step, rank, world_size=world_size), microbatch)
         rms = gradient_rms(model)
         dist.all_reduce(loss, op=dist.ReduceOp.SUM)
         record(record_training("prefix", step + 1, loss, rms))
@@ -265,8 +306,23 @@ def main():
     # One in-memory branch point per rank, including the rank-owned Muon state.
     saved = cpu_copy(dict(model=model.state_dict(), optimizers=[opt.state_dict() for opt in optimizers]))
     cpu_rng, cuda_rng = torch.get_rng_state(), torch.cuda.get_rng_state()
+    if args.compare_clipping:
+        local_hashes = dict(model=state_hash(saved["model"]),
+            optimizers=state_hash(saved["optimizers"]), cpu_rng=state_hash(cpu_rng),
+            cuda_rng=state_hash(cuda_rng.cpu()))
+        hashes = [None] * world_size
+        dist.all_gather_object(hashes, local_hashes)
+        if rank == 0:
+            run["branch_state_sha256_by_rank"] = hashes
+            (args.output / "run.json").write_text(json.dumps(run, indent=2) + "\n")
     rows = []
-    for case in ("dna", "replaced"):
+    experiments = [("packed", "ordinary", case, None) for case in ("dna", "replaced")]
+    if args.compare_clipping:
+        experiments = [(layout, method, case, order) for layout, order in orders.items()
+                       for method in ("ordinary", "sequence", "microbatch")
+                       for case in ("dna", "replaced")]
+        trigger_stats = {name: {} for name in orders}
+    for layout, method, case, order in experiments:
         model.load_state_dict(saved["model"])
         for opt, state in zip(optimizers, saved["optimizers"]):
             opt.load_state_dict(cpu_copy(state))
@@ -274,22 +330,45 @@ def main():
         torch.cuda.set_rng_state(cuda_rng)
         model.zero_grad(set_to_none=True)
         for step in range(2506, 2526):
-            batch = batches.local_batch(step, rank, replaced=(case == "replaced" and step == 2506), world_size=world_size)
-            loss = gradients(model, batch)
+            replaced = case == "replaced" and step == 2506
+            if order is not None and step == 2506:
+                full = batches.local_batch(step, 0, replaced=replaced, world_size=1)
+                idx = torch.as_tensor(order, device=device)
+                size = len(order) // world_size
+                batch = tuple(t.index_select(0, idx)[rank*size:(rank+1)*size] for t in full)
+            else:
+                batch = batches.local_batch(step, rank, replaced=replaced, world_size=world_size)
+            if step == 2506 and method != "ordinary":
+                cap = clipping.SEQUENCE_CAP if method == "sequence" else clipping.MICROBATCH_CAP
+                function = clipping.sequence_gradients if method == "sequence" else clipping.microbatch_gradients
+                loss, norms = function(model, batch, cap, micro=microbatch)
+                if not all(math.isfinite(v) for v in norms):
+                    raise FloatingPointError("Invalid clipping norm")
+                weights = np.minimum(1., cap / np.maximum(norms, np.finfo(float).tiny))
+                window_weights = weights if method == "sequence" else np.repeat(weights, microbatch)
+                stats = dict(clipped_units=int(np.count_nonzero(weights < 1)),
+                    passage_mean_weight=float(window_weights[np.isin(order, np.arange(219, 245))].mean()))
+                trigger_stats[layout].setdefault(method, {})[case] = stats
+            else:
+                loss = gradients(model, batch, microbatch)
             rms = gradient_rms(model)
             dist.all_reduce(loss, op=dist.ReduceOp.SUM)
             set_learning_rate(optimizers, step)
             for opt in optimizers:
                 opt.step()
             model.zero_grad(set_to_none=True)
-            row = record_training(case, step + 1, loss, rms)
-            row = dict(row, validation_loss=validation(model, val_batch))
+            row = record_training(case, step + 1, loss, rms, layout, method)
+            row = dict(row, validation_loss=validation(model, val_batch, microbatch))
             rows.append(row)
             record(row)
     if rank == 0:
         log.close()
         training_file.close()
-        report(args.output, rows, baseline, time.perf_counter() - started, training_rows)
+        elapsed = time.perf_counter() - started
+        if args.compare_clipping:
+            clipping.report(args.output, rows, trigger_stats, baseline, elapsed)
+        else:
+            report(args.output, rows, baseline, elapsed, training_rows)
     dist.barrier()
     dist.destroy_process_group()
 

@@ -1,0 +1,75 @@
+{
+  "recorded_revision": "0dd3286e84a95a45074d687941c01a63dfacb5af",
+  "model_seed": 42,
+  "world_size": 2,
+  "microbatch_windows": 16,
+  "global_batch_tokens": 524288,
+  "validation_tokens": 10485760,
+  "updates_per_branch": 20,
+  "sequence_cap": 1.075,
+  "microbatch_cap": 0.2919550225138664,
+  "trigger_sha256": "c196a732b35de2a2f33b68ec4057301a54288039714d683bc8d7d7b7af25e7fa",
+  "scope": "Previously recorded five-layout comparison from the original PR; scalar losses and figure preserved unchanged. The checkpoint-free refactoring has not rerun full training.",
+  "layouts": {
+    "packed": {
+      "order_sha256": "5738153ec97595b1c1e4dc027f7b7fb4534f19ed2ce9f9ee712e6d34a384cde7",
+      "occupied_groups": 3,
+      "ordinary_peak": 0.0007022857666014737,
+      "sequence_peak": 0.00021781921386709868,
+      "microbatch_peak": 0.00012321472167942105,
+      "sequence_peak_reduction": 0.6898424769148075,
+      "microbatch_peak_reduction": 0.824551873981889,
+      "clipped_sequences": 111,
+      "passage_mean_sequence_weight": 0.29501119333998244,
+      "passage_mean_microbatch_weight": 0.14573858921707492
+    },
+    "101": {
+      "order_sha256": "982b6a3d4a5ea8a1855c7b6b0393e755184c95f26aba53d9ea4e89d1c8b5e1fa",
+      "occupied_groups": 17,
+      "ordinary_peak": 0.0007202148437497335,
+      "sequence_peak": 0.00020599365234375,
+      "microbatch_peak": 0.0005229949951170987,
+      "sequence_peak_reduction": 0.7139830508473518,
+      "microbatch_peak_reduction": 0.2738347457625665,
+      "clipped_sequences": 111,
+      "passage_mean_sequence_weight": 0.29500253038356494,
+      "passage_mean_microbatch_weight": 0.6478999901661135
+    },
+    "202": {
+      "order_sha256": "dd214a2dd9b0659fdecc7b663dddb0f9d4650be9087c04eaea5adb77c1424d8d",
+      "occupied_groups": 19,
+      "ordinary_peak": 0.0006996154785157138,
+      "sequence_peak": 0.00021705627441370723,
+      "microbatch_peak": 0.0005676269531251776,
+      "sequence_peak_reduction": 0.6897491821161414,
+      "microbatch_peak_reduction": 0.18865866957454924,
+      "clipped_sequences": 111,
+      "passage_mean_sequence_weight": 0.2950513422890929,
+      "passage_mean_microbatch_weight": 0.6911880213572613
+    },
+    "303": {
+      "order_sha256": "cf040c757e0c746117ca4b7d1b404abbad65e9ace4e6699b68ab11296626531e",
+      "occupied_groups": 20,
+      "ordinary_peak": 0.0007255554199216974,
+      "sequence_peak": 0.00020256042480459868,
+      "microbatch_peak": 0.00060272216796875,
+      "sequence_peak_reduction": 0.7208201892745021,
+      "microbatch_peak_reduction": 0.1692954784435401,
+      "clipped_sequences": 111,
+      "passage_mean_sequence_weight": 0.29499523220442103,
+      "passage_mean_microbatch_weight": 0.7209562355934002
+    },
+    "spread": {
+      "order_sha256": "e9bbd0e6d752b97fad70bc6b3db2d469f5f201471c1c72097c998dd076c85940",
+      "occupied_groups": 26,
+      "ordinary_peak": 0.0007278442382814276,
+      "sequence_peak": 0.00019569396972674014,
+      "microbatch_peak": 0.0006572723388673651,
+      "sequence_peak_reduction": 0.7311320754715196,
+      "microbatch_peak_reduction": 0.09696016771486105,
+      "clipped_sequences": 111,
+      "passage_mean_sequence_weight": 0.29503305544137953,
+      "passage_mean_microbatch_weight": 0.8133897624738549
+    }
+  }
+}
