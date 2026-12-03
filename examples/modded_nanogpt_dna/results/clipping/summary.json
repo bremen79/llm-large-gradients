@@ -71,5 +71,53 @@
       "passage_mean_sequence_weight": 0.29503305544137953,
       "passage_mean_microbatch_weight": 0.8133897624738549
     }
+  },
+  "timing": {
+    "contributor": "Jason Lee",
+    "github_handle": "jasondlee88",
+    "gpu_count": 2,
+    "gpu": "NVIDIA RTX A6000",
+    "warm_trials_per_method": 5,
+    "global_batch_tokens": 524288,
+    "microbatch_windows": 16,
+    "sequence_cap_in_timing_run": 1.0752113071925538,
+    "median_seconds_per_update": {
+      "ordinary": 2.867347426712513,
+      "microbatch": 2.9358831737190485,
+      "sequence": 4.229050226509571
+    },
+    "overhead_fraction": {
+      "ordinary": 0.0,
+      "microbatch": 0.02390214257541623,
+      "sequence": 0.4748998280122214
+    },
+    "microbatch_calibration_seconds": 2.8918534722179174,
+    "includes": [
+      "forward/backward",
+      "gradient accumulation",
+      "cross-GPU reduction",
+      "optimizer step",
+      "device synchronization"
+    ],
+    "excludes": [
+      "validation",
+      "compilation",
+      "training prefix",
+      "calibration"
+    ],
+    "timing_trials_url": "https://github.com/jasondlee88/llm-large-gradients/blob/0dd3286e84a95a45074d687941c01a63dfacb5af/examples/modded_nanogpt_dna/results/per_sequence_clipping/microbatch/timing-16.json",
+    "calibration_trials_url": "https://github.com/jasondlee88/llm-large-gradients/blob/0dd3286e84a95a45074d687941c01a63dfacb5af/examples/modded_nanogpt_dna/results/per_sequence_clipping/microbatch/calibration-timing.json",
+    "scope": "Historical original-PR timings; not remeasured after the checkpoint-free refactoring."
+  },
+  "microbatch_clipping_reference": {
+    "authors": [
+      "Davide Nobile",
+      "Philipp Grohs"
+    ],
+    "title": "Robust and Fast Training via Per-Sample Clipping",
+    "arxiv": "2605.02701",
+    "section": "4.3",
+    "url": "https://arxiv.org/pdf/2605.02701",
+    "method": "Clip each microbatch gradient before accumulation."
   }
 }

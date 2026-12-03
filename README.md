@@ -12,6 +12,12 @@ This repository measures how replacing a small fraction of a language-model trai
 
 The clipping reductions compare the peak original-minus-replacement validation-loss gap with ordinary training in the same layout. They concern one DNA event and one model seed.
 
+The clipping experiments and batched per-sequence implementation were contributed
+by [Jason Lee (@jasondlee88)](https://github.com/jasondlee88). Clipping each GPU
+microbatch before gradient accumulation follows the method proposed by Davide
+Nobile and Philipp Grohs in
+[Robust and Fast Training via Per-Sample Clipping, §4.3](https://arxiv.org/pdf/2605.02701).
+
 ## Fixed-checkpoint results
 
 For a batch $B$ with $m$ equally weighted windows, let $g(B)=m^{-1}\sum_{i=1}^m \nabla_\theta \ell_i(\theta)$, where $\ell_i$ is the mean next-token loss in window $i$. The reported ratio is $\|g(B')\|_2/\|g(B)\|_2$ for modified batch $B'$ at the same parameters. Dividing each norm by the square root of the parameter count gives the same ratio in RMS units.

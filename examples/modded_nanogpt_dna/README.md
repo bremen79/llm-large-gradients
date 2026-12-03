@@ -25,6 +25,12 @@ The table gives the four-GPU run. For comparison, an eight-GPU run with the same
 
 ## Clipping the same batch
 
+These clipping experiments and the batched per-sequence implementation were
+contributed by [Jason Lee (@jasondlee88)](https://github.com/jasondlee88).
+Clipping each GPU microbatch before accumulating its gradient follows the
+mini-batch clipping method proposed by Davide Nobile and Philipp Grohs in
+[Robust and Fast Training via Per-Sample Clipping, §4.3](https://arxiv.org/pdf/2605.02701).
+
 Clipping each sequence's gradient reduced peak excess validation loss by
 **69.0–73.1%** across five layouts of the same batch. Clipping a whole 16-window
 GPU microbatch reduced it by **82.5%** when the DNA windows stayed together,
@@ -58,6 +64,36 @@ backward per 16 windows to obtain separate per-sequence clipping weights.
 Repeated embedding indices are coalesced before their norm is calculated.
 Mixed-precision arithmetic makes the two clipping implementations approximate;
 the PR's matched-physical-batch autograd check found 0.15% relative vector error.
+
+### Update cost
+
+Jason's original benchmark used **two RTX A6000 GPUs**, a 524,288-token global
+batch and physical microbatches of 16 windows. Medians over five warm trials were:
+
+| Method | Seconds per update | Overhead vs ordinary training |
+|---|---:|---:|
+| Ordinary training | 2.867 | — |
+| GPU microbatch clipping | 2.936 | **2.4%** |
+| Batched per-sequence clipping | 4.229 | **47.5%** |
+
+Per-sequence clipping reconstructs individual parameter-gradient contributions
+to calculate a norm and weight for each window. Microbatch clipping uses the
+already computed group gradient and adds one norm and scaling operation per
+group. Its lower cost comes with the grouping sensitivity shown above.
+
+The timer included forward/backward computation, accumulation, cross-GPU
+reduction, the optimizer step and device synchronization. It excluded validation,
+compilation, the shared training prefix and cap calibration. Estimating the
+16-window percentile cap took a separate **2.89 s** once; the current reproduction
+uses the published fixed caps. These are historical measurements from the
+original PR, with a per-sequence cap of 1.0752113071925538, and have not been
+remeasured after the minimal refactoring.
+[Timing trials](https://github.com/jasondlee88/llm-large-gradients/blob/0dd3286e84a95a45074d687941c01a63dfacb5af/examples/modded_nanogpt_dna/results/per_sequence_clipping/microbatch/timing-16.json)
+and [calibration trials](https://github.com/jasondlee88/llm-large-gradients/blob/0dd3286e84a95a45074d687941c01a63dfacb5af/examples/modded_nanogpt_dna/results/per_sequence_clipping/microbatch/calibration-timing.json)
+remain available at the recorded commit. These update times do not include the
+cost of evaluating the full validation set after every replay update.
+
+### Reproduce the clipping comparison
 
 After downloading the data as below, reproduce the comparison with:
 
