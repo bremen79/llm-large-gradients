@@ -2,13 +2,15 @@
 
 **Francesco Orabona**
 
-This repository measures how replacing a small fraction of a language-model training batch changes its parameter gradient. The sequence search and alignment experiments hold the model weights fixed. The DNA comparison also follows subsequent training updates.
+This repository measures how replacing a small fraction of a language-model training batch changes its parameter gradient. The sequence search and alignment experiments hold the model weights fixed. The DNA experiments also follow subsequent training updates and compare per-sequence and GPU microbatch gradient clipping.
 
 | Experiment | Comparison | Result |
 |---|---|---|
 | [Sequence search](ALGORITHM.md) | Replace 1% of scored positions with a repeated common-word pattern; average over ten held-out batches | *season than* gives 223× the original gradient norm on Pythia 1B; *with* gives 334× on OLMo 1B. Mean Pythia 1B loss falls from 2.118 to 2.106 nats/token. |
 | [Prediction-gradient alignment](examples/prediction_gradients/README.md) | One full Pythia 1B *season than* window and ten original windows | Averaging preserves 99.8% of the mean individual gradient length in the repeated window versus a median of 3.1% in the controls. |
-| [DNA in FineWeb](examples/modded_nanogpt_dna/README.md) | Two modded-nanogpt continuations from the same state; replace 26 of 512 windows at update 2,507 | The original batch gives 2.80× the replacement batch's gradient norm. Validation loss briefly rises by 0.00080 nats/token above its pre-DNA value. |
+| [DNA in FineWeb](examples/modded_nanogpt_dna/README.md) | Paired modded-nanogpt continuations replacing 26 of 512 windows at update 2,507; compare clipping across five layouts of the same batch | The original batch gives 2.80× the replacement batch's gradient norm and a temporary validation-loss increase of 0.00080 nats/token. Per-sequence clipping reduces peak excess validation loss by 69–73% across layouts; microbatch clipping depends strongly on packing. |
+
+The clipping reductions compare the peak original-minus-replacement validation-loss gap with ordinary training in the same layout. They concern one DNA event and one model seed.
 
 ## Fixed-checkpoint results
 
